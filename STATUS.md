@@ -1,7 +1,7 @@
 # Status
 
-**Current phase:** Checkpoint 1 approved (private repo). Waiting for the owner to switch the
-repository to private; then commit the brief and start Phase 2.
+**Current phase:** Phase 1 — waiting for **Checkpoint 1** (owner approval of slugs and
+repository choices). Proposal: `docs/phase-1-proposal.md`.
 
 ## Done
 - Phase 0: repository connected (push to working branch; `main` created); cloud
@@ -22,5 +22,4 @@ repository to private; then commit the brief and start Phase 2.
 - PR workflow not yet exercised on GitHub (runs on the first pull request).
 - Release workflow (`release.yml`), version-bump script and updater: Phase 2+ (brief Part 9).
 - PHPCS: Phase 2. Featured images on sample posts are flat placeholder WebP graphics.
-- Owner: in GitHub Settings → General, switch the default branch to `main` and change
-  visibility to private (Danger Zone → Change repository visibility).
+- Owner: switch GitHub default branch to `main` (Settings → General → Default branch).

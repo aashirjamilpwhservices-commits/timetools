@@ -112,9 +112,7 @@ chosen; the slugs above never do.
 
 - **One repository with tag prefixes** (recommended, matches the brief's default). The repo
   already exists: `timetools`.
-- **Private repository — owner's decision at Checkpoint 1** (was public when proposed).
-  The updater uses a read-only token in `wp-config.php`; the brief can live in the repo.
-  Original recommendation, kept for the record: public repository. The WordPress updater works with
+- **Public repository** (recommended; it is public now). The WordPress updater works with
   no token. Consequence: the owner's brief must not be committed, because it reveals the
   keyword volumes, KD values and competitor list. It stays git-ignored and is attached per
   session. (Alternative: make the repo private, store a read-only token in `wp-config.php`
