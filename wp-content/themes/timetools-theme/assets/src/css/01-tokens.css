@@ -1,7 +1,7 @@
 /* Design tokens — the ONLY place colours, type, spacing, radii, shadows and widths are set.
    Change a value here and it changes everywhere. Documented in docs/design-system.md.
-   Brand colours are provisional until the owner approves a palette (brief Part 5.3):
-   only --tt-accent-* need to change for a new brand colour. */
+   Brand accent: deep teal, approved by the owner at Checkpoint 2 (2026-12-16).
+   Only --tt-accent-* need to change for a different brand colour. */
 :root {
 	/* Neutrals */
 	--tt-ink: #0f172a;
@@ -14,7 +14,7 @@
 	--tt-border: #e2e8f0;
 	--tt-border-strong: #cbd5e1;
 
-	/* Provisional accent (deep teal). 600 on white: 5.4:1 contrast. */
+	/* Accent (deep teal, approved). Text and buttons use 700: 5.5:1 on white. 600 is decoration only. */
 	--tt-accent-50: #f0fdfa;
 	--tt-accent-100: #ccfbf1;
 	--tt-accent-200: #99f6e4;

@@ -3,6 +3,12 @@
 Newest first. "Pending" items wait for an owner checkpoint; everything else is a working
 decision that can be revisited.
 
+## 2026-12-16 — Checkpoint 2 (approved)
+
+- Owner approved the design system and first layouts, and chose **brand colour A, deep
+  teal** (accent 700 `#0f766e`). The accent tokens in `01-tokens.css` are now final, not
+  provisional. Logo, favicon and brand name remain open until the brand is chosen.
+
 ## 2026-12-16 — Phase 2 (foundation)
 
 - **Classic PHP theme + theme.json**: full control of HTML for performance; theme.json

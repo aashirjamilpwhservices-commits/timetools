@@ -1,7 +1,7 @@
 # Status
 
-**Current phase:** Phase 2 complete — waiting for **Checkpoint 2** (owner approves the
-design system, first layouts and a brand colour). See `docs/checkpoint-2.md`.
+**Current phase:** Phase 3 — Phase 1 pages and tools. Checkpoint 2 approved 2026-12-16
+(design system, layouts, deep-teal brand colour).
 
 ## Done
 - Phase 0: cloud environment, WordPress Playground dev site with Rank Math (free),
