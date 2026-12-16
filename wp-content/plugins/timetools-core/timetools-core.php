@@ -28,7 +28,10 @@ require_once TIMETOOLS_CORE_DIR . 'includes/render.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/assets.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/front-tool.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/admin.php';
+require_once TIMETOOLS_CORE_DIR . 'includes/contact.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/time-card-calculator/register.php';
+require_once TIMETOOLS_CORE_DIR . 'tools/military-time-converter/register.php';
+require_once TIMETOOLS_CORE_DIR . 'tools/timesheet-template/register.php';
 
 /**
  * Activation: register the post type and ask for a one-time rewrite flush on the next

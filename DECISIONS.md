@@ -79,3 +79,37 @@ decision that can be revisited.
 - **GitHub default branch**: GitHub made `claude/inspiring-brahmagupta-cqeid8` the default
   because it was pushed first. `main` exists at the same commit. The owner should switch the
   default to `main` in repository settings (this session cannot change it).
+
+## Phase 3 (pages, tools, content)
+- **Content lives in the repository** (`content/`): one plain-HTML file per page/post plus
+  `content/manifest.json` (titles, Rank Math title/description/focus keyword, category,
+  tags, excerpt, featured image with alt/title/caption). `dev/import-content.php` converts
+  each top-level element to a normal block (paragraph, heading, list, table, shortcode,
+  Rank Math FAQ block, custom HTML) and creates or updates the entry by slug. Internal
+  links are written root-relative and resolved with `home_url()` at import (no hard-coded
+  domain). How this content reaches the live site is settled in Phase 4 (export from the
+  dev site, imported with the standard WordPress importer) — nothing is pushed to a live site.
+- **Tools share one pattern**: each has a pure `engine.js` (unit-tested) and `ui.js`;
+  `bin/build-assets.mjs` bundles them into one deferred classic script per tool
+  (`calculator.min.js`, committed; CI checks it is current). The `.tt-tool` panel styles
+  moved to the theme's shared components.
+- **Military time chart**: one 24-row hourly table (military, standard, spoken, half past),
+  generated from the tested engine, plus a converter widget for any minute. No per-time pages.
+- **Timesheet template**: the blank sheet is server-rendered (prints without JavaScript);
+  the script only adds dates and a name. Weekly and biweekly share one layout.
+- **Contact form** (plugin shortcode): nonce, off-screen honeypot, signed 3-second time
+  trap, 3 messages per hour per visitor (transient keyed by a hash of the IP; the IP is not
+  stored). Messages are emailed to the admin address (filter `timetools_contact_recipient`)
+  and not stored in the database. Bots get a "sent" page and nothing is sent. The dev site
+  captures mail to `dev/mail-log.jsonl` (git-ignored) so tests prove delivery and blocking.
+- **Featured images**: original teal diagrams drawn in HTML and rendered to 1200×675 WebP
+  by `bin/build-images.cjs` (no stock photos of people, no AI images). Alt text includes
+  the focus keyword naturally.
+- **SEO titles** are 42–49 characters before ` %sep% %sitename%`, so with a site name of
+  about 5–10 characters they land in the 50–60 range. Re-check when the brand is chosen.
+- **About page** describes the site, methodology and sources without naming a person or
+  company: the owner has not supplied those, and inventing them is not allowed. Owner to
+  supply the publisher/author name before launch.
+- **Official links** (dol.gov, ecfr.gov, dir.ca.gov) could not be fetched from this
+  environment (hosts not allowed). They are well-established official URLs; verify them
+  with a link check before launch.

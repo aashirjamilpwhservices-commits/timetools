@@ -22,7 +22,8 @@ module.exports = defineConfig({
 		? undefined
 		: {
 				command: `bash bin/playground.sh ${PORT}`,
-				url: `${BASE}/`,
+				// Ready only when the dev content import has finished (the last imported page exists).
+				url: `${BASE}/terms/`,
 				timeout: 300_000,
 				reuseExistingServer: true,
 				stdout: 'ignore',

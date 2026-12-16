@@ -12,7 +12,7 @@ PORT="${1:-${PLAYGROUND_PORT:-9400}}"
 # Node's built-in fetch ignores HTTPS_PROXY unless this is set (Node >= 22.21).
 export NODE_USE_ENV_PROXY=1
 
-MOUNTS=(--mount "$ROOT/dev:/wordpress/wp-content/timetools-dev")
+MOUNTS=(--mount "$ROOT/dev:/wordpress/wp-content/timetools-dev" --mount "$ROOT/dev/mu-dev.php:/wordpress/wp-content/mu-plugins/timetools-dev.php" --mount "$ROOT/content:/wordpress/wp-content/timetools-content")
 [ -d "$ROOT/wp-content/themes/timetools-theme" ] &&
 	MOUNTS+=(--mount "$ROOT/wp-content/themes/timetools-theme:/wordpress/wp-content/themes/timetools-theme")
 [ -d "$ROOT/wp-content/plugins/timetools-core" ] &&

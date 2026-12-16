@@ -352,7 +352,7 @@ function initTimeCard(root) {
 					showDouble ? el('td', {}, formatDecimal(w.double)) : [],
 				))),
 			);
-			weeksBox.replaceChildren(el('div', { class: 'tt-table-wrap' }, table));
+			weeksBox.replaceChildren(el('div', { class: 'tt-table-wrap', tabindex: '0', role: 'region', 'aria-label': wt.caption || '' }, table));
 		}
 
 		const payBox = q('[data-pay]');

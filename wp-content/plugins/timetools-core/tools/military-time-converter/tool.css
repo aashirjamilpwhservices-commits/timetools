@@ -1,0 +1,80 @@
+/* Military time converter. Shares .tt-tool / .tt-field / .tt-input with the other tools. */
+.tt-mt {
+	display: grid;
+	gap: var(--tt-space-4);
+}
+@media (min-width: 40rem) {
+	.tt-mt {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+.tt-mt__panel {
+	padding: var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+}
+.tt-mt__panel .tt-field {
+	margin-bottom: var(--tt-space-3);
+}
+.tt-mt__time {
+	display: flex;
+	gap: var(--tt-space-2);
+}
+.tt-mt__time .tt-select {
+	flex: 0 0 5rem;
+	width: 5rem;
+}
+.tt-prose .tt-mt__label,
+.tt-mt__label {
+	margin: 0 0 var(--tt-space-1);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-text-muted);
+}
+.tt-mt__out {
+	display: grid;
+	gap: 2px;
+	min-height: 4.25rem; /* reserved: results never shift the page */
+}
+.tt-mt__value {
+	font-size: var(--tt-fs-xl);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-accent-800);
+	font-variant-numeric: tabular-nums;
+	line-height: var(--tt-lh-tight);
+}
+.tt-mt__said {
+	font-size: var(--tt-fs-sm);
+	color: var(--tt-text-muted);
+}
+.tt-mt__out.is-error .tt-mt__value {
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-danger);
+}
+@media print {
+	.tt-tool--military {
+		display: none;
+	}
+}
+
+/* Chart table (page content): fits a phone screen without sideways scrolling. The
+   "Half past" column is dropped on narrow screens; the text explains minutes stay the same. */
+@media (max-width: 39.99rem) {
+	.tt-mt-chart th:nth-child(4),
+	.tt-mt-chart td:nth-child(4) {
+		display: none;
+	}
+	.tt-mt-chart th,
+	.tt-mt-chart td {
+		padding-inline: var(--tt-space-2);
+		font-size: var(--tt-fs-sm);
+	}
+	.tt-mt-chart thead th {
+		white-space: normal;
+	}
+}
+.tt-mt-chart td:first-child {
+	font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,159 @@
+<div class="tt-tool-intro">
+<div class="tt-tool-intro__panel">
+<p class="tt-tool-intro__heading">What this tool does</p>
+<p>This free time card calculator adds up the hours on your time card for a week or a full pay period. It subtracts unpaid lunch, splits regular and overtime hours, and can estimate your gross pay.</p>
+<p class="tt-tool-intro__heading">How to use it</p>
+<ol>
+<li>Pick weekly or biweekly</li>
+<li>Enter clock-in and clock-out for each day</li>
+<li>Add lunch or breaks</li>
+<li>Optional: add your hourly rate</li>
+<li>Read your hours and pay</li>
+<li>Print or export</li>
+</ol>
+</div>
+<div class="tt-tool-intro__panel">
+<p class="tt-tool-intro__heading">What's included</p>
+<ul class="tt-checklist">
+<li>Weekly and biweekly time cards</li>
+<li>Lunch minutes and lunch punches</li>
+<li>Split shifts</li>
+<li>Overnight shifts</li>
+<li>Federal and California overtime</li>
+<li>Punch rounding</li>
+<li>Decimal and h:mm results</li>
+<li>Gross-pay estimate</li>
+<li>Printable PDF timesheet with signature lines</li>
+<li>CSV export</li>
+<li>Automatic browser-save</li>
+<li>Free, no sign-up</li>
+</ul>
+</div>
+</div>
+
+<p>[time_card_calculator]</p>
+
+<h2>How to use the time card calculator</h2>
+<p>Everything happens on this page, as you type. There is no Calculate button to press and nothing to download. Here is the full walk-through, including the options tucked under <strong>More options</strong>.</p>
+<ol>
+<li><strong>Choose the pay period.</strong> Weekly shows seven days. Biweekly shows fourteen, split into two workweeks. Three- and four-week periods are there too if your employer pays that way.</li>
+<li><strong>Set the first day of the workweek.</strong> Use the day your employer's workweek starts, not just the day you started work. Overtime is counted inside each workweek, so this date matters.</li>
+<li><strong>Type your clock-in and clock-out times.</strong> You can type <em>9</em>, <em>930</em>, <em>9:30</em> or <em>9:30 pm</em>. The AM/PM box next to each time fills in automatically when you type "a" or "p". Need a second shift that day? Press <strong>Add shift</strong> (up to four a day). Same hours as yesterday? Press <strong>Same as previous day</strong>.</li>
+<li><strong>Enter unpaid breaks.</strong> By default you type the minutes of unpaid lunch for each day, for example 30. If your time clock records four punches a day, switch <strong>Enter breaks as</strong> to lunch out and lunch in times.</li>
+<li><strong>Pick the overtime rule.</strong> Federal counts overtime after 40 hours in a workweek. California adds daily overtime and double time. Custom lets you enter your own thresholds, and "No overtime" treats every hour the same.</li>
+<li><strong>Add your hourly rate (optional).</strong> The results then show regular pay, overtime pay and a gross pay estimate in US dollars.</li>
+<li><strong>Print, download or clear.</strong> Print the timesheet or save it as a PDF, download a CSV file for a spreadsheet, or press <strong>Clear all</strong> to start a fresh time card.</li>
+</ol>
+<p>Your entries are saved automatically in this browser, so you can close the tab and come back later. They are never sent to a server. If something looks wrong, such as a missing clock-out or a lunch that falls outside the shift, the day is outlined in red and the problem is listed under the totals with a link to the field.</p>
+
+<h2>Figuring time cards by hand</h2>
+<p>A calculator is faster, but it helps to know the method so you can check any total, including ours. Figuring time cards comes down to five steps.</p>
+<ol>
+<li><strong>Convert each time to the 24-hour clock.</strong> Afternoon and evening times get 12 added to the hour: 5:30 PM becomes 17:30. Morning times stay as they are, except 12 AM, which becomes 0:00.</li>
+<li><strong>Subtract clock-in from clock-out.</strong> 17:30 minus 8:00 is 9 hours 30 minutes. If the minutes would go negative, borrow 60 minutes from the hours. If the shift ends after midnight, add 24 hours to the clock-out time first.</li>
+<li><strong>Take off unpaid breaks.</strong> A 30-minute unpaid lunch turns 9:30 into 9:00.</li>
+<li><strong>Add the days together.</strong> Add the hours and the minutes separately, then turn every 60 minutes into an hour.</li>
+<li><strong>Convert the minutes to decimal hours for pay.</strong> Divide the minutes by 60: 7 hours 45 minutes is 7 + 45 ÷ 60 = 7.75 hours.</li>
+</ol>
+<p>The step people most often get wrong is the last one. Writing 7 hours 45 minutes as "7.45" underpays the worker by 18 minutes, because 0.45 of an hour is only 27 minutes. The conversion table below avoids that mistake.</p>
+
+<h2>Minutes to decimal hours</h2>
+<p>Payroll systems multiply hours by a pay rate, so they need hours as a decimal. The most common values are 15 minutes = 0.25, 30 minutes = 0.50 and 45 minutes = 0.75. For any other minute count, divide by 60 and round to two decimal places.</p>
+<figure class="wp-block-table"><table>
+<thead><tr><th>Minutes</th><th>Decimal</th><th>Minutes</th><th>Decimal</th><th>Minutes</th><th>Decimal</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0.02</td><td>21</td><td>0.35</td><td>41</td><td>0.68</td></tr>
+<tr><td>2</td><td>0.03</td><td>22</td><td>0.37</td><td>42</td><td>0.70</td></tr>
+<tr><td>3</td><td>0.05</td><td>23</td><td>0.38</td><td>43</td><td>0.72</td></tr>
+<tr><td>4</td><td>0.07</td><td>24</td><td>0.40</td><td>44</td><td>0.73</td></tr>
+<tr><td>5</td><td>0.08</td><td>25</td><td>0.42</td><td>45</td><td>0.75</td></tr>
+<tr><td>6</td><td>0.10</td><td>26</td><td>0.43</td><td>46</td><td>0.77</td></tr>
+<tr><td>7</td><td>0.12</td><td>27</td><td>0.45</td><td>47</td><td>0.78</td></tr>
+<tr><td>8</td><td>0.13</td><td>28</td><td>0.47</td><td>48</td><td>0.80</td></tr>
+<tr><td>9</td><td>0.15</td><td>29</td><td>0.48</td><td>49</td><td>0.82</td></tr>
+<tr><td>10</td><td>0.17</td><td>30</td><td>0.50</td><td>50</td><td>0.83</td></tr>
+<tr><td>11</td><td>0.18</td><td>31</td><td>0.52</td><td>51</td><td>0.85</td></tr>
+<tr><td>12</td><td>0.20</td><td>32</td><td>0.53</td><td>52</td><td>0.87</td></tr>
+<tr><td>13</td><td>0.22</td><td>33</td><td>0.55</td><td>53</td><td>0.88</td></tr>
+<tr><td>14</td><td>0.23</td><td>34</td><td>0.57</td><td>54</td><td>0.90</td></tr>
+<tr><td>15</td><td>0.25</td><td>35</td><td>0.58</td><td>55</td><td>0.92</td></tr>
+<tr><td>16</td><td>0.27</td><td>36</td><td>0.60</td><td>56</td><td>0.93</td></tr>
+<tr><td>17</td><td>0.28</td><td>37</td><td>0.62</td><td>57</td><td>0.95</td></tr>
+<tr><td>18</td><td>0.30</td><td>38</td><td>0.63</td><td>58</td><td>0.97</td></tr>
+<tr><td>19</td><td>0.32</td><td>39</td><td>0.65</td><td>59</td><td>0.98</td></tr>
+<tr><td>20</td><td>0.33</td><td>40</td><td>0.67</td><td>60</td><td>1.00</td></tr>
+</tbody>
+</table></figure>
+<p>For a longer explanation with examples, read <a href="/decimal-hours-explained/">decimal hours explained</a>.</p>
+
+<h2>How overtime works</h2>
+<h3>The federal rule</h3>
+<p>Under the Fair Labor Standards Act (FLSA), covered non-exempt employees must receive overtime pay for hours worked over 40 in a workweek, at no less than one and one-half times their regular rate of pay (<a href="https://www.dol.gov/agencies/whd/overtime" rel="noopener">US Department of Labor: Overtime Pay</a>). Federal law does not require overtime for working more than eight hours in a day, or for weekends or holidays as such.</p>
+<p>A workweek is a fixed, regularly recurring period of seven consecutive 24-hour days. It can start on any day and at any hour, and each workweek stands alone. Hours cannot be averaged across two or more weeks (<a href="https://www.ecfr.gov/current/title-29/section-778.104" rel="noopener">29 CFR 778.104</a>). That is why this calculator works out overtime for each week of a biweekly period separately. If you work 50 hours one week and 30 the next, you are owed 10 overtime hours, even though the two weeks average 40.</p>
+<h3>The California rule</h3>
+<p>California adds daily overtime on top of the weekly rule (<a href="https://www.dir.ca.gov/dlse/faq_overtime.htm" rel="noopener">California Labor Commissioner: Overtime FAQ</a>):</p>
+<ul>
+<li>1.5 times the regular rate for hours over 8 in a workday, up to 12, and for hours over 40 in a workweek;</li>
+<li>1.5 times for the first 8 hours on the seventh consecutive day of work in a workweek;</li>
+<li>double the regular rate for hours over 12 in a workday, and for hours over 8 on the seventh consecutive day.</li>
+</ul>
+<p>Hours already paid as daily overtime are not counted again toward the 40-hour weekly total, so nothing is paid twice. The calculator applies this order automatically.</p>
+<h3>Other states</h3>
+<p>A few other states have their own daily overtime rules, and some exempt certain jobs or industries. Rules vary by state, so check your state labor department. If you know your thresholds, choose <strong>Custom</strong> and enter the daily and weekly limits that apply to you. For a full explanation, read <a href="/how-to-calculate-overtime-pay/">how to calculate overtime pay</a>.</p>
+
+<h2>Lunch and break rules</h2>
+<p>Federal law does not require lunch or coffee breaks. When an employer does offer short breaks, usually 5 to 20 minutes, those breaks are paid and count as hours worked. A bona fide meal period, typically 30 minutes or more, generally does not need to be paid, as long as the employee is completely relieved from duty (<a href="https://www.dol.gov/general/topic/workhours/breaks" rel="noopener">US Department of Labor: Breaks and Meal Periods</a>).</p>
+<p>That gives a simple test for your time card: only subtract breaks that were truly unpaid. If you ate at your desk while answering the phone, that time is work time. Many states do require meal or rest breaks, and the rules differ widely, so rules vary by state. California, for example, requires a 30-minute meal period for shifts over five hours, with some exceptions (<a href="https://www.dir.ca.gov/dlse/faq_mealperiods.htm" rel="noopener">California Labor Commissioner: Meal Periods</a>).</p>
+<p>The calculator never deducts a break silently. It subtracts only what you enter, and the automatic deduction option under More options is off unless you turn it on. When it is on, the deducted minutes are shown on each day. Read more in <a href="/lunch-break-rules/">lunch break rules at work</a>.</p>
+
+<h2>Rounding rules</h2>
+<p>Some employers round clock punches to the nearest 5 minutes, tenth of an hour (6 minutes) or quarter hour (15 minutes). Federal rules allow this only when the rounding averages out over time, so that employees are fully paid for the time they actually work (<a href="https://www.ecfr.gov/current/title-29/section-785.48" rel="noopener">29 CFR 785.48</a>).</p>
+<p>Rounding to the nearest quarter hour is often called the 7-minute rule. A punch 1 to 7 minutes after the quarter rounds down, and 8 to 14 minutes after rounds up. A clock-in at 8:07 becomes 8:00, and 8:08 becomes 8:15. In the calculator, pick your employer's increment under <strong>Round each punch</strong>. It rounds each punch, not the daily total, because that is how time clocks work.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1: a standard 40-hour week with 30-minute lunches</h3>
+<p>Monday to Friday, 8:00 AM to 4:30 PM, with a 30-minute unpaid lunch each day, at $18.00 an hour.</p>
+<ul>
+<li>One day: 4:30 PM is 16:30. 16:30 − 8:00 = 8 hours 30 minutes. Minus 30 minutes of lunch = 8 hours.</li>
+<li>Week: 5 days × 8 hours = 40 hours. Nothing is over 40, so there is no overtime.</li>
+<li>Pay: 40 × $18.00 = $720.00 gross.</li>
+</ul>
+<h3>Example 2: a week with overtime</h3>
+<p>Monday to Friday, 7:00 AM to 5:45 PM with a 30-minute lunch, plus Saturday 8:00 AM to 12:00 PM with no break, at $20.00 an hour, federal rule.</p>
+<ul>
+<li>Weekdays: 17:45 − 7:00 = 10 hours 45 minutes, minus 30 minutes = 10 hours 15 minutes, which is 10.25 hours.</li>
+<li>Five weekdays: 5 × 10.25 = 51.25 hours. Saturday: 4 hours. Week total: 55.25 hours.</li>
+<li>Regular: 40 hours × $20.00 = $800.00.</li>
+<li>Overtime: 15.25 hours × $30.00 (1.5 × $20.00) = $457.50.</li>
+<li>Gross pay estimate: $800.00 + $457.50 = $1,257.50.</li>
+</ul>
+<h3>Example 3: a California day with daily overtime and double time</h3>
+<p>One day, 6:00 AM to 8:00 PM with a 30-minute unpaid lunch, at $22.00 an hour, California rule.</p>
+<ul>
+<li>Hours worked: 20:00 − 6:00 = 14 hours, minus 30 minutes = 13.5 hours.</li>
+<li>Regular: the first 8 hours, 8 × $22.00 = $176.00.</li>
+<li>Overtime: hours 8 to 12, 4 × $33.00 = $132.00.</li>
+<li>Double time: the 1.5 hours over 12, 1.5 × $44.00 = $66.00.</li>
+<li>Gross pay estimate for the day: $374.00.</li>
+</ul>
+<p>Enter any of these examples into the calculator above to see the same numbers. Gross pay here means before taxes and deductions. Always check your pay with your employer, especially if you receive bonuses or shift pay that can change the regular rate.</p>
+
+<h2>Why use this time card calculator</h2>
+<p>Most timecard calculator pages stop at adding up hours. This one also handles the details that change the answer: lunch entered as minutes or as punches, split and overnight shifts, rounding, per-workweek overtime in a biweekly period, and California's daily and seventh-day rules. It is free to use and needs no account. It works on a phone, and the printed timesheet includes signature lines for you and your supervisor.</p>
+<p>If you prefer paper, print a blank <a href="/timesheet-template/">timesheet template</a>. If you are new to tracking time, start with <a href="/what-is-a-timesheet/">what a timesheet is and what it must record</a>. Working with 24-hour times? The <a href="/military-time-chart/">military time chart</a> converts every hour.</p>
+
+<h2>Time card calculator FAQs</h2>
+<section class="faq">
+<h3>How do I calculate hours worked on a time card?</h3>
+<p>Subtract the clock-in time from the clock-out time for each shift, using the 24-hour clock. Take off any unpaid break, then add the days together. To get decimal hours for pay, divide the leftover minutes by 60. For example, 8 hours 45 minutes is 8.75 hours.</p>
+<h3>Does the calculator subtract lunch automatically?</h3>
+<p>No. It subtracts only the unpaid break you enter for each day, either as minutes or as lunch out and lunch in times. If you want an automatic deduction, turn it on under More options. The deducted minutes are then shown on each day, so nothing is hidden.</p>
+<h3>How is overtime calculated for a biweekly pay period?</h3>
+<p>Under federal law, overtime is counted separately for each workweek, not for the two weeks together. Hours over 40 in either week are overtime, even if the two-week total is 80 or less. The calculator splits a biweekly period into two workweeks and shows each one.</p>
+<h3>What if my shift goes past midnight?</h3>
+<p>Enter the clock-out time as it appears, for example 10:00 PM in and 6:00 AM out. The calculator sees that the clock-out is earlier than the clock-in, treats the shift as ending the next day and counts 8 hours. The hours stay on the day the shift started.</p>
+<h3>Is my information saved or sent anywhere?</h3>
+<p>Your time card is saved only in this browser on this device, so it is still there when you come back. It is never sent to a server or stored by this website. Press Clear all to delete it.</p>
+<h3>Is the gross pay figure my actual paycheck?</h3>
+<p>No. It is an estimate before taxes and deductions, based on the hours and rate you enter. Your actual pay can differ because of taxes, benefits, bonuses, shift pay or state rules. Check your pay statement with your employer.</p>
+</section>

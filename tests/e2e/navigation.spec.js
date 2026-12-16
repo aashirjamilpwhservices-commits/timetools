@@ -72,7 +72,7 @@ test('zero third-party requests on a normal page view', async ({ page }) => {
 		const u = new URL(r.url());
 		if (!['127.0.0.1', 'localhost'].includes(u.hostname) && !u.protocol.startsWith('data')) external.push(r.url());
 	});
-	for (const path of ['/', '/blog/', '/dev-sample-long-post-with-faq/', '/military-time-chart/']) {
+	for (const path of ['/', '/blog/', '/how-to-calculate-overtime-pay/', '/military-time-chart/']) {
 		await page.goto(path, { waitUntil: 'networkidle' });
 	}
 	expect(external).toEqual([]);

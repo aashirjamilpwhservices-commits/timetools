@@ -7,18 +7,23 @@ const AxeBuilder = require('@axe-core/playwright').default;
 
 const WIDTHS = [360, 390, 768, 1024, 1280, 1440];
 
-// Key pages. Real Phase 1 URLs are added here as they are built; the dev sample posts
-// stand in for the single-post template until the launch posts exist.
+// Key pages: every Phase 1 page and post, plus the archive, search and 404 templates.
 const PAGES = [
 	{ name: 'home', path: '/' },
 	{ name: 'military-time-chart', path: '/military-time-chart/' },
 	{ name: 'what-is-a-timesheet', path: '/what-is-a-timesheet/' },
 	{ name: 'timesheet-template', path: '/timesheet-template/' },
 	{ name: 'blog-archive', path: '/blog/' },
-	{ name: 'single-post', path: '/dev-sample-long-post-with-faq/' },
-	{ name: 'category-archive', path: '/category/guides/' },
-	{ name: 'tag-archive', path: '/tag/sample/' },
-	{ name: 'search', path: '/?s=sample' },
+	{ name: 'post-overtime', path: '/how-to-calculate-overtime-pay/' },
+	{ name: 'post-lunch', path: '/lunch-break-rules/' },
+	{ name: 'post-decimal', path: '/decimal-hours-explained/' },
+	{ name: 'about-us', path: '/about-us/' },
+	{ name: 'contact', path: '/contact/' },
+	{ name: 'privacy-policy', path: '/privacy-policy/' },
+	{ name: 'terms', path: '/terms/' },
+	{ name: 'category-archive', path: '/category/overtime-pay-rules/' },
+	{ name: 'tag-archive', path: '/tag/overtime/' },
+	{ name: 'search', path: '/?s=overtime' },
 	{ name: '404', path: '/this-page-does-not-exist/', status: 404 },
 ];
 

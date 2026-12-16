@@ -1,0 +1,174 @@
+{
+	"_readme": "Site content source. Each entry's body is content/<file>. Imported by dev/import-content.php (dev site) and the content export. SEO titles leave room for ' | ' + the site name, which Rank Math appends via %sep% %sitename%.",
+	"lastReviewed": "2026-12-16",
+	"entries": [
+		{
+			"type": "timetools_tool",
+			"slug": "time-card-calculator",
+			"file": "time-card-calculator.html",
+			"title": "Time Card Calculator",
+			"tool": "time-card-calculator",
+			"front": true,
+			"seo": {
+				"focus": "time card calculator",
+				"title": "Time Card Calculator with Lunch & Overtime",
+				"description": "Free time card calculator with lunch, overtime and split shifts. Add up weekly or biweekly hours, get decimal totals and print a timesheet. No sign-up."
+			}
+		},
+		{
+			"type": "page",
+			"slug": "military-time-chart",
+			"file": "military-time-chart.html",
+			"title": "Military Time Chart",
+			"seo": {
+				"focus": "military time chart",
+				"title": "Military Time Chart: 0000 to 2359 + Converter",
+				"description": "Military time chart for every hour from 0000 to 2359, with standard time, how each time is said, a free converter, and easy rules to convert by hand."
+			}
+		},
+		{
+			"type": "page",
+			"slug": "what-is-a-timesheet",
+			"file": "what-is-a-timesheet.html",
+			"title": "What Is a Timesheet?",
+			"excerpt": "A plain-English guide to timesheets: what they include, paper vs spreadsheet vs app, timesheet vs time card, and what US employers must record under the FLSA.",
+			"seo": {
+				"focus": "what is a timesheet",
+				"title": "What Is a Timesheet? Definition, Types & Rules",
+				"description": "What is a timesheet? Learn what one includes, the main types, how it differs from a time card, and what US employers must record under the FLSA."
+			},
+			"image": "what-is-a-timesheet"
+		},
+		{
+			"type": "page",
+			"slug": "timesheet-template",
+			"file": "timesheet-template.html",
+			"title": "Timesheet Template",
+			"seo": {
+				"focus": "timesheet template",
+				"title": "Free Timesheet Template: Weekly & Biweekly",
+				"description": "Free printable timesheet template in weekly and biweekly versions, with lunch columns and signature lines. Print it or save it as a PDF in seconds."
+			}
+		},
+		{
+			"type": "post",
+			"slug": "how-to-calculate-overtime-pay",
+			"file": "how-to-calculate-overtime-pay.html",
+			"title": "How to Calculate Overtime Pay",
+			"category": "overtime-pay-rules",
+			"excerpt": "The federal 40-hour rule, why biweekly pay periods are counted week by week, California daily overtime and double time, and worked examples you can check.",
+			"image": "overtime-pay",
+			"seo": {
+				"focus": "how to calculate overtime pay",
+				"title": "How to Calculate Overtime Pay (With Examples)",
+				"description": "How to calculate overtime pay step by step: the federal 40-hour rule, biweekly pay periods, California daily overtime and double time, with examples."
+			},
+			"tags": [
+				"overtime",
+				"pay"
+			]
+		},
+		{
+			"type": "post",
+			"slug": "lunch-break-rules",
+			"file": "lunch-break-rules.html",
+			"title": "Lunch Break Rules at Work: What Federal Law Actually Says",
+			"category": "overtime-pay-rules",
+			"excerpt": "Federal law does not require a lunch break, but it does decide which breaks are paid. The 20-minute rule, state differences and how to deduct lunch correctly.",
+			"image": "lunch-break",
+			"seo": {
+				"focus": "lunch break rules",
+				"title": "Lunch Break Rules: What Federal Law Actually Says",
+				"description": "Lunch break rules explained: what federal law says, which breaks are paid, the 20-minute rule, how state rules differ, and how to deduct lunch correctly."
+			},
+			"tags": [
+				"breaks",
+				"overtime"
+			]
+		},
+		{
+			"type": "post",
+			"slug": "decimal-hours-explained",
+			"file": "decimal-hours-explained.html",
+			"title": "Decimal Hours Explained: Convert Minutes to Decimal Hours",
+			"category": "timesheet-help",
+			"excerpt": "Why payroll uses decimal hours, how to convert any number of minutes, a full 1–60 minute chart, worked pay examples and the 7.45 vs 7.75 mistake to avoid.",
+			"image": "decimal-hours",
+			"seo": {
+				"focus": "decimal hours",
+				"title": "Decimal Hours Explained: Minutes to Decimal Chart",
+				"description": "Decimal hours explained: how to convert minutes to decimal hours, a full 1–60 minute chart, worked payroll examples, and the 7.45 vs 7.75 mistake."
+			},
+			"tags": [
+				"decimal hours",
+				"pay"
+			]
+		},
+		{
+			"type": "page",
+			"slug": "about-us",
+			"file": "about-us.html",
+			"title": "About Us",
+			"seo": {
+				"focus": "about us",
+				"title": "About Us: How Our Time Card Calculator Works",
+				"description": "About us: why this free time card calculator exists, the official US Department of Labor sources behind its rules, and how every figure is tested."
+			}
+		},
+		{
+			"type": "page",
+			"slug": "contact",
+			"file": "contact.html",
+			"title": "Contact",
+			"seo": {
+				"focus": "contact",
+				"title": "Contact Us: Questions, Corrections & Feedback",
+				"description": "Contact us with questions, corrections or suggestions about the time card calculator and guides. A real person reads every message and replies by email."
+			}
+		},
+		{
+			"type": "page",
+			"slug": "privacy-policy",
+			"file": "privacy-policy.html",
+			"title": "Privacy Policy",
+			"seo": {
+				"focus": "privacy policy",
+				"title": "Privacy Policy: Your Entries Stay in Your Browser",
+				"description": "Privacy policy: calculator entries stay in your browser and are never sent to our server. No trackers or ad cookies. How contact messages are handled."
+			}
+		},
+		{
+			"type": "page",
+			"slug": "terms",
+			"file": "terms.html",
+			"title": "Terms of Use",
+			"seo": {
+				"focus": "terms of use",
+				"title": "Terms of Use: Estimates, Not Payroll Advice",
+				"description": "Terms of use for the time card calculator and guides: results are estimates, not payroll or legal advice. Verify your pay with your employer and state."
+			}
+		}
+	],
+	"images": {
+		"overtime-pay": {
+			"alt": "How to calculate overtime pay: 40 regular hours at $20 plus 10 overtime hours at $30 equals $1,100 gross pay",
+			"title": "Overtime pay example",
+			"caption": "Overtime is paid at 1.5 times the regular rate for hours over 40 in a workweek."
+		},
+		"lunch-break": {
+			"alt": "Lunch break rules on a workday timeline: two short paid breaks and an unpaid 30-minute meal from 12:00 to 12:30",
+			"title": "Paid breaks and an unpaid meal period in a workday",
+			"caption": "Short breaks are paid work time; a bona fide meal period can be unpaid."
+		},
+		"decimal-hours": {
+			"alt": "Decimal hours example: 7 hours 45 minutes equals 7.75 hours, and 15, 30 and 45 minutes equal 0.25, 0.50 and 0.75",
+			"title": "Minutes to decimal hours",
+			"caption": "Divide minutes by 60 to get decimal hours."
+		},
+		"what-is-a-timesheet": {
+			"alt": "What is a timesheet: a weekly timesheet with in, lunch and out times adding up to a 40-hour week",
+			"title": "Example weekly timesheet",
+			"caption": "A simple weekly timesheet: start, lunch and end times with daily and weekly totals."
+		}
+	}
+}
