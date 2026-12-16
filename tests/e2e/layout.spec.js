@@ -58,6 +58,16 @@ for (const p of PAGES) {
 				const res = await page.goto(p.path, { waitUntil: 'networkidle' });
 				expect(res.status(), 'HTTP status').toBe(p.status || 200);
 
+				// A full-page screenshot does not scroll, so load lazy images first.
+				await page.evaluate(() =>
+					Promise.all(
+						[...document.querySelectorAll('img[loading="lazy"]')].map((img) => {
+							img.loading = 'eager';
+							return img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; });
+						})
+					)
+				);
+
 				await page.screenshot({
 					path: `test-results/screenshots/${p.name}-${width}.png`,
 					fullPage: true,

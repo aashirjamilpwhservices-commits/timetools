@@ -95,11 +95,12 @@ function timetools_core_launch_faq( DOMElement $section, $slug ) {
 /**
  * Converts a content file's HTML to block markup.
  *
- * @param string $html Content HTML.
- * @param string $slug Entry slug.
+ * @param string        $html     Content HTML.
+ * @param string        $slug     Entry slug.
+ * @param callable|null $image_cb Returns an attachment ID for an image name (in-content images).
  * @return string
  */
-function timetools_core_launch_to_blocks( $html, $slug ) {
+function timetools_core_launch_to_blocks( $html, $slug, $image_cb = null ) {
 	$doc = new DOMDocument();
 	libxml_use_internal_errors( true );
 	$doc->loadHTML( '<?xml encoding="utf-8" ?><div id="tt-root">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
@@ -129,6 +130,13 @@ function timetools_core_launch_to_blocks( $html, $slug ) {
 				$attrs['className'] = $extra;
 			}
 			$out .= '<!-- wp:table ' . wp_json_encode( $attrs ) . ' --><figure class="wp-block-table' . ( $extra ? ' ' . esc_attr( $extra ) : '' ) . '">' . $inner . '</figure><!-- /wp:table -->';
+		} elseif ( 'figure' === $tag && 'wp-block-image' === $class && $node->getAttribute( 'data-image' ) && $image_cb ) {
+			$att = (int) call_user_func( $image_cb, $node->getAttribute( 'data-image' ) );
+			if ( $att ) {
+				$alt     = (string) get_post_meta( $att, '_wp_attachment_image_alt', true );
+				$caption = wp_get_attachment_caption( $att );
+				$out    .= '<!-- wp:image {"id":' . $att . ',"sizeSlug":"large","linkDestination":"none"} --><figure class="wp-block-image size-large"><img src="' . esc_url( (string) wp_get_attachment_image_url( $att, 'large' ) ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $att . '"/>' . ( $caption ? '<figcaption class="wp-element-caption">' . esc_html( $caption ) . '</figcaption>' : '' ) . '</figure><!-- /wp:image -->';
+			}
 		} elseif ( 'section' === $tag && 'faq' === $class ) {
 			$out .= timetools_core_launch_faq( $node, $slug );
 		} else {
@@ -343,8 +351,15 @@ function timetools_core_install_launch_content( $mode = 'missing' ) {
 		if ( ! empty( $entry['file'] ) ) {
 			$html = (string) file_get_contents( $dir . '/' . basename( $entry['file'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 			// Internal links are written root-relative in the files; WordPress decides the real URL.
-			$html = preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html );
-			$body = timetools_core_launch_to_blocks( $html, $entry['slug'] );
+			$html   = preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html );
+			$images = isset( $manifest['images'] ) ? $manifest['images'] : array();
+			$body   = timetools_core_launch_to_blocks(
+				$html,
+				$entry['slug'],
+				function ( $name ) use ( $dir, $images ) {
+					return isset( $images[ $name ] ) ? timetools_core_launch_image( $dir, $name, $images[ $name ], 0 ) : 0;
+				}
+			);
 		}
 		$args = array(
 			'post_type'    => $entry['type'],

@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** Phase 4 — SEO and publishing readiness. Checkpoint 3 approved 2026-12-16.
+**Current phase:** Phase 5 — QA. Phase 4 finished 2026-12-16 (Checkpoint 3 approved 2026-12-16).
 
 ## Done
 - Phase 0: cloud environment, WordPress Playground dev site with Rank Math (free),
@@ -20,10 +20,8 @@
   12/24-hour format.
 - Phase 3 pages and content: Military Time Chart + converter tool, Timesheet Template tool
   (weekly/biweekly, print), contact form (nonce, honeypot, time trap, 3/hour limit, mail
-  only, nothing stored). Content lives in `content/` (HTML + `manifest.json` with Rank Math
-  title/description/focus keyword) and is imported by `dev/import-content.php`: homepage
-  text, 3 Phase 1 pages, about/contact/privacy/terms, 3 launch posts (+ the guide page),
-  4 WebP diagrams. Tables are keyboard-scrollable on phones.
+  only, nothing stored). Content: homepage text, 3 Phase 1 pages, about/contact/privacy/
+  terms, 3 launch posts (+ the guide page), WebP diagrams. Tables are keyboard-scrollable on phones.
 - Verified: unit 58/58; `php -l` clean; PHPCS clean; Playwright 118/118 (layout of 16 URLs
   at 6 widths, navigation, calculator, converter, template print, contact delivered /
   honeypot / too fast / rate limit / invalid, one H1 + TOC + FAQ schema equal to visible
@@ -34,16 +32,18 @@
   Software Application on the 3 tool pages, Article/BlogPosting on articles, breadcrumbs);
   sitemap fixed (no duplicate home, Blog listed); llms.txt; security headers + hash-based CSP;
   category titles/descriptions; SEO titles fit 50–60 with the site name.
+- Phase 4 finish: all 15 official links checked against the live sources; 12/24-hour clock
+  diagram on the Military Time Chart (lazy-loaded on tool pages); Rank Math scores measured
+  (70–83; 90+ target removed by the owner, see `DECISIONS.md`); Lighthouse on all 12 pages:
+  Performance 98–100, Accessibility, Best Practices and SEO 100, CLS 0 (mobile and desktop);
+  owner publishing guide `docs/publishing.md`.
 - Verified: unit 102/102 (incl. content SEO rules); `php -l`, PHPCS clean; Playwright
   125/125 (adds a crawl of every sitemap URL: meta lengths, canonical, robots, one H1,
   schema set, images, internal links; robots.txt, llms.txt, noindex, headers, no CSP errors).
 
 ## Next
-- Rank Math score: measured in the editor at 65–80. 90+ conflicts with the brief's
-  1,200–1,500 words and ≤1% density without Content AI — owner decision pending.
-- Official links not yet re-checked (dol.gov, ecfr.gov, dir.ca.gov blocked here).
-- PageSpeed scores, then Phase 5 QA.
-- Before Phase 5: GitHub updater, `release.yml`, `bin/bump-version`.
+- Phase 5 QA (brief Part 5 list), ending with Checkpoint 4 (QA report + screenshots).
+- Update testing needs the GitHub updater, `release.yml` and `bin/bump-version` first.
 
 ## Not done yet / notes
 - PR workflow not yet run on GitHub (runs on the first pull request).

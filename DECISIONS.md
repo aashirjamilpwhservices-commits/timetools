@@ -110,9 +110,13 @@ decision that can be revisited.
 - **About page** describes the site, methodology and sources without naming a person or
   company: the owner has not supplied those, and inventing them is not allowed. Owner to
   supply the publisher/author name before launch.
-- **Official links** (dol.gov, ecfr.gov, dir.ca.gov) could not be fetched from this
-  environment (hosts not allowed). They are well-established official URLs; verify them
-  with a link check before launch.
+- **Official links**: all 15 verified 2026-12-16 after the owner allowed www.dol.gov,
+  www.ecfr.gov and www.dir.ca.gov: every page loads, and each fact the content cites was found
+  on it (DOL breaks 5–20 min paid / 30+ min meals unpaid; 785.18, 785.19, 785.48 rounding,
+  778.104 no averaging; FS #21 3-year/2-year retention; FS #22, #23; CA DIR daily OT, double
+  time, 7th day, meal periods and 1-hour penalty). dol.gov refuses scripted requests (403) and
+  ecfr.gov redirects them to a captcha host, so dol.gov was read in a browser and eCFR through
+  its official versioner API. External links are therefore not part of the automated tests.
 
 ## Phase 4 (SEO and publishing readiness)
 - **Launch content ships in the plugin** (`timetools-core/launch-content/`, installer in
@@ -143,3 +147,43 @@ decision that can be revisited.
 - **Rank Math TOC check**: the theme's automatic TOC is declared to Rank Math. The homepage
   tool entry gets the same test exclusions Rank Math applies to a static homepage.
 - **Dev site name** is "Time Tools" (provisional) so title lengths are realistic.
+
+### Rank Math score target removed (owner decision, 2026-12-16)
+The brief's "Rank Math 90+ on every page" is **removed from the acceptance criteria**. Rank
+Math 1.0.285 (free) scores out of 105 points, and 90 needs ~95. With the brief's other rules
+it is out of reach: Content AI (5 pts) fails without a paid/credit connection; density capped
+at 1% earns at most 3 of 6 (full points need >1%); 1,200–1,500 words earn 3 of 8 (full points
+need 2,500+). The owner chose to keep the content rules: **no lengthening, no filler, no
+higher keyword density; a diagram only where it genuinely helps the reader** (one added: the
+12/24-hour clock on the Military Time Chart). Rank Math is still used for all metadata,
+schema and the sitemap, and its other checks are met where honest.
+
+Scores measured in the block editor on the dev site, 2026-12-16 (Rank Math 1.0.285; on the dev
+site's IP address Rank Math cannot tell internal links from external ones, so the measurement
+treats same-site links as internal, as it does on a real domain):
+
+| Page | Score | Points lost (of 105) |
+|---|---|---|
+| / (Time Card Calculator) | 74 | homepage tests: 85 max; images 6, alt 2, density 6, length 3, Content AI 5 |
+| /military-time-chart/ | 74 | images 5, density 6, length 5, external links 6, Content AI 5 |
+| /what-is-a-timesheet/ | 80 | images 5, density 6, length 5, Content AI 5 |
+| /timesheet-template/ | 77 | images 6, alt 2, density 6, length 5, Content AI 5 |
+| /how-to-calculate-overtime-pay/ | 80 | images 5, density 6, length 5, Content AI 5 |
+| /lunch-break-rules/ | 80 | images 5, density 6, length 5, Content AI 5 |
+| /decimal-hours-explained/ | 83 | images 5, density 3, length 5, Content AI 5 |
+| /about-us/ | 76 | images 6, alt 2, density 6, length 6, Content AI 5 |
+| /contact/ | 76 | images 6, alt 2, density 3, length 8, title number 1, Content AI 5 |
+| /privacy-policy/ | 70 | images 6, alt 2, density 6, length 6, external links 6, Content AI 5 |
+| /terms/ | 76 | images 6, alt 2, density 3, length 8, title number 1, Content AI 5 |
+
+Density stays at the brief's limit (≤1%) and is not raised to reach Rank Math's bands;
+every other content rule (keyword in title, description, first 100 words, an H2, slug,
+image alt where an image exists; 50–60 / 140–160 meta lengths) is enforced by tests.
+
+### Lighthouse (2026-12-16)
+Lighthouse 12 on all 12 indexable pages of the dev site, mobile and desktop presets:
+Performance 98–100, Accessibility 100, Best Practices 100, SEO 100; CLS 0; LCP 1.5–2.1 s on
+mobile (simulated slow 4G), 0.4–0.5 s on desktop. Server response on the dev site is ~0.9–1.4 s
+because WordPress Playground runs PHP in WebAssembly; a normal host with a page cache is
+much faster. One-year cache headers for theme/plugin files are host configuration
+(`docs/publishing.md`).

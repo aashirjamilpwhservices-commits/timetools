@@ -53,6 +53,9 @@ Source paths: `wp-content/themes/timetools-theme/`, `wp-content/plugins/timetool
 - No hard-coded domain or brand name. Use WordPress URL APIs. No trademarked names
   (ADP, QuickBooks, Clockify, Homebase, etc.) in brand, titles, headings or URLs.
 - Build only Phase 1 scope (see brief Part 3). No Phase 2 pages, stubs, or links to them.
+- **Owner override (2026-12-16):** the brief's "Rank Math 90+" target is removed. Never
+  lengthen content, add filler or raise keyword density to chase the score; report actual
+  scores. Details and per-page scores: `DECISIONS.md`.
 - Vanilla JS only (no jQuery, no front-end frameworks). WordPress coding standards,
   prefixed everything, sanitize input, escape output, nonces + capability checks.
 

@@ -193,6 +193,11 @@
 			"alt": "What is a timesheet: a weekly timesheet with in, lunch and out times adding up to a 40-hour week",
 			"title": "Example weekly timesheet",
 			"caption": "A simple weekly timesheet: start, lunch and end times with daily and weekly totals."
+		},
+		"military-time-clock": {
+			"alt": "Military time chart on a clock face: 1 to 12 on the inner ring and 13 to 23 and 00 on the outer ring, so 3 PM is 1500",
+			"title": "12-hour and 24-hour clock",
+			"caption": "Each afternoon hour on the outer ring is the inner-ring hour plus 12. Noon is 1200; midnight is 0000."
 		}
 	},
 	"categories": {

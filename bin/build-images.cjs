@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds the original featured graphics for the guides (no stock photos, no AI images):
 // simple teal diagrams drawn in HTML, screenshotted with Playwright at 1200×675, then
-// saved as WebP by bin/to-webp.py. Dev-only. Output: content/images/<name>.webp
-// Usage: node bin/build-images.cjs
+// saved as WebP by bin/to-webp.py. Dev-only. Output: launch-content/images/<name>.webp
+// Usage: node bin/build-images.cjs [name ...]   (no names: build all)
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const path = require('path');
@@ -10,7 +10,7 @@ const fs = require('fs');
 
 const root = path.join(__dirname, '..');
 const fonts = path.join(root, 'wp-content/themes/timetools-theme/assets/fonts');
-const out = path.join(root, 'content/images');
+const out = path.join(root, 'wp-content/plugins/timetools-core/launch-content/images');
 const fontFiles = fs.readdirSync(fonts).filter((f) => f.endsWith('.woff2'));
 const face = fontFiles.map((f) => {
 	const w = (f.match(/(400|500|600)/) || ['400'])[0];
@@ -30,6 +30,24 @@ body{width:1200px;height:675px;font-family:P,sans-serif;color:#0f172a;background
 `;
 
 const graphics = {
+	'military-time-clock': (() => {
+		const pos = (i, r) => { const a = (i / 12) * 2 * Math.PI - Math.PI / 2; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)]; };
+		let marks = '';
+		for (let i = 1; i <= 12; i++) {
+			const [x1, y1] = pos(i, 150); const [x2, y2] = pos(i, 235);
+			marks += `<text x="${x1}" y="${y1}" font-size="34" font-weight="600" fill="#0f172a" text-anchor="middle" dominant-baseline="central">${i}</text>`;
+			marks += `<text x="${x2}" y="${y2}" font-size="30" font-weight="600" fill="#0f766e" text-anchor="middle" dominant-baseline="central">${i === 12 ? '00' : String(i + 12)}</text>`;
+		}
+		return `<div class="card" style="width:1140px;display:flex;align-items:center;gap:48px;padding:20px 40px">
+		<svg width="600" height="600" viewBox="0 0 600 600" style="flex:none">
+			<circle cx="300" cy="300" r="280" fill="#f0fdfa" stroke="#0f766e" stroke-width="6"/>
+			<circle cx="300" cy="300" r="192" fill="#fff" stroke="#99f6e4" stroke-width="4"/>
+			${marks}<circle cx="300" cy="300" r="8" fill="#0f766e"/></svg>
+		<div style="font-size:44px;line-height:1.35;font-weight:600">
+			<p style="margin:0">Inner: 12-hour</p>
+			<p style="margin:16px 0 0;color:#0f766e">Outer: military</p>
+			<p style="margin:40px 0 0">3 PM → <span style="color:#0f766e">1500</span></p></div></div>`;
+	})(),
 	'overtime-pay': `<div class="card" style="width:860px">
 		<p class="eyebrow">Overtime pay = 1.5 × rate after 40 hours</p>
 		<div class="row"><span class="muted">Regular 40.00 h × $20.00</span><b>$800.00</b></div>
@@ -64,14 +82,15 @@ const graphics = {
 (async () => {
 	const browser = await chromium.launch();
 	const page = await browser.newPage({ viewport: { width: 1200, height: 675 }, deviceScaleFactor: 1 });
-	for (const [name, html] of Object.entries(graphics)) {
+	const only = process.argv.slice(2);
+	for (const [name, html] of Object.entries(graphics).filter(([n]) => !only.length || only.includes(n))) {
 		await page.setContent(`<!doctype html><style>${css}</style><body>${html}</body>`);
 		await page.evaluate(() => document.fonts.ready);
 		const png = path.join(out, `${name}.png`);
 		await page.screenshot({ path: png });
 		execFileSync('python3', [path.join(__dirname, 'to-webp.py'), png, path.join(out, `${name}.webp`)]);
 		fs.unlinkSync(png);
-		console.log(`built content/images/${name}.webp`);
+		console.log(`built launch-content/images/${name}.webp`);
 	}
 	await browser.close();
 })();
