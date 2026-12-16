@@ -87,8 +87,7 @@ decision that can be revisited.
   each top-level element to a normal block (paragraph, heading, list, table, shortcode,
   Rank Math FAQ block, custom HTML) and creates or updates the entry by slug. Internal
   links are written root-relative and resolved with `home_url()` at import (no hard-coded
-  domain). How this content reaches the live site is settled in Phase 4 (export from the
-  dev site, imported with the standard WordPress importer) — nothing is pushed to a live site.
+  domain). (Superseded in Phase 4: see "Launch content".)
 - **Tools share one pattern**: each has a pure `engine.js` (unit-tested) and `ui.js`;
   `bin/build-assets.mjs` bundles them into one deferred classic script per tool
   (`calculator.min.js`, committed; CI checks it is current). The `.tt-tool` panel styles
@@ -105,11 +104,42 @@ decision that can be revisited.
 - **Featured images**: original teal diagrams drawn in HTML and rendered to 1200×675 WebP
   by `bin/build-images.cjs` (no stock photos of people, no AI images). Alt text includes
   the focus keyword naturally.
-- **SEO titles** are 42–49 characters before ` %sep% %sitename%`, so with a site name of
-  about 5–10 characters they land in the 50–60 range. Re-check when the brand is chosen.
+- **SEO titles** are 37–47 characters before ` %sep% %sitename%`, so with a site name of
+  up to 10 characters they land in the 50–60 range (unit test enforces it; e2e checks the
+  rendered title). Re-check when the brand is chosen.
 - **About page** describes the site, methodology and sources without naming a person or
   company: the owner has not supplied those, and inventing them is not allowed. Owner to
   supply the publisher/author name before launch.
 - **Official links** (dol.gov, ecfr.gov, dir.ca.gov) could not be fetched from this
   environment (hosts not allowed). They are well-established official URLs; verify them
   with a link check before launch.
+
+## Phase 4 (SEO and publishing readiness)
+- **Launch content ships in the plugin** (`timetools-core/launch-content/`, installer in
+  `includes/launch-content.php`): Tools → Launch content (administrators, nonce) creates only
+  the entries that do not exist yet and never changes or deletes existing content. The one
+  exception is WordPress's own unpublished Privacy Policy draft, which it replaces. A WXR
+  export was rejected: its images would be fetched from the dev site, which is not public.
+  The dev setup runs the same installer in "update" mode, so tests cover what the owner runs.
+- **Schema through Rank Math**: tool pages carry Rank Math's own Software Application schema
+  (price 0, editable in its Schema tab); the timesheet guide carries Article; posts use Rank
+  Math's default (BlogPosting); About/Contact/Privacy/Terms have no default schema (WebPage).
+  SoftwareApplication is used because it is the type Rank Math free can edit (the brief
+  allows it). Organization/WebSite are kept on every page (`rank_math/schema/add_global_entities`).
+- **Sitemap**: with a tool as homepage there is no WordPress front page, so Rank Math listed
+  `/` twice and left out `/blog/`; the plugin swaps the duplicate for the Blog page. Tag
+  archives and search stay noindex (thin pages); category archives are indexed and have
+  their own Rank Math titles and descriptions.
+- **llms.txt** is served by the plugin in the brief's format (`# name`, `> tagline`,
+  `## Pages`, `## Posts`, Markdown links with excerpts). Rank Math's llms.txt module is not
+  used (it adds a credit line, a sitemap section and per-post-type sections); if the owner
+  turns it on, the plugin steps aside. The tagline (Settings → General) is the summary line.
+- **Security headers** (plugin, front end only): HSTS on HTTPS (1 year, no includeSubDomains
+  or preload: the owner's other subdomains are unknown), nosniff, Referrer-Policy,
+  X-Frame-Options SAMEORIGIN, Permissions-Policy and a CSP with no `unsafe-inline` for scripts:
+  the theme's one-line script and WordPress's speculation rules are allowed by hash. Styles
+  allow inline (WordPress core prints inline styles). No CSP for logged-in users. Analytics
+  added later need their hosts added via the `timetools_csp_directives` filter.
+- **Rank Math TOC check**: the theme's automatic TOC is declared to Rank Math. The homepage
+  tool entry gets the same test exclusions Rank Math applies to a static homepage.
+- **Dev site name** is "Time Tools" (provisional) so title lengths are realistic.

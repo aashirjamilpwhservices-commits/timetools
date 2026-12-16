@@ -39,13 +39,28 @@ function timetools_theme_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'timetools_theme_enqueue_assets', 5 );
 
+/* The theme's only inline script: marks the document as JS-capable before CSS applies. */
+const TIMETOOLS_THEME_INLINE_JS = "document.documentElement.classList.add('js')";
+
+/**
+ * Lets a Content-Security-Policy allow the inline script above by its hash
+ * (the Tools plugin's security headers read this filter).
+ *
+ * @param string[] $hashes CSP hash sources.
+ * @return string[]
+ */
+function timetools_theme_csp_script_hashes( $hashes ) {
+	$hashes[] = "'sha256-" . base64_encode( hash( 'sha256', TIMETOOLS_THEME_INLINE_JS, true ) ) . "'"; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- CSP hash format.
+	return $hashes;
+}
+add_filter( 'timetools_csp_script_hashes', 'timetools_theme_csp_script_hashes' );
+
 /**
  * Preloads the two Poppins weights used above the fold (400 body, 600 headings), and marks
  * the document as JS-capable before CSS applies (avoids a menu flash on mobile).
  */
 function timetools_theme_head_early() {
-	// The CSP allows this exact inline script by its hash (see the plugin's security headers).
-	echo "<script>document.documentElement.classList.add('js')</script>\n";
+	echo '<script>' . TIMETOOLS_THEME_INLINE_JS . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Constant script.
 	foreach ( array( 400, 600 ) as $weight ) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",

@@ -1,5 +1,5 @@
 {
-	"_readme": "Site content source. Each entry's body is content/<file>. Imported by dev/import-content.php (dev site) and the content export. SEO titles leave room for ' | ' + the site name, which Rank Math appends via %sep% %sitename%.",
+	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type.",
 	"lastReviewed": "2026-12-16",
 	"entries": [
 		{
@@ -13,7 +13,9 @@
 				"focus": "time card calculator",
 				"title": "Time Card Calculator with Lunch & Overtime",
 				"description": "Free time card calculator with lunch, overtime and split shifts. Add up weekly or biweekly hours, get decimal totals and print a timesheet. No sign-up."
-			}
+			},
+			"schema": "software",
+			"app": "Time Card Calculator"
 		},
 		{
 			"type": "page",
@@ -22,9 +24,11 @@
 			"title": "Military Time Chart",
 			"seo": {
 				"focus": "military time chart",
-				"title": "Military Time Chart: 0000 to 2359 + Converter",
+				"title": "Military Time Chart 0000–2359 + Free Converter",
 				"description": "Military time chart for every hour from 0000 to 2359, with standard time, how each time is said, a free converter, and easy rules to convert by hand."
-			}
+			},
+			"schema": "software",
+			"app": "Military Time Converter"
 		},
 		{
 			"type": "page",
@@ -34,10 +38,11 @@
 			"excerpt": "A plain-English guide to timesheets: what they include, paper vs spreadsheet vs app, timesheet vs time card, and what US employers must record under the FLSA.",
 			"seo": {
 				"focus": "what is a timesheet",
-				"title": "What Is a Timesheet? Definition, Types & Rules",
+				"title": "What Is a Timesheet? Easy Guide to 3 Types",
 				"description": "What is a timesheet? Learn what one includes, the main types, how it differs from a time card, and what US employers must record under the FLSA."
 			},
-			"image": "what-is-a-timesheet"
+			"image": "what-is-a-timesheet",
+			"schema": "article"
 		},
 		{
 			"type": "page",
@@ -46,8 +51,23 @@
 			"title": "Timesheet Template",
 			"seo": {
 				"focus": "timesheet template",
-				"title": "Free Timesheet Template: Weekly & Biweekly",
+				"title": "Free Timesheet Template: 7-Day & 14-Day Sheets",
 				"description": "Free printable timesheet template in weekly and biweekly versions, with lunch columns and signature lines. Print it or save it as a PDF in seconds."
+			},
+			"schema": "software",
+			"app": "Timesheet Template Maker"
+		},
+		{
+			"type": "page",
+			"slug": "blog",
+			"file": null,
+			"title": "Blog",
+			"excerpt": "Guides to hours, overtime, breaks and timesheets for US workers and small employers.",
+			"role": "posts_page",
+			"seo": {
+				"focus": "timesheet and overtime guides",
+				"title": "Timesheet and Overtime Guides for US Workers",
+				"description": "Plain-English timesheet and overtime guides for US workers and small employers: overtime pay, lunch break rules, decimal hours and how to fill in a time card."
 			}
 		},
 		{
@@ -60,7 +80,7 @@
 			"image": "overtime-pay",
 			"seo": {
 				"focus": "how to calculate overtime pay",
-				"title": "How to Calculate Overtime Pay (With Examples)",
+				"title": "How to Calculate Overtime Pay: 3 Easy Examples",
 				"description": "How to calculate overtime pay step by step: the federal 40-hour rule, biweekly pay periods, California daily overtime and double time, with examples."
 			},
 			"tags": [
@@ -78,7 +98,7 @@
 			"image": "lunch-break",
 			"seo": {
 				"focus": "lunch break rules",
-				"title": "Lunch Break Rules: What Federal Law Actually Says",
+				"title": "Lunch Break Rules Made Easy: The 20-Minute Rule",
 				"description": "Lunch break rules explained: what federal law says, which breaks are paid, the 20-minute rule, how state rules differ, and how to deduct lunch correctly."
 			},
 			"tags": [
@@ -96,7 +116,7 @@
 			"image": "decimal-hours",
 			"seo": {
 				"focus": "decimal hours",
-				"title": "Decimal Hours Explained: Minutes to Decimal Chart",
+				"title": "Decimal Hours Made Easy: 1–60 Minute Chart",
 				"description": "Decimal hours explained: how to convert minutes to decimal hours, a full 1–60 minute chart, worked payroll examples, and the 7.45 vs 7.75 mistake."
 			},
 			"tags": [
@@ -111,9 +131,10 @@
 			"title": "About Us",
 			"seo": {
 				"focus": "about us",
-				"title": "About Us: How Our Time Card Calculator Works",
+				"title": "About Us: How We Keep 3 Free Tools Accurate",
 				"description": "About us: why this free time card calculator exists, the official US Department of Labor sources behind its rules, and how every figure is tested."
-			}
+			},
+			"schema": "none"
 		},
 		{
 			"type": "page",
@@ -122,9 +143,10 @@
 			"title": "Contact",
 			"seo": {
 				"focus": "contact",
-				"title": "Contact Us: Questions, Corrections & Feedback",
+				"title": "Contact Us: Quick, Free Help and Corrections",
 				"description": "Contact us with questions, corrections or suggestions about the time card calculator and guides. A real person reads every message and replies by email."
-			}
+			},
+			"schema": "none"
 		},
 		{
 			"type": "page",
@@ -133,9 +155,10 @@
 			"title": "Privacy Policy",
 			"seo": {
 				"focus": "privacy policy",
-				"title": "Privacy Policy: Your Entries Stay in Your Browser",
+				"title": "Privacy Policy: Free Tools With 0 Trackers",
 				"description": "Privacy policy: calculator entries stay in your browser and are never sent to our server. No trackers or ad cookies. How contact messages are handled."
-			}
+			},
+			"schema": "none"
 		},
 		{
 			"type": "page",
@@ -143,10 +166,11 @@
 			"file": "terms.html",
 			"title": "Terms of Use",
 			"seo": {
-				"focus": "terms of use",
-				"title": "Terms of Use: Estimates, Not Payroll Advice",
+				"focus": "terms",
+				"title": "Terms of Use: Free Estimates, Not Legal Advice",
 				"description": "Terms of use for the time card calculator and guides: results are estimates, not payroll or legal advice. Verify your pay with your employer and state."
-			}
+			},
+			"schema": "none"
 		}
 	],
 	"images": {
@@ -169,6 +193,32 @@
 			"alt": "What is a timesheet: a weekly timesheet with in, lunch and out times adding up to a 40-hour week",
 			"title": "Example weekly timesheet",
 			"caption": "A simple weekly timesheet: start, lunch and end times with daily and weekly totals."
+		}
+	},
+	"categories": {
+		"guides": {
+			"name": "Guides",
+			"description": "Plain-English guides to time cards, timesheets and working hours for US workers and small employers.",
+			"seo": {
+				"title": "Guides to Time Cards, Hours and Timesheets",
+				"description": "Plain-English guides to time cards, timesheets and working hours for US workers and small employers, based on official US Department of Labor rules."
+			}
+		},
+		"overtime-pay-rules": {
+			"name": "Overtime & Pay Rules",
+			"description": "How overtime, breaks and pay work under federal law, with California rules where they differ.",
+			"seo": {
+				"title": "Overtime & Pay Rules: Guides for US Workers",
+				"description": "Overtime and pay rules explained: the federal 40-hour rule, California daily overtime, paid and unpaid breaks, with worked examples and official sources."
+			}
+		},
+		"timesheet-help": {
+			"name": "Timesheet Help",
+			"description": "Help with filling in, totaling and converting timesheet hours, including decimal hours.",
+			"seo": {
+				"title": "Timesheet Help: Hours, Decimals and Totals",
+				"description": "Timesheet help for US workers and small employers: convert minutes to decimal hours, total a week correctly and avoid the mistakes that change your pay."
+			}
 		}
 	}
 }

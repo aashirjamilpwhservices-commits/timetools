@@ -1,7 +1,6 @@
 # Status
 
-**Current phase:** Phase 3 — Phase 1 pages and tools. Checkpoint 2 approved 2026-12-16
-(design system, layouts, deep-teal brand colour).
+**Current phase:** Phase 4 — SEO and publishing readiness. Checkpoint 3 approved 2026-12-16.
 
 ## Done
 - Phase 0: cloud environment, WordPress Playground dev site with Rank Math (free),
@@ -30,13 +29,23 @@
   honeypot / too fast / rate limit / invalid, one H1 + TOC + FAQ schema equal to visible
   FAQs, axe, zero third-party requests).
 
+- Phase 4 so far: launch content moved into the plugin with a safe one-click installer
+  (Tools → Launch content); schema per page via Rank Math (Organization + WebSite sitewide,
+  Software Application on the 3 tool pages, Article/BlogPosting on articles, breadcrumbs);
+  sitemap fixed (no duplicate home, Blog listed); llms.txt; security headers + hash-based CSP;
+  category titles/descriptions; SEO titles fit 50–60 with the site name.
+- Verified: unit 102/102 (incl. content SEO rules); `php -l`, PHPCS clean; Playwright
+  125/125 (adds a crawl of every sitemap URL: meta lengths, canonical, robots, one H1,
+  schema set, images, internal links; robots.txt, llms.txt, noindex, headers, no CSP errors).
+
 ## Next
-- Checkpoint 3: owner reviews the working calculator and pages.
-- Phase 4: Rank Math score check per page, WebApplication/Organization/WebSite schema,
-  llms.txt, security headers, content export for the live site, check official links.
+- Rank Math score: measured in the editor at 65–80. 90+ conflicts with the brief's
+  1,200–1,500 words and ≤1% density without Content AI — owner decision pending.
+- Official links not yet re-checked (dol.gov, ecfr.gov, dir.ca.gov blocked here).
+- PageSpeed scores, then Phase 5 QA.
 - Before Phase 5: GitHub updater, `release.yml`, `bin/bump-version`.
 
 ## Not done yet / notes
 - PR workflow not yet run on GitHub (runs on the first pull request).
-- Owner to supply: site brand name and the publisher/author name for About and bylines.
+- Owner to supply: site brand name (dev uses provisional "Time Tools") and the publisher/author name for About and bylines.
 - Owner: switch GitHub default branch to `main` (Settings → General → Default branch).
