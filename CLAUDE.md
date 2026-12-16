@@ -20,7 +20,7 @@ Assumptions go in `DECISIONS.md`; progress goes in `STATUS.md` (keep both short 
   (`bin/playground.sh` sets it).
 
 ## Permanent slugs (never change after first release)
-<!-- Proposed at Checkpoint 1; confirmed values replace this note once approved. -->
+<!-- Approved by the owner at Checkpoint 1 (2026-12-16). -->
 | Item | Value |
 |---|---|
 | Theme folder / text domain | `timetools-theme` |
@@ -70,8 +70,9 @@ npm run test:e2e             # Playwright: screenshots at 360/390/768/1024/1280/
 (`.github/workflows/pr-checks.yml`) runs the same checks and uploads screenshots.
 
 ## Git rules
-- Never commit secrets, tokens or credentials (GitHub tokens live only in `wp-config.php`
-  constants on the server, never in the repo).
+- Never commit secrets, tokens or credentials. The repository is private; the updater's
+  read-only GitHub token lives only in the server's `wp-config.php` as
+  `TIMETOOLS_GITHUB_TOKEN`, never in the repo, front end, logs or screenshots.
 - Never force-push, delete branches/tags/releases, or rewrite published history.
 
 ## Release rule (word for word from the brief)

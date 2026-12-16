@@ -3,6 +3,24 @@
 Newest first. "Pending" items wait for an owner checkpoint; everything else is a working
 decision that can be revisited.
 
+## 2026-12-16 — Checkpoint 1
+
+- **Approved** (owner chose "Make repo private", accepting the rest of
+  `docs/phase-1-proposal.md`): permanent slugs as listed in `CLAUDE.md`; one repository with
+  tag prefixes `theme-v` / `plugin-v`.
+- **Repository goes private.** The owner switches visibility in GitHub settings (this
+  session's proxy refuses repository-settings writes). Consequences:
+  - The WordPress updater needs a read-only fine-grained GitHub token (Contents: read, this
+    repo only), stored only as a constant in the server's `wp-config.php`
+    (`TIMETOOLS_GITHUB_TOKEN`), never in the repo, HTML, JS, REST responses or logs. It is
+    used for both the release list and the ZIP download.
+  - Once the repo is confirmed private, the owner's brief is committed at `docs/brief.md`
+    so every session can read it. Until then it stays git-ignored.
+  - A playground.wordpress.net preview link cannot download ZIPs from a private repo; owner
+    previews go through staging, or a ZIP the owner uploads to Playground in the browser.
+  - GitHub Actions on a private repo uses the account's included minutes (2,000/month on the
+    free plan); the PR checks take a few minutes per run.
+
 ## 2026-12-16 — Phase 0
 
 - **Cloud environment**: the owner approved a personal "timetools" cloud environment
