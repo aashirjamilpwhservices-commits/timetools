@@ -12,13 +12,21 @@
   `timetools-core` (tool post type, registry, shortcodes, per-page assets, homepage tool
   routing, admin settings, Time Card Calculator shell). Docs: `docs/components.md`,
   `docs/design-system.md`, `docs/adding-a-tool.md`. Changelogs and `.distignore` per package.
-- Verified: unit 2/2; `php -l` clean; PHPCS (WordPress) clean; Playwright 66/66 (10 pages ×
-  6 widths + navigation, keyboard, routing, per-page assets, zero third-party requests).
+- Phase 3 so far: competitor re-check (`docs/competitor-audit.md`); Time Card Calculator
+  engine (`engine.js`, pure, integer minutes/cents) and interface (`ui.js` + `template.php`
+  + `tool.css`, bundled to `calculator.min.js`): 1–4 week periods, up to 4 shifts a day,
+  breaks as minutes or lunch punches, opt-in auto-deduct, overnight shifts, rounding
+  5/6/10/15, Federal / California / custom / no overtime, pay estimate, error list with
+  links to fields, print/PDF timesheet with signature lines, CSV, localStorage + Clear all,
+  12/24-hour format.
+- Verified: unit 50/50; `php -l` clean; PHPCS clean; Playwright 75/75 (layout at 6 widths,
+  navigation, calculator behaviour, saving/clearing, CSV, print, axe on the filled
+  calculator, zero third-party requests, no requests sending calculator data).
 
 ## Next
-- After Checkpoint 2: Phase 3 — competitor re-check, Time Card Calculator (engine + UI +
-  unit tests), Military Time Chart + converter, guide, template page, supporting pages,
-  contact form, 4 blog posts, and a way to deliver page content to the live site.
+- Phase 3 remaining: homepage content, Military Time Chart + converter, guide, template
+  page, supporting pages, contact form, 4 blog posts, and a way to deliver page content to
+  the live site. Then Checkpoint 3 (owner reviews the working calculator).
 - Before Phase 5: GitHub updater, `release.yml`, `bin/bump-version`.
 
 ## Not done yet / notes

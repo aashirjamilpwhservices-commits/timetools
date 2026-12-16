@@ -518,10 +518,11 @@ export function timesheetRows(card, result) {
 		row.push(brk ? `${brk} min` : '', d.worked ? formatHM(d.worked) : '', d.worked ? formatDecimal(d.worked) : '', d.regular ? formatDecimal(d.regular) : '', d.overtime ? formatDecimal(d.overtime) : '', d.double ? formatDecimal(d.double) : '');
 		return row;
 	});
-	const blank = Array(maxShifts * 2 + 1).fill('');
-	const totalCells = (t) => [formatHM(t.worked), formatDecimal(t.worked), formatDecimal(t.regular), formatDecimal(t.overtime), formatDecimal(t.double)];
-	const weekRows = result.weeks.map((w) => [`Week ${w.index + 1} total`, ...blank.slice(1), ...totalCells(w)]);
-	const totalRow = ['Pay period total', ...blank.slice(1), ...totalCells(result.totals)];
+	// Total rows: label, empty In/Out cells, total unpaid break, then the five hour columns.
+	const blank = Array(maxShifts * 2).fill('');
+	const totalCells = (t) => [t.breaks ? `${t.breaks} min` : '', formatHM(t.worked), formatDecimal(t.worked), formatDecimal(t.regular), formatDecimal(t.overtime), formatDecimal(t.double)];
+	const weekRows = result.weeks.map((w) => [`Week ${w.index + 1} total`, ...blank, ...totalCells(w)]);
+	const totalRow = ['Pay period total', ...blank, ...totalCells(result.totals)];
 	return { header, rows, weekRows, totalRow };
 }
 

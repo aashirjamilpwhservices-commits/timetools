@@ -1,1 +1,494 @@
-.tt-tool{background:var(--tt-surface);border:1px solid var(--tt-border);border-radius:var(--tt-radius-lg);box-shadow:var(--tt-shadow-md);padding:var(--tt-space-5);margin-block:var(--tt-space-6)}.tt-tool__title{margin:0 0 var(--tt-space-4);font-size:var(--tt-fs-lg)}.tt-tool__shell{min-height:420px;display:grid;place-items:center;border:1px dashed var(--tt-border-strong);border-radius:var(--tt-radius-md);background:var(--tt-surface-soft)}.tt-tool__placeholder{color:var(--tt-text-muted);margin:0}
+/* Time card calculator. Uses only the theme's design tokens and shared components
+   (.tt-input, .tt-select, .tt-button, .tt-field, .tt-result, .tt-table). */
+.tt-tool {
+	background: var(--tt-surface);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	box-shadow: var(--tt-shadow-md);
+	padding: var(--tt-space-4);
+	margin-block: var(--tt-space-6);
+}
+@media (min-width: 40rem) {
+	.tt-tool {
+		padding: var(--tt-space-5);
+	}
+}
+.tt-tool__title {
+	margin: 0 0 var(--tt-space-4);
+	font-size: var(--tt-fs-lg);
+}
+
+/* The script toggles [hidden]; component display rules must never override it. */
+.tt-tool--time-card [hidden] {
+	display: none !important;
+}
+
+/* Settings */
+.tt-tc-settings {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 0 var(--tt-space-4);
+}
+.tt-tc-settings .tt-field {
+	align-content: start;
+}
+.tt-tc-more {
+	margin: 0 0 var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+}
+.tt-tc-more__summary {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	min-height: var(--tt-control-height);
+	padding: var(--tt-space-2) var(--tt-space-4);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	cursor: pointer;
+	list-style: none;
+}
+.tt-tc-more__summary::-webkit-details-marker {
+	display: none;
+}
+.tt-tc-more__summary .tt-icon {
+	margin-left: auto;
+	flex: none;
+	transition: transform var(--tt-duration) var(--tt-ease);
+}
+.tt-tc-more[open] > .tt-tc-more__summary .tt-icon {
+	transform: rotate(180deg);
+}
+.tt-tc-more__summary:focus-visible {
+	outline: none;
+	box-shadow: var(--tt-focus);
+	border-radius: var(--tt-radius-md);
+}
+.tt-tc-more__hint {
+	font-weight: var(--tt-fw-regular);
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+}
+@media (max-width: 29.99rem) {
+	.tt-tc-more__hint {
+		display: none;
+	}
+}
+.tt-tc-more > .tt-tc-settings {
+	padding: var(--tt-space-2) var(--tt-space-4) 0;
+	border-top: 1px solid var(--tt-border);
+}
+.tt-tc-check {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--tt-space-2);
+	font-size: var(--tt-fs-sm);
+	color: var(--tt-ink);
+}
+.tt-tc-check input {
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin: 0.1rem 0 0;
+	accent-color: var(--tt-accent);
+}
+.tt-tc-auto {
+	grid-column: 1 / -1;
+}
+.tt-tc-auto__fields {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--tt-space-2);
+	font-size: var(--tt-fs-sm);
+	color: var(--tt-text-muted);
+}
+.tt-tc-auto__fields .tt-input {
+	width: 5rem;
+}
+.tt-tc-auto__fields.is-disabled {
+	opacity: 0.7;
+}
+
+/* Days */
+.tt-tc-days {
+	display: grid;
+	gap: var(--tt-space-3);
+	margin-bottom: var(--tt-space-5);
+}
+.tt-tc-week {
+	margin: var(--tt-space-3) 0 0;
+	font-size: var(--tt-fs-base);
+	color: var(--tt-ink);
+}
+.tt-prose .tt-tc-week {
+	margin-top: var(--tt-space-3);
+}
+.tt-tc-day {
+	min-width: 0;
+	margin: 0;
+	padding: var(--tt-space-3);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface);
+	display: grid;
+	gap: var(--tt-space-2);
+}
+.tt-tc-day.has-error {
+	border-color: var(--tt-danger);
+}
+.tt-tc-day__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--tt-space-2);
+}
+.tt-tc-day__name {
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+}
+.tt-tc-day__total {
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-accent-800);
+	font-variant-numeric: tabular-nums;
+}
+.tt-tc-day__shifts {
+	display: grid;
+	gap: var(--tt-space-2);
+}
+.tt-tc-shift {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--tt-space-2);
+}
+.tt-tc-shift__name {
+	flex: 1 0 100%;
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-text-muted);
+}
+.tt-tc-cell {
+	flex: 1 1 8.5rem;
+	min-width: 0;
+	display: grid;
+	gap: 2px;
+}
+.tt-tc-cell__label {
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-text-muted);
+}
+.tt-tc-time {
+	display: flex;
+	gap: var(--tt-space-1);
+}
+.tt-tc-time__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-inline: var(--tt-space-2);
+	font-variant-numeric: tabular-nums;
+}
+.tt-tc-time__mer {
+	flex: 0 0 4.5rem;
+	width: 4.5rem;
+	padding-inline: var(--tt-space-2);
+}
+.tt-tc-shift__remove {
+	flex: none;
+	width: var(--tt-control-height);
+	min-height: var(--tt-control-height);
+	padding: 0;
+	color: var(--tt-text-muted);
+}
+.tt-tc-day__break,
+.tt-tc-day__lunch {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+	align-items: flex-end;
+}
+.tt-tc-day__break {
+	display: grid;
+	gap: 2px;
+	max-width: 12rem;
+}
+.tt-tc-day__break[hidden],
+.tt-tc-day__lunch[hidden] {
+	display: none;
+}
+.tt-tc-day__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--tt-space-1);
+	margin-inline: calc(-1 * var(--tt-space-3));
+}
+.tt-tc-day__actions .tt-button[hidden] {
+	display: none;
+}
+.tt-tc-day__msg {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-1) var(--tt-space-3);
+	font-size: var(--tt-fs-xs);
+}
+.tt-tc-day__msg:empty {
+	display: none;
+}
+.tt-tc-msg--error {
+	color: var(--tt-danger);
+	font-weight: var(--tt-fw-medium);
+}
+.tt-tc-msg--warning {
+	color: var(--tt-warning);
+	font-weight: var(--tt-fw-medium);
+}
+.tt-tc-msg--info {
+	color: var(--tt-text-muted);
+}
+
+/* Wide screens: one row per day — day | shifts | break | total. */
+@media (min-width: 48rem) {
+	.tt-tc-day {
+		grid-template-columns: 7.5rem minmax(0, 1fr) 9.5rem;
+		grid-template-areas:
+			"head shifts break"
+			"head actions actions"
+			"head msg msg";
+		align-items: start;
+		column-gap: var(--tt-space-4);
+	}
+	.tt-tc-day__head {
+		grid-area: head;
+		flex-direction: column;
+		gap: 2px;
+		padding-top: 1.35rem;
+	}
+	.tt-tc-day__shifts {
+		grid-area: shifts;
+	}
+	.tt-tc-day__break,
+	.tt-tc-day__lunch {
+		grid-area: break;
+	}
+	.tt-tc--punches .tt-tc-day,
+	.tt-tc-day:has(.tt-tc-day__lunch:not([hidden])) {
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		grid-template-areas:
+			"head shifts"
+			"head break"
+			"head actions"
+			"head msg";
+	}
+	.tt-tc-day__lunch .tt-tc-cell {
+		flex: 0 1 11rem;
+	}
+	.tt-tc-day__actions {
+		grid-area: actions;
+	}
+	.tt-tc-day__msg {
+		grid-area: msg;
+	}
+	.tt-tc-shift__name {
+		flex-basis: 100%;
+	}
+	.tt-tc-cell {
+		flex: 0 1 11rem;
+	}
+}
+
+/* Results */
+.tt-tc-result {
+	margin-bottom: var(--tt-space-4);
+}
+.tt-tc-result__rule {
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+	text-align: right;
+}
+.tt-tc-result__dec {
+	font-size: var(--tt-fs-base);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-text-muted);
+}
+.tt-result .tt-result__row[hidden],
+.tt-result [hidden] {
+	display: none;
+}
+.tt-tc-result dd,
+.tt-tc-result .tt-result__total-value {
+	font-variant-numeric: tabular-nums;
+}
+.tt-tc-hm {
+	display: inline-block;
+	min-width: 3.5rem;
+	font-weight: var(--tt-fw-regular);
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
+.tt-tc-weeks {
+	padding: 0 var(--tt-space-4) var(--tt-space-3);
+}
+.tt-tc-weeks .tt-table-wrap {
+	margin: 0;
+}
+.tt-tc-weeks .tt-table td,
+.tt-tc-weeks .tt-table th {
+	padding: var(--tt-space-2);
+	font-size: var(--tt-fs-xs);
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.tt-tc-weeks .tt-table th[scope="row"],
+.tt-tc-weeks .tt-table thead th:first-child {
+	text-align: left;
+}
+.tt-tc-pay {
+	border-top: 1px solid var(--tt-border);
+}
+.tt-tc-pay__total dt {
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-tc-issues {
+	padding: var(--tt-space-3) var(--tt-space-5);
+	border-top: 1px solid var(--tt-border);
+	background: var(--tt-danger-soft);
+	font-size: var(--tt-fs-sm);
+}
+.tt-tc-issues__title {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	margin: 0 0 var(--tt-space-1);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-danger);
+}
+.tt-prose .tt-tc-issues__list {
+	margin: 0;
+	padding-left: var(--tt-space-5);
+}
+.tt-tc-issues__list a {
+	color: var(--tt-danger);
+}
+
+/* Actions and notes */
+.tt-tc-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+}
+@media (max-width: 39.99rem) {
+	.tt-tc-actions .tt-button {
+		flex: 1 1 100%;
+	}
+}
+.tt-tc-privacy {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--tt-space-2);
+	margin: var(--tt-space-3) 0 0;
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+.tt-tc-privacy .tt-icon {
+	flex: none;
+	color: var(--tt-accent);
+}
+
+/* Printable timesheet: built by the script, shown only when printing. */
+.tt-timesheet {
+	display: none;
+}
+@media print {
+	.tt-tool {
+		border: 0;
+		box-shadow: none;
+		padding: 0;
+		margin: 0;
+	}
+	.tt-tool .tt-tc,
+	.tt-tool .tt-tool__title {
+		display: none !important;
+	}
+	.tt-timesheet {
+		display: block;
+		color: #000;
+		font-size: 10pt;
+	}
+	html.tt-tc-printing body > :not(.tt-timesheet) {
+		display: none !important;
+	}
+	.tt-timesheet__title {
+		margin: 0 0 8pt;
+		font-size: 16pt;
+	}
+	.tt-timesheet__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4pt 24pt;
+		margin: 0 0 10pt;
+	}
+	.tt-timesheet__meta div {
+		display: flex;
+		gap: 6pt;
+	}
+	.tt-timesheet__meta dt {
+		font-weight: 600;
+	}
+	.tt-timesheet__meta dd {
+		margin: 0;
+	}
+	.tt-timesheet__table {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 0 0 12pt;
+		font-variant-numeric: tabular-nums;
+	}
+	.tt-timesheet__table th,
+	.tt-timesheet__table td {
+		border: 1px solid #999;
+		padding: 3pt 5pt;
+		text-align: left;
+		white-space: nowrap;
+	}
+	.tt-timesheet__table thead th {
+		background: #eee;
+	}
+	.tt-timesheet__sub > *,
+	.tt-timesheet__total > * {
+		font-weight: 600;
+		background: #f4f4f4;
+	}
+	.tt-timesheet__table tr {
+		break-inside: avoid;
+	}
+	.tt-timesheet__signs {
+		display: flex;
+		gap: 24pt;
+		margin-top: 28pt;
+		break-inside: avoid;
+	}
+	.tt-timesheet__sign {
+		flex: 1;
+		display: flex;
+		justify-content: space-between;
+		border-top: 1px solid #000;
+		padding-top: 4pt;
+		font-size: 9pt;
+	}
+	.tt-timesheet__sign span:last-child {
+		min-width: 30%;
+		border-left: 1px solid #000;
+		padding-left: 6pt;
+	}
+	.tt-timesheet__note {
+		margin: 8pt 0 0;
+		font-size: 8pt;
+		color: #333;
+	}
+}

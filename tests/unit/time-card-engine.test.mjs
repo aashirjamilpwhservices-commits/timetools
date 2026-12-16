@@ -345,6 +345,11 @@ describe('card state, print and CSV', () => {
 		const rows24 = timesheetRows({ ...c, format: '24h' }, r);
 		assert.deepEqual(rows24.rows[0].slice(1, 3), ['22:00', '06:00 (+1)']);
 		assert.deepEqual(rows12.totalRow.slice(-5), ['8:00', '8.00', '8.00', '0.00', '0.00']);
+		for (const row of [...rows12.rows, ...rows12.weekRows, rows12.totalRow]) assert.equal(row.length, rows12.header.length);
+		const split = card([[['7:00 am', '11:00 am'], ['1:00 pm', '5:00 pm']]], { weeks: 2 });
+		const rs = timesheetRows(split, computeCard(split));
+		assert.equal(rs.header.length, 11);
+		for (const row of [...rs.rows, ...rs.weekRows, rs.totalRow]) assert.equal(row.length, rs.header.length);
 	});
 	test('CSV export: quoted cells, week totals, pay, formula-safe', () => {
 		const c = card(week(5, ['9:00 am', '5:00 pm']), { employee: '=HYPERLINK("x")', rate: '20' });

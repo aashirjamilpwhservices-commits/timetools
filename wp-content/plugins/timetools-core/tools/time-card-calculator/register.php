@@ -2,8 +2,8 @@
 /**
  * Registers the Time Card Calculator.
  *
- * Phase 2 registers the tool and its shell so routing, templates and asset loading can be
- * tested. The calculator engine and interface are built in Phase 3 (brief Part 4).
+ * The engine.js file (pure calculation module, unit-tested) and ui.js (browser controller) are
+ * bundled by bin/build-assets.mjs into calculator.min.js, which loads only on this tool's page.
  *
  * @package timetools-core
  */
@@ -22,7 +22,9 @@ add_action(
 				'template'   => __DIR__ . '/template.php',
 				'shortcodes' => array( 'time_card_calculator' ),
 				'styles'     => array( 'timetools-time-card' => 'tools/time-card-calculator/tool.css' ),
-				'scripts'    => array(),
+				'scripts'    => array(
+					'timetools-time-card' => array( 'src' => 'tools/time-card-calculator/calculator.min.js' ),
+				),
 				'config'     => array(
 					// Optional gross-pay estimate only. Hours never need a currency (brief Part 2.6).
 					'currency' => 'USD',

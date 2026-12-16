@@ -4,11 +4,12 @@
 //
 // 1. CSS: concatenates assets/src/css/*.css (sorted by file name) → assets/css/main.min.css
 // 2. JS:  minifies each assets/src/js/*.js → assets/js/<name>.min.js
-// 3. Icons: writes inc/icons.php with the SVG path data of ONLY the Material Symbols
+// 3. Tools: bundles each tool's engine.js + ui.js → tools/<tool>/calculator.min.js
+// 4. Icons: writes inc/icons.php with the SVG path data of ONLY the Material Symbols
 //    (Outlined, weight 400) listed in ICONS below — never the full icon set.
 //
 // Usage: node bin/build-assets.mjs
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -21,7 +22,7 @@ export const ICONS = [
 	'menu', 'close', 'schedule', 'calculate', 'print', 'download', 'delete', 'add', 'remove',
 	'keyboard_arrow_down', 'check_circle', 'error', 'info', 'arrow_forward', 'chevron_right', 'search',
 	'lunch_dining', 'bedtime', 'event', 'payments', 'table_view', 'mail', 'article',
-	'format_list_bulleted', 'help', 'description', 'history', 'lock',
+	'format_list_bulleted', 'help', 'description', 'history', 'lock', 'content_copy',
 ];
 
 // Conservative CSS minifier: drops comments and collapses whitespace. Spaces before ':'
@@ -48,6 +49,15 @@ export function minifyJs(js) {
 		.join('\n');
 }
 
+// Joins a tool's pure engine module and its UI module into one IIFE (no module loader,
+// one request, nothing global). The engine stays importable as-is by the unit tests.
+export function bundleTool(engine, ui) {
+	const eng = engine.replace(/^export (const|function|let) /gm, '$1 ');
+	const view = ui.replace(/^import\s*\{[\s\S]*?\}\s*from\s*'\.\/engine\.js';\s*$/m, '');
+	if (/^\s*(import|export)\s/m.test(eng + view)) throw new Error('bundleTool: unexpected import/export left');
+	return minifyJs(`(() => {\n'use strict';\n${eng}\n${view}\n})();`);
+}
+
 function build() {
 	const cssDir = join(theme, 'assets/src/css');
 	const css = readdirSync(cssDir)
@@ -60,6 +70,16 @@ function build() {
 	const jsDir = join(theme, 'assets/src/js');
 	for (const f of readdirSync(jsDir).filter((n) => n.endsWith('.js'))) {
 		writeFileSync(join(theme, 'assets/js', f.replace(/\.js$/, '.min.js')), minifyJs(readFileSync(join(jsDir, f), 'utf8')) + '\n');
+	}
+
+	// Tools: bundle each tool's engine.js + ui.js into one classic deferred script.
+	const toolsDir = join(root, 'wp-content/plugins/timetools-core/tools');
+	for (const tool of readdirSync(toolsDir)) {
+		const dir = join(toolsDir, tool);
+		const engineFile = join(dir, 'engine.js');
+		const uiFile = join(dir, 'ui.js');
+		if (!existsSync(engineFile) || !existsSync(uiFile)) continue;
+		writeFileSync(join(dir, 'calculator.min.js'), bundleTool(readFileSync(engineFile, 'utf8'), readFileSync(uiFile, 'utf8')) + '\n');
 	}
 
 	const symbolsDir = dirname(require.resolve('@material-symbols/svg-400/package.json'));
