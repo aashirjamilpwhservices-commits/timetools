@@ -12,3 +12,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Removal of unused front-end extras (emoji script, core block CSS, global styles).
 - Updates from GitHub Releases (`theme-v*` tags) in Dashboard → Updates, with release notes and safe failure handling.
 - If the tools plugin is inactive, its shortcodes are hidden instead of shown as raw text.
+- Small buttons keep a 44px touch target on touch screens.

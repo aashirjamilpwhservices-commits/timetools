@@ -1,6 +1,7 @@
 # Status
 
-**Current phase:** Phase 5 — QA. Phase 4 finished 2026-12-16 (Checkpoint 3 approved 2026-12-16).
+**Current phase:** Checkpoint 4 — waiting for owner sign-off on `docs/qa-report.md` and
+`docs/qa/screenshots/`. Phase 5 QA finished 2026-12-16.
 
 ## Done
 - Phase 0: cloud environment, WordPress Playground dev site with Rank Math (free),
@@ -47,8 +48,14 @@
   and renamed packages, independent updates, settings kept, deactivate/reactivate, theme
   switch). Docs: `docs/releases-and-updates.md`. Fixed: raw shortcode text with plugin inactive.
 
+- Phase 5 QA: `tests/e2e/qa.spec.js` (focus rings on every focusable element, keyboard-only
+  calculator and FAQ, results update without page movement, emulated Pixel/iPhone/iPad with
+  touch, landscape, long text, clipped text, reduced motion, TOC anchors, article print).
+  Fixed: Add-shift touch target, Timesheet Template control alignment and button wrap.
+  Final run: unit 109/109, browser 137/137, update 13/13, PHPCS clean.
+
 ## Next
-- Phase 5 QA (rest of the brief's list), ending with Checkpoint 4 (QA report + screenshots).
+- Owner sign-off at Checkpoint 4, then Phase 6 (handover docs) and the first release question.
 
 ## Not done yet / notes
 - PR workflow not yet run on GitHub (runs on the first pull request).

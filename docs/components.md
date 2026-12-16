@@ -6,7 +6,7 @@ Run `npm run build` after any CSS/JS change (the PR check fails if built files a
 
 | Component | Markup / how to produce it | Where used |
 |---|---|---|
-| **Button** | `<a class="tt-button">` / `<button class="tt-button">`; variants `--secondary`, `--ghost`, `--danger`, size `--small`. Core button blocks get the same style. | Search, tool actions, 404, CTAs |
+| **Button** | `<a class="tt-button">` / `<button class="tt-button">`; variants `--secondary`, `--ghost`, `--danger`, size `--small` (36px tall with a mouse; 44px on touch screens so it stays an easy touch target). Core button blocks get the same style. | Search, tool actions, 404, CTAs |
 | **Form field** | `<div class="tt-field"><label class="tt-field__label" for=…>…</label><input class="tt-input"> <p class="tt-field__help">…</p><p class="tt-field__error">…</p></div>`; also `.tt-select`, `.tt-textarea`; invalid: `aria-invalid="true"`. 16px text (no iOS zoom), 44px min height. | Calculator, contact form, search |
 | **Card** | `timetools_card( $post, $modifier, $heading )` → `.tt-card` with 16:9 media (image or placeholder icon), eyebrow (category), title link covering the card, excerpt, updated date. `--featured` for pinned guides. Grid: `.tt-grid`. | Blog index, archives, search, related posts |
 | **Callout** | `<div class="tt-callout tt-callout--note|--warning">` + icon + `<div>` content. Default variant = info. | Assumptions beside the tool, legal notes |

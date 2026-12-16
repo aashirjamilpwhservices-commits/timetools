@@ -9,7 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Tools post type (`timetools_tool`, URL base `/tools/`), tool registry, shortcodes and per-page asset loading.
 - "Tool shown on the homepage" setting (Settings → Reading): serves a tool entry at the site root; its own URL redirects there.
 - Time Card Calculator: 1–4 week periods, up to 4 shifts a day, breaks or lunch punches, overnight shifts, rounding, federal/California/custom overtime, pay estimate, print/PDF timesheet, CSV export, saved in the browser only.
-- Military Time converter and Timesheet Template (weekly/biweekly, printable).
+- Military Time converter and Timesheet Template (weekly/biweekly, printable), with aligned controls at every width.
 - Contact form: mail only, nothing stored; nonce, honeypot, time trap and rate limit.
 - Launch content installer (Tools → Launch content): pages, posts, categories, images and SEO fields; never overwrites existing content.
 - Rank Math integration: SoftwareApplication schema on tool pages, sitewide Organization/WebSite, sitemap fixes, table of contents recognised.
