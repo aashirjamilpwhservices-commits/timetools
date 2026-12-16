@@ -3,6 +3,37 @@
 Newest first. "Pending" items wait for an owner checkpoint; everything else is a working
 decision that can be revisited.
 
+## 2026-12-16 — Phase 2 (foundation)
+
+- **Classic PHP theme + theme.json**: full control of HTML for performance; theme.json
+  gives the editor Poppins/width and disables custom colours/sizes/spacing for consistency.
+- **Homepage = tool entry**: plugin option `timetools_front_tool` (Settings → Reading). The
+  `request` filter routes `/` to the entry; `post_type_link` makes its permalink `/`
+  (canonical, sitemap, menus follow); `/tools/<slug>/` 301s to `/`; Rank Math
+  BreadcrumbList removed on the homepage. Verified with Rank Math: canonical `/`, title
+  from the entry, FAQPage schema present, no BreadcrumbList. `show_on_front` = page with
+  "Posts page" = Blog so the blog index stays at `/blog/`.
+- **FAQs**: Rank Math's free FAQ block is the single source (visible content + FAQPage
+  schema). The theme re-renders its markup as the shared `<details>` accordion via
+  `render_block`; if Rank Math's markup ever changes, the block is left as-is.
+- **TOC**: automatic, server-side, on singular pages/posts/tools with ≥3 H2s.
+- **Ad slots** reserve space only when the `timetools_ads_enabled` filter is on (switched
+  on in the same release as ad code). Empty boxes never show before then; no shift after.
+- **Mobile nav**: in-flow panel below the header (not an overlay), so no focus trap or
+  scroll lock is needed. A one-line inline script adds `html.js`; the CSP will allow it by
+  hash (Phase 4).
+- **Assets**: CSS concatenated + conservatively minified by `bin/build-assets.mjs`
+  (no dependencies); built files are committed and CI fails if they are stale.
+  Icons: only the used Material Symbols, inlined as SVG from a generated PHP array.
+- **Accent contrast**: text uses accent 700 (5.5:1); 600 (3.7:1) is decoration only.
+- **PHPCS**: WordPress standard via Composer (dev-only), clean. `dev/` excluded (dev-only
+  Playground script, never shipped); `inc/icons.php` excluded (generated).
+- **Moved to later phases**: GitHub updater + `release.yml` + `bin/bump-version` (before
+  Phase 5 QA); contact form, security headers, llms.txt (Phase 3/4); WebApplication and
+  Organization schema configuration (Phase 4).
+- Dev site: WordPress's default "Hello world!" post and sample page are removed; the default
+  draft Privacy Policy page is published; sample content has an author.
+
 ## 2026-12-16 — Checkpoint 1 (approved)
 
 - Owner approved `docs/phase-1-proposal.md` as written: permanent slugs as listed in

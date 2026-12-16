@@ -1,0 +1,17 @@
+{
+	"name": "timetools/dev",
+	"description": "Dev-only PHP tooling (WordPress Coding Standards). Never shipped in release ZIPs.",
+	"license": "GPL-2.0-or-later",
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"scripts": {
+		"lint": "phpcs"
+	}
+}

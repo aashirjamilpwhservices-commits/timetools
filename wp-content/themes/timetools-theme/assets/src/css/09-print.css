@@ -1,0 +1,35 @@
+/* Print: site chrome, ad slots and controls never print. Tools add their own print rules
+   (e.g. the time card prints only the timesheet). */
+@media print {
+	:root {
+		--tt-shadow-sm: none;
+		--tt-shadow-md: none;
+		--tt-shadow-lg: none;
+	}
+	body {
+		font-size: 11pt;
+		color: #000;
+		background: #fff;
+	}
+	.tt-header,
+	.tt-footer,
+	.tt-breadcrumb,
+	.tt-toc,
+	.tt-ad-slot,
+	[data-affiliate-slot],
+	.tt-related,
+	.tt-skip-link,
+	.tt-no-print {
+		display: none !important;
+	}
+	.tt-main {
+		padding: 0;
+	}
+	a {
+		color: #000;
+		text-decoration: none;
+	}
+	.tt-faq__item {
+		break-inside: avoid;
+	}
+}

@@ -1,0 +1,7 @@
+# Files left out of the release ZIP.
+.distignore
+.DS_Store
+*.map
+assets/src/
+tests/
+node_modules/

@@ -1,0 +1,657 @@
+/* Shared components — each built ONCE and reused on every page (docs/components.md). */
+
+/* Button */
+.tt-button,
+.wp-block-button__link,
+.wp-element-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--tt-space-2);
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-5);
+	border: 1px solid transparent;
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-accent);
+	color: var(--tt-on-accent);
+	font: inherit;
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--tt-duration) var(--tt-ease), border-color var(--tt-duration) var(--tt-ease), color var(--tt-duration) var(--tt-ease);
+}
+.tt-button:hover,
+.wp-block-button__link:hover {
+	background: var(--tt-accent-hover);
+	color: var(--tt-on-accent);
+	text-decoration: none;
+}
+.tt-button--secondary {
+	background: var(--tt-surface);
+	color: var(--tt-ink);
+	border-color: var(--tt-border-strong);
+}
+.tt-button--secondary:hover {
+	background: var(--tt-surface-soft);
+	color: var(--tt-ink);
+	border-color: var(--tt-text-subtle);
+}
+.tt-button--ghost {
+	background: transparent;
+	color: var(--tt-accent);
+}
+.tt-button--ghost:hover {
+	background: var(--tt-accent-50);
+	color: var(--tt-accent-hover);
+}
+.tt-button--danger {
+	background: var(--tt-surface);
+	color: var(--tt-danger);
+	border-color: var(--tt-border-strong);
+}
+.tt-button--danger:hover {
+	background: var(--tt-danger-soft);
+	color: var(--tt-danger);
+	border-color: var(--tt-danger);
+}
+.tt-button--small {
+	min-height: 2.25rem;
+	padding: 0 var(--tt-space-3);
+}
+.tt-button:disabled,
+.tt-button[aria-disabled="true"] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Form field */
+.tt-field {
+	display: grid;
+	gap: var(--tt-space-1);
+	margin-bottom: var(--tt-space-4);
+}
+.tt-field__label {
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-ink);
+}
+.tt-field__help {
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+	margin: 0;
+}
+.tt-field__error {
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-danger);
+	margin: 0;
+}
+.tt-input,
+.tt-select,
+.tt-textarea,
+.tt-search input[type="search"] {
+	width: 100%;
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-3);
+	border: 1px solid var(--tt-border-strong);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface);
+	color: var(--tt-ink);
+	font: inherit;
+	font-size: var(--tt-fs-base); /* 16px: prevents iOS zoom on focus */
+	transition: border-color var(--tt-duration) var(--tt-ease), box-shadow var(--tt-duration) var(--tt-ease);
+}
+.tt-textarea {
+	min-height: 8rem;
+	padding: var(--tt-space-3);
+	resize: vertical;
+}
+.tt-input:hover,
+.tt-select:hover,
+.tt-textarea:hover {
+	border-color: var(--tt-text-subtle);
+}
+.tt-input:focus-visible,
+.tt-select:focus-visible,
+.tt-textarea:focus-visible,
+.tt-search input[type="search"]:focus-visible {
+	border-color: var(--tt-accent-600);
+	box-shadow: 0 0 0 3px var(--tt-accent-100);
+	border-radius: var(--tt-radius-md);
+}
+.tt-input[aria-invalid="true"] {
+	border-color: var(--tt-danger);
+}
+.tt-input:disabled {
+	background: var(--tt-surface-sunken);
+	color: var(--tt-text-subtle);
+}
+
+/* Search form */
+.tt-search {
+	display: flex;
+	gap: var(--tt-space-2);
+	max-width: 32rem;
+}
+.tt-search input[type="search"] {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Card */
+.tt-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--tt-surface);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	overflow: hidden;
+	transition: border-color var(--tt-duration) var(--tt-ease), box-shadow var(--tt-duration) var(--tt-ease);
+}
+.tt-card:hover {
+	border-color: var(--tt-border-strong);
+	box-shadow: var(--tt-shadow-md);
+}
+.tt-card__media {
+	aspect-ratio: 16 / 9;
+	background: var(--tt-surface-sunken);
+	overflow: hidden;
+}
+.tt-card__media--placeholder {
+	display: grid;
+	place-items: center;
+	background: linear-gradient(135deg, var(--tt-accent-50), var(--tt-surface-sunken));
+	color: var(--tt-accent-600);
+}
+.tt-card__media--placeholder .tt-icon {
+	width: 3rem;
+	height: 3rem;
+	opacity: 0.6;
+}
+.tt-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.tt-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tt-space-2);
+	padding: var(--tt-space-5);
+	flex: 1;
+}
+.tt-card__eyebrow {
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-accent);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+.tt-card__title {
+	margin: 0;
+	font-size: var(--tt-fs-lg);
+}
+.tt-card__title a {
+	color: var(--tt-ink);
+	text-decoration: none;
+}
+.tt-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0; /* whole card clickable, one link (no duplicate tab stops) */
+}
+.tt-card__title a:focus-visible {
+	box-shadow: none;
+}
+.tt-card:focus-within {
+	box-shadow: var(--tt-focus);
+}
+.tt-card__excerpt {
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+	margin: 0;
+}
+.tt-card__meta {
+	margin-top: auto;
+	padding-top: var(--tt-space-2);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-subtle);
+}
+.tt-card--featured {
+	border-color: var(--tt-accent-200);
+	background: linear-gradient(180deg, var(--tt-accent-50), var(--tt-surface) 70%);
+}
+.tt-grid {
+	display: grid;
+	gap: var(--tt-space-5);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+/* Callout */
+.tt-callout {
+	display: flex;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-4) var(--tt-space-5);
+	margin: 0 0 var(--tt-space-5);
+	border: 1px solid var(--tt-border);
+	border-left: 4px solid var(--tt-info);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-info-soft);
+	color: var(--tt-text);
+	font-size: var(--tt-fs-sm);
+}
+.tt-callout > .tt-icon {
+	color: var(--tt-info);
+	margin-top: 0.15em;
+}
+.tt-callout > div > :last-child {
+	margin-bottom: 0;
+}
+.tt-callout--note {
+	border-left-color: var(--tt-accent-600);
+	background: var(--tt-accent-50);
+}
+.tt-callout--note > .tt-icon {
+	color: var(--tt-accent);
+}
+.tt-callout--warning {
+	border-left-color: var(--tt-warning);
+	background: var(--tt-warning-soft);
+}
+.tt-callout--warning > .tt-icon {
+	color: var(--tt-warning);
+}
+
+/* Table (also styles core table blocks inside content) */
+.tt-table-wrap,
+.wp-block-table {
+	width: 100%;
+	overflow-x: auto; /* the table scrolls inside its own box; the page never scrolls sideways */
+	margin: 0 0 var(--tt-space-5);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	-webkit-overflow-scrolling: touch;
+}
+.tt-table,
+.wp-block-table table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--tt-fs-sm);
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+}
+.tt-table th,
+.tt-table td,
+.wp-block-table th,
+.wp-block-table td {
+	padding: var(--tt-space-2) var(--tt-space-3);
+	text-align: left;
+	border-bottom: 1px solid var(--tt-border);
+	vertical-align: top;
+}
+.tt-table thead th,
+.wp-block-table thead th {
+	background: var(--tt-surface-soft);
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-semibold);
+	white-space: nowrap;
+}
+.tt-table tbody tr:last-child > *,
+.wp-block-table tbody tr:last-child > * {
+	border-bottom: 0;
+}
+.tt-table tbody tr:nth-child(even),
+.wp-block-table tbody tr:nth-child(even) {
+	background: var(--tt-surface-soft);
+}
+.wp-block-table figcaption {
+	padding: var(--tt-space-2) var(--tt-space-3);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+
+/* Breadcrumb */
+.tt-breadcrumb {
+	margin-bottom: var(--tt-space-4);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+.tt-breadcrumb p,
+.tt-breadcrumb .rank-math-breadcrumb p {
+	margin: 0;
+}
+.tt-breadcrumb a {
+	color: var(--tt-text-muted);
+	text-decoration: none;
+}
+.tt-breadcrumb a:hover {
+	color: var(--tt-accent);
+	text-decoration: underline;
+}
+.tt-breadcrumb .separator {
+	margin-inline: var(--tt-space-1);
+	color: var(--tt-text-subtle);
+}
+.tt-breadcrumb .last {
+	color: var(--tt-text);
+}
+
+/* Table of contents */
+.tt-toc {
+	margin: var(--tt-space-5) 0 var(--tt-space-6);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+}
+.tt-toc > summary {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	min-height: var(--tt-control-height);
+	padding: var(--tt-space-2) var(--tt-space-4);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	cursor: pointer;
+	list-style: none;
+}
+.tt-toc > summary::-webkit-details-marker {
+	display: none;
+}
+.tt-toc > summary .tt-icon--chevron {
+	margin-left: auto;
+	transition: transform var(--tt-duration) var(--tt-ease);
+}
+.tt-toc[open] > summary .tt-icon--chevron {
+	transform: rotate(180deg);
+}
+.tt-toc ol {
+	margin: 0;
+	padding: 0 var(--tt-space-4) var(--tt-space-4) calc(var(--tt-space-4) + 1.25rem);
+	font-size: var(--tt-fs-sm);
+	line-height: var(--tt-lh-snug);
+}
+.tt-toc li {
+	margin: var(--tt-space-2) 0;
+}
+.tt-toc li ol {
+	padding: 0 0 0 var(--tt-space-4);
+	list-style: disc;
+}
+.tt-toc a {
+	color: var(--tt-text);
+	text-decoration: none;
+}
+.tt-toc a:hover {
+	color: var(--tt-accent);
+	text-decoration: underline;
+}
+
+/* FAQ accordion (native details/summary). Used for Rank Math FAQ blocks, core details
+   blocks and any FAQ section — one look everywhere. */
+.tt-faq {
+	margin: 0 0 var(--tt-space-5);
+	border-top: 1px solid var(--tt-border);
+}
+.tt-faq__item,
+.wp-block-details {
+	border-bottom: 1px solid var(--tt-border);
+}
+.tt-faq__question,
+.wp-block-details > summary {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-4) 0;
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	cursor: pointer;
+	list-style: none;
+}
+.tt-faq__question::-webkit-details-marker,
+.wp-block-details > summary::-webkit-details-marker {
+	display: none;
+}
+.tt-faq__question::after,
+.wp-block-details > summary::after {
+	content: "";
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: 0.15em;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--tt-duration) var(--tt-ease);
+}
+.tt-faq__item[open] > .tt-faq__question::after,
+.wp-block-details[open] > summary::after {
+	transform: rotate(180deg);
+}
+.tt-faq .tt-faq__question h3 {
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: var(--tt-lh-snug);
+	letter-spacing: 0;
+}
+.tt-faq__answer,
+.wp-block-details > :not(summary) {
+	padding: 0 0 var(--tt-space-4);
+	color: var(--tt-text);
+}
+.tt-faq__answer > :last-child {
+	margin-bottom: 0;
+}
+
+/* Result panel (calculator results; payslip-like summary) */
+.tt-result {
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	background: var(--tt-surface);
+	box-shadow: var(--tt-shadow-sm);
+	overflow: hidden;
+}
+.tt-result__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-4) var(--tt-space-5);
+	border-bottom: 1px solid var(--tt-border);
+	background: var(--tt-surface-soft);
+}
+.tt-result__title {
+	margin: 0;
+	font-size: var(--tt-fs-base);
+}
+.tt-result__rows {
+	margin: 0;
+	padding: var(--tt-space-2) var(--tt-space-5);
+}
+.tt-result__row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-2) 0;
+	border-bottom: 1px dashed var(--tt-border);
+	font-variant-numeric: tabular-nums;
+}
+.tt-result__row:last-child {
+	border-bottom: 0;
+}
+.tt-result__row dt {
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
+.tt-result__row dd {
+	margin: 0;
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	text-align: right;
+}
+.tt-result__total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-4) var(--tt-space-5);
+	background: var(--tt-accent-50);
+	border-top: 1px solid var(--tt-accent-100);
+	font-variant-numeric: tabular-nums;
+}
+.tt-result__total-value {
+	font-size: var(--tt-fs-xl);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-accent-800);
+}
+.tt-result__note {
+	margin: 0;
+	padding: var(--tt-space-3) var(--tt-space-5);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+	border-top: 1px solid var(--tt-border);
+}
+
+/* Tool intro (the short what / how / included block above every tool). Kept compact so
+   the calculator starts within about one phone screen. */
+.tt-tool-intro {
+	display: grid;
+	gap: var(--tt-space-3);
+	margin: 0 0 var(--tt-space-5);
+}
+@media (min-width: 48rem) {
+	.tt-tool-intro {
+		grid-template-columns: 1fr 1fr;
+		gap: var(--tt-space-4);
+	}
+}
+.tt-tool-intro__panel {
+	padding: var(--tt-space-3) var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+	font-size: var(--tt-fs-xs);
+	line-height: var(--tt-lh-snug);
+}
+@media (min-width: 48rem) {
+	.tt-tool-intro__panel {
+		padding: var(--tt-space-4) var(--tt-space-5);
+		font-size: var(--tt-fs-sm);
+	}
+}
+.tt-tool-intro__panel p {
+	margin: 0 0 var(--tt-space-3);
+}
+.tt-tool-intro__panel > :last-child {
+	margin-bottom: 0;
+}
+.tt-tool-intro .tt-tool-intro__heading {
+	margin: 0 0 var(--tt-space-1);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	letter-spacing: 0;
+}
+.tt-tool-intro ol,
+.tt-tool-intro ul {
+	margin: 0;
+	padding-left: 1.25rem;
+	columns: 2 9rem;
+	column-gap: var(--tt-space-4);
+}
+.tt-tool-intro li {
+	margin: 0 0 var(--tt-space-1);
+	break-inside: avoid;
+}
+.tt-checklist {
+	list-style: none;
+	padding-left: 0 !important;
+}
+.tt-checklist li {
+	position: relative;
+	padding-left: 1.25rem;
+}
+.tt-checklist li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.15em;
+	width: 0.95rem;
+	height: 0.95rem;
+	background: var(--tt-accent-600);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Byline / last-updated line */
+.tt-byline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--tt-space-1) var(--tt-space-4);
+	margin: 0 0 var(--tt-space-5);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+
+
+/* Pagination */
+.tt-pagination {
+	margin-top: var(--tt-space-7);
+}
+.tt-pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+}
+.tt-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: var(--tt-control-height);
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-3);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	color: var(--tt-text);
+	text-decoration: none;
+	font-size: var(--tt-fs-sm);
+}
+.tt-pagination a.page-numbers:hover {
+	border-color: var(--tt-border-strong);
+	background: var(--tt-surface-soft);
+}
+.tt-pagination .current {
+	background: var(--tt-accent);
+	border-color: var(--tt-accent);
+	color: var(--tt-on-accent);
+}
+
+/* Monetisation placeholders (brief Part 7): structure only, no ad code.
+   Space is reserved only when ads are switched on (body.tt-ads-on), so empty boxes never
+   show today and turning ads on later causes no layout shift. */
+.tt-ad-slot {
+	display: none;
+}
+.tt-ads-on .tt-ad-slot {
+	display: block;
+	margin: var(--tt-space-6) auto;
+	width: 100%;
+}
+.tt-ads-on .tt-ad-slot--below-tool,
+.tt-ads-on .tt-ad-slot--in-content {
+	min-height: 280px;
+	max-width: 728px;
+}
+.tt-ads-on .tt-ad-slot--sidebar {
+	min-height: 600px;
+	max-width: 300px;
+}
+[data-affiliate-slot]:empty {
+	display: none;
+}

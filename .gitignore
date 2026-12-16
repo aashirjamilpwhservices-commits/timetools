@@ -8,3 +8,4 @@ playwright-report/
 
 # The owner's brief contains private keyword/competitor strategy: never commit it to this public repo.
 docs/brief.md
+vendor/

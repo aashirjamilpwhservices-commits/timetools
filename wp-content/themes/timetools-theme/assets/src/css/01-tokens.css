@@ -1,0 +1,101 @@
+/* Design tokens — the ONLY place colours, type, spacing, radii, shadows and widths are set.
+   Change a value here and it changes everywhere. Documented in docs/design-system.md.
+   Brand colours are provisional until the owner approves a palette (brief Part 5.3):
+   only --tt-accent-* need to change for a new brand colour. */
+:root {
+	/* Neutrals */
+	--tt-ink: #0f172a;
+	--tt-text: #1e293b;
+	--tt-text-muted: #475569;
+	--tt-text-subtle: #64748b;
+	--tt-surface: #ffffff;
+	--tt-surface-soft: #f8fafc;
+	--tt-surface-sunken: #f1f5f9;
+	--tt-border: #e2e8f0;
+	--tt-border-strong: #cbd5e1;
+
+	/* Provisional accent (deep teal). 600 on white: 5.4:1 contrast. */
+	--tt-accent-50: #f0fdfa;
+	--tt-accent-100: #ccfbf1;
+	--tt-accent-200: #99f6e4;
+	--tt-accent-500: #14b8a6;
+	--tt-accent-600: #0d9488;
+	--tt-accent-700: #0f766e;
+	--tt-accent-800: #115e59;
+	--tt-accent: var(--tt-accent-700);
+	--tt-accent-hover: var(--tt-accent-800);
+	--tt-on-accent: #ffffff;
+
+	/* Status */
+	--tt-success: #15803d;
+	--tt-success-soft: #f0fdf4;
+	--tt-warning: #a16207;
+	--tt-warning-soft: #fefce8;
+	--tt-danger: #b91c1c;
+	--tt-danger-soft: #fef2f2;
+	--tt-info: #1d4ed8;
+	--tt-info-soft: #eff6ff;
+
+	/* Typography */
+	--tt-font: "Poppins", "Poppins Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--tt-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	--tt-fw-regular: 400;
+	--tt-fw-medium: 500;
+	--tt-fw-semibold: 600;
+	--tt-fs-xs: 0.8125rem;   /* 13px helper text, metadata */
+	--tt-fs-sm: 0.875rem;    /* 14px labels, captions */
+	--tt-fs-base: 1rem;      /* 16px body */
+	--tt-fs-md: 1.125rem;    /* 18px lead */
+	--tt-fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* H3 */
+	--tt-fs-xl: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);    /* H2 */
+	--tt-fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);   /* H1 */
+	--tt-lh-tight: 1.25;
+	--tt-lh-snug: 1.4;
+	--tt-lh-body: 1.7;
+
+	/* Spacing scale (4px base) */
+	--tt-space-1: 0.25rem;
+	--tt-space-2: 0.5rem;
+	--tt-space-3: 0.75rem;
+	--tt-space-4: 1rem;
+	--tt-space-5: 1.5rem;
+	--tt-space-6: 2rem;
+	--tt-space-7: 3rem;
+	--tt-space-8: 4rem;
+
+	/* Widths */
+	--tt-width-prose: 44rem;   /* ~70 characters reading width */
+	--tt-width-content: 72rem; /* page container */
+	--tt-gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+
+	/* Radii */
+	--tt-radius-sm: 6px;
+	--tt-radius-md: 10px;
+	--tt-radius-lg: 16px;
+	--tt-radius-pill: 999px;
+
+	/* Borders and shadows */
+	--tt-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+	--tt-shadow-md: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.06);
+	--tt-shadow-lg: 0 2px 4px rgb(15 23 42 / 0.04), 0 12px 32px rgb(15 23 42 / 0.10);
+
+	/* Focus ring */
+	--tt-focus: 0 0 0 3px var(--tt-surface), 0 0 0 5px var(--tt-accent-600);
+
+	/* Controls */
+	--tt-control-height: 2.75rem; /* 44px minimum touch target */
+	--tt-header-height: 4rem;
+
+	/* Motion (disabled entirely under prefers-reduced-motion) */
+	--tt-ease: cubic-bezier(0.2, 0, 0, 1);
+	--tt-duration: 160ms;
+
+	/* Breakpoints (reference only — CSS custom properties cannot be used in media queries):
+	   sm 40rem/640px · md 48rem/768px · lg 64rem/1024px · xl 80rem/1280px */
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--tt-duration: 0ms;
+	}
+}

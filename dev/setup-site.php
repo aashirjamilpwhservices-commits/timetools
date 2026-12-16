@@ -31,6 +31,11 @@ if ( file_exists( WP_PLUGIN_DIR . '/timetools-core/timetools-core.php' ) ) {
 	$timetools_dev_report[] = 'plugin: timetools-core not present yet (skipped)';
 }
 
+/* The plugin was activated during this request, after `init`: register its post type now. */
+if ( function_exists( 'timetools_core_register_post_type' ) && ! post_type_exists( 'timetools_tool' ) ) {
+	timetools_core_register_post_type();
+}
+
 /* Pretty permalinks, site basics. Rewrite flush happens once here, never on page load. */
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure( '/%postname%/' );
@@ -68,11 +73,23 @@ foreach ( $timetools_dev_categories as $slug => $name ) {
 function timetools_dev_ensure_post( array $args ) {
 	global $timetools_dev_report;
 	$existing = get_page_by_path( $args['post_name'], OBJECT, $args['post_type'] );
+	if ( $existing && 'publish' !== $existing->post_status ) {
+		// e.g. WordPress's default draft Privacy Policy page: publish it.
+		wp_update_post(
+			array(
+				'ID'          => $existing->ID,
+				'post_status' => 'publish',
+			)
+		);
+		$timetools_dev_report[] = "{$args['post_type']}: published existing /{$args['post_name']}/";
+		return (int) $existing->ID;
+	}
 	if ( $existing ) {
 		$timetools_dev_report[] = "{$args['post_type']}: exists /{$args['post_name']}/ (skipped)";
 		return (int) $existing->ID;
 	}
 	$args['post_status'] = 'publish';
+	$args['post_author'] = 1;
 	$id                  = wp_insert_post( wp_slash( $args ), true );
 	if ( is_wp_error( $id ) ) {
 		$timetools_dev_report[] = "{$args['post_type']}: failed /{$args['post_name']}/ " . $id->get_error_message();
@@ -81,6 +98,16 @@ function timetools_dev_ensure_post( array $args ) {
 	$timetools_dev_report[] = "{$args['post_type']}: created /{$args['post_name']}/";
 	return (int) $id;
 }
+
+/* Remove WordPress's default "Hello world!" post and sample page (dev only). */
+foreach ( array( array( 'hello-world', 'post' ), array( 'sample-page', 'page' ) ) as $timetools_default ) {
+	$timetools_default_post = get_page_by_path( $timetools_default[0], OBJECT, $timetools_default[1] );
+	if ( $timetools_default_post ) {
+		wp_delete_post( $timetools_default_post->ID, true );
+		$timetools_dev_report[] = "removed default {$timetools_default[1]} /{$timetools_default[0]}/";
+	}
+}
+update_user_meta( 1, 'description', 'Development author bio used to test the author box.' );
 
 /* Phase 1 pages (placeholder bodies for layout testing; real content arrives in Phase 3). */
 $timetools_dev_pages = array(
@@ -108,19 +135,82 @@ if ( $timetools_dev_blog ) {
 	update_option( 'page_for_posts', $timetools_dev_blog->ID );
 }
 
-/* Tool entry: only once the plugin has registered its post type (Phase 2). */
+/**
+ * Rank Math FAQ block markup for sample content (the block stores questions as attributes
+ * and saves this HTML; the theme renders it as the shared accordion).
+ *
+ * @param array $qa Question => answer.
+ * @return string
+ */
+function timetools_dev_faq_block( array $qa ) {
+	$questions = array();
+	$items     = '';
+	$i         = 0;
+	foreach ( $qa as $q => $a ) {
+		++$i;
+		$id          = 'faq-question-dev-' . $i;
+		$questions[] = array(
+			'id'      => $id,
+			'title'   => $q,
+			'content' => $a,
+			'visible' => true,
+		);
+		$items      .= '<div id="' . $id . '" class="rank-math-list-item"><h3 class="rank-math-question ">' . esc_html( $q ) . '</h3><div class="rank-math-answer ">' . esc_html( $a ) . '</div></div>';
+	}
+	return '<!-- wp:heading --><h2 class="wp-block-heading">Frequently asked questions</h2><!-- /wp:heading -->'
+		. '<!-- wp:rank-math/faq-block ' . wp_json_encode( array( 'questions' => $questions ) ) . ' --><div id="rank-math-faq" class="rank-math-block"><div class="rank-math-list ">' . $items . '</div></div><!-- /wp:rank-math/faq-block -->';
+}
+
+/*
+Tool entry for the homepage (once the plugin has registered its post type). The layout
+	mirrors the brief: short what/how/included block, the calculator, then guide sections. */
 if ( post_type_exists( 'timetools_tool' ) ) {
-	timetools_dev_ensure_post(
+	$timetools_dev_sections = '';
+	foreach ( array( 'How to use the time card calculator', 'How overtime works', 'Lunch and break rules', 'Rounding rules', 'Worked examples' ) as $heading ) {
+		$timetools_dev_sections .= '<!-- wp:heading --><h2 class="wp-block-heading">' . $heading . '</h2><!-- /wp:heading -->'
+			. '<!-- wp:paragraph --><p>Development placeholder text for this section. Real, sourced content is written in Phase 3.</p><!-- /wp:paragraph -->';
+	}
+	$timetools_dev_intro = '<!-- wp:html --><div class="tt-tool-intro">'
+		. '<div class="tt-tool-intro__panel"><p class="tt-tool-intro__heading">What this tool does</p><p>Placeholder: two or three plain sentences about the calculator.</p>'
+		. '<p class="tt-tool-intro__heading">How to use it</p><ol><li>Pick weekly or biweekly</li><li>Enter clock-in and clock-out times</li><li>Add lunch and breaks</li><li>Optional: add your hourly rate</li><li>Read your hours and pay</li><li>Print or export</li></ol></div>'
+		. '<div class="tt-tool-intro__panel"><p class="tt-tool-intro__heading">What\'s included</p><ul class="tt-checklist"><li>Weekly and biweekly</li><li>Lunch minutes and punches</li><li>Split shifts</li><li>Overnight shifts</li><li>Federal and California overtime</li><li>Punch rounding</li><li>Decimal and h:mm</li><li>Gross-pay estimate</li><li>Printable timesheet</li><li>CSV export</li><li>Saves in your browser</li><li>Free, no sign-up</li></ul></div>'
+		. '</div><!-- /wp:html -->';
+	$timetools_dev_tool  = timetools_dev_ensure_post(
 		array(
-			'post_type'  => 'timetools_tool',
-			'post_name'  => 'time-card-calculator',
-			'post_title' => 'Time Card Calculator',
+			'post_type'    => 'timetools_tool',
+			'post_name'    => 'time-card-calculator',
+			'post_title'   => 'Time Card Calculator',
+			'post_content' => $timetools_dev_intro
+				. '<!-- wp:shortcode -->[time_card_calculator]<!-- /wp:shortcode -->'
+				. $timetools_dev_sections
+				. timetools_dev_faq_block(
+					array(
+						'Sample question one?'   => 'Sample answer one.',
+						'Sample question two?'   => 'Sample answer two.',
+						'Sample question three?' => 'Sample answer three.',
+					)
+				),
 		)
 	);
+	if ( $timetools_dev_tool ) {
+		update_post_meta( $timetools_dev_tool, '_timetools_tool_key', 'time-card-calculator' );
+		update_option( 'timetools_front_tool', $timetools_dev_tool );
+		update_option( 'show_on_front', 'page' );
+		$timetools_dev_report[] = 'homepage: serves the Time Card Calculator tool entry';
+	}
+}
+
+/* Rank Math breadcrumbs on (the theme prints them; Rank Math adds the BreadcrumbList schema). */
+if ( defined( 'RANK_MATH_VERSION' ) ) {
+	$timetools_rm                          = (array) get_option( 'rank-math-options-general', array() );
+	$timetools_rm['breadcrumbs']           = 'on';
+	$timetools_rm['breadcrumbs_separator'] = '›';
+	$timetools_rm['breadcrumbs_home']      = 'on';
+	update_option( 'rank-math-options-general', $timetools_rm );
 }
 
 /* Sample blog posts: short, long, with and without FAQ, with and without featured image. */
-$timetools_dev_faq = '<!-- wp:heading --><h2>Frequently asked questions</h2><!-- /wp:heading -->'
+$timetools_dev_faq  = '<!-- wp:heading --><h2>Frequently asked questions</h2><!-- /wp:heading -->'
 	. '<!-- wp:html --><details><summary>Sample question one?</summary><p>Sample answer one.</p></details>'
 	. '<details><summary>Sample question two?</summary><p>Sample answer two.</p></details><!-- /wp:html -->';
 $timetools_dev_para = '<!-- wp:paragraph --><p>Sample paragraph used to test reading width, line height and spacing on '
@@ -139,7 +229,19 @@ for ( $i = 1; $i <= 6; $i++ ) {
 
 $timetools_dev_posts = array(
 	array( 'dev-sample-short-post', 'Sample short post', $timetools_dev_para, 'guides', array( 'sample' ), false ),
-	array( 'dev-sample-long-post-with-faq', 'Sample long post with a table, list and FAQ section for layout testing', $timetools_dev_long . $timetools_dev_faq, 'overtime-pay-rules', array( 'sample', 'overtime' ), true ),
+	array(
+		'dev-sample-long-post-with-faq',
+		'Sample long post with a table, list and FAQ section for layout testing',
+		$timetools_dev_long . timetools_dev_faq_block(
+			array(
+				'Sample question one?' => 'Sample answer one.',
+				'Sample question two?' => 'Sample answer two.',
+			)
+		),
+		'overtime-pay-rules',
+		array( 'sample', 'overtime' ),
+		true,
+	),
 	array( 'dev-sample-post-with-image', 'Sample post with a featured image', str_repeat( $timetools_dev_para, 4 ), 'timesheet-help', array( 'timesheets' ), true ),
 	array( 'dev-sample-post-no-image', 'Sample post without a featured image', str_repeat( $timetools_dev_para, 4 ) . $timetools_dev_faq, 'guides', array( 'timesheets' ), false ),
 );

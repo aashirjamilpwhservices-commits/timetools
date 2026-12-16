@@ -28,13 +28,24 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          tools: none
+          tools: composer
 
       - name: Install dev dependencies
         run: npm ci
 
+      - name: Install PHP dev tools (WordPress Coding Standards)
+        run: composer install --no-interaction --no-progress
+
       - name: PHP lint
         run: npm run lint:php
+
+      - name: WordPress Coding Standards (PHPCS)
+        run: npm run lint:phpcs
+
+      - name: Built assets are up to date
+        run: |
+          npm run build
+          git diff --exit-code -- wp-content/themes/timetools-theme/assets wp-content/themes/timetools-theme/inc/icons.php
 
       - name: Unit tests
         run: npm run test:unit
