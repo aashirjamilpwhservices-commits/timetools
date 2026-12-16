@@ -1,5 +1,7 @@
 # Phase 1 proposal — scope, architecture, slugs, repository (Checkpoint 1)
 
+**Status: approved by the owner as written, 2026-12-16.**
+
 ## 1. Scope confirmation (no changes from the brief)
 
 Built in this release, and nothing more:

@@ -3,6 +3,16 @@
 Newest first. "Pending" items wait for an owner checkpoint; everything else is a working
 decision that can be revisited.
 
+## 2026-12-16 — Checkpoint 1 (approved)
+
+- Owner approved `docs/phase-1-proposal.md` as written: permanent slugs as listed in
+  `CLAUDE.md`; one **public** repository with tag prefixes `theme-v` / `plugin-v`; the brief
+  stays out of the repository and is attached by the owner each session.
+- A short-lived "make the repo private" plan was withdrawn the same day; the repository
+  never changed visibility. The brief was confirmed absent from every commit.
+- Updater: works without a token (public repo); optional `TIMETOOLS_GITHUB_TOKEN` constant
+  support stays in case visibility ever changes.
+
 ## 2026-12-16 — Phase 0
 
 - **Cloud environment**: the owner approved a personal "timetools" cloud environment
@@ -12,7 +22,7 @@ decision that can be revisited.
   `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21). Harmless in GitHub Actions.
 - **Brief not committed**: the repository is public and the brief contains private keyword
   volumes, KD values and the competitor list. It is git-ignored at `docs/brief.md` and
-  supplied by upload per session. (Pending owner confirmation at Checkpoint 1.)
+  supplied by upload per session. (Confirmed by the owner at Checkpoint 1.)
 - **Dev site**: WordPress Playground CLI 3.1.71 (pinned), PHP 8.3, WordPress latest,
   SQLite. Blueprint at `dev/blueprint.json`; site setup in `dev/setup-site.php`
   (idempotent, reports created/skipped). Theme and plugin are mounted from

@@ -20,7 +20,7 @@ Assumptions go in `DECISIONS.md`; progress goes in `STATUS.md` (keep both short 
   (`bin/playground.sh` sets it).
 
 ## Permanent slugs (never change after first release)
-<!-- Proposed at Checkpoint 1; confirmed values replace this note once approved. -->
+<!-- Approved by the owner at Checkpoint 1 (2026-12-16). -->
 | Item | Value |
 |---|---|
 | Theme folder / text domain | `timetools-theme` |

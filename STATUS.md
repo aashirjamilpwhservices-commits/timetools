@@ -1,7 +1,7 @@
 # Status
 
-**Current phase:** Phase 1 — waiting for **Checkpoint 1** (owner approval of slugs and
-repository choices). Proposal: `docs/phase-1-proposal.md`.
+**Current phase:** Phase 2 — foundation (theme, Tools plugin, templates, design system).
+Checkpoint 1 approved 2026-12-16 (`docs/phase-1-proposal.md`).
 
 ## Done
 - Phase 0: repository connected (push to working branch; `main` created); cloud
