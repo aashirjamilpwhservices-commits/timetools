@@ -64,3 +64,19 @@ add_filter( 'should_load_separate_core_block_assets', '__return_false' );
 remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
 remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
 remove_action( 'wp_body_open', 'wp_global_styles_render_svg_filters' );
+
+/**
+ * If the Time Tools Core plugin is ever inactive, its shortcodes stay unregistered and
+ * WordPress would print them as raw text. Remove any that are left after shortcodes ran,
+ * so visitors never see "[timetools_…]". Presentation only: no tool logic lives here.
+ *
+ * @param string $content Post content after shortcodes.
+ * @return string
+ */
+function timetools_theme_strip_inactive_tool_shortcodes( $content ) {
+	if ( false === strpos( (string) $content, '[timetools_' ) && false === strpos( (string) $content, '[/timetools_' ) ) {
+		return $content;
+	}
+	return preg_replace( '/(<p>\s*)?\[\/?timetools_[a-z0-9_-]*(?:\s[^\]]*)?\](\s*<\/p>)?/i', '', (string) $content );
+}
+add_filter( 'the_content', 'timetools_theme_strip_inactive_tool_shortcodes', 12 );

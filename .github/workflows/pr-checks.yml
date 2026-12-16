@@ -47,6 +47,9 @@ jobs:
           npm run build
           git diff --exit-code -- wp-content/themes/timetools-theme/assets wp-content/themes/timetools-theme/inc/icons.php
 
+      - name: Package versions agree
+        run: node bin/release.mjs check
+
       - name: Unit tests
         run: npm run test:unit
 
@@ -55,6 +58,9 @@ jobs:
 
       - name: Browser and layout checks (WordPress Playground)
         run: npm run test:e2e
+
+      - name: Update and activation checks (ZIP-installed Playground, mocked GitHub)
+        run: npm run test:update
 
       - name: Upload screenshots
         if: always()

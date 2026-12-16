@@ -9,6 +9,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       timetools-core
+ * Update URI:        https://github.com/aashirjamilpwhservices-commits/timetools
  *
  * @package timetools-core
  */
@@ -28,6 +29,7 @@ require_once TIMETOOLS_CORE_DIR . 'includes/render.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/assets.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/front-tool.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/admin.php';
+require_once TIMETOOLS_CORE_DIR . 'includes/class-timetools-core-updater.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/contact.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/launch-content.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/rank-math.php';
@@ -67,3 +69,16 @@ function timetools_core_maybe_flush_rewrites() {
 	}
 }
 add_action( 'init', 'timetools_core_maybe_flush_rewrites', 99 );
+
+( new Timetools_Core_Updater(
+	array(
+		'type'    => 'plugin',
+		'slug'    => 'timetools-core',
+		'id'      => plugin_basename( __FILE__ ),
+		'name'    => 'Time Tools Core',
+		'version' => TIMETOOLS_CORE_VERSION,
+		'prefix'  => 'plugin-v',
+		'main'    => basename( __FILE__ ),
+		'uri'     => 'https://github.com/aashirjamilpwhservices-commits/timetools',
+	)
+) )->register();

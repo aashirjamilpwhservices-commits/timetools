@@ -21,3 +21,17 @@ require_once TIMETOOLS_THEME_DIR . '/inc/navigation.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/toc.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/faq.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/tables.php';
+require_once TIMETOOLS_THEME_DIR . '/inc/class-timetools-theme-updater.php';
+
+( new Timetools_Theme_Updater(
+	array(
+		'type'    => 'theme',
+		'slug'    => 'timetools-theme',
+		'id'      => basename( TIMETOOLS_THEME_DIR ),
+		'name'    => 'Time Tools Theme',
+		'version' => TIMETOOLS_THEME_VERSION,
+		'prefix'  => 'theme-v',
+		'main'    => 'style.css',
+		'uri'     => 'https://github.com/aashirjamilpwhservices-commits/timetools',
+	)
+) )->register();

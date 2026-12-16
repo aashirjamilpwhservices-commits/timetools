@@ -13,7 +13,8 @@
 		"test:e2e": "playwright test --trace off",
 		"test": "npm run test:unit && npm run lint:php && npm run lint:phpcs",
 		"lint:phpcs": "vendor/bin/phpcs",
-		"build": "node bin/build-assets.mjs"
+		"build": "node bin/build-assets.mjs",
+		"test:update": "playwright test -c playwright.update.config.js"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.10.2",

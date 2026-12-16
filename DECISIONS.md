@@ -187,3 +187,22 @@ mobile (simulated slow 4G), 0.4–0.5 s on desktop. Server response on the dev s
 because WordPress Playground runs PHP in WebAssembly; a normal host with a page cache is
 much faster. One-year cache headers for theme/plugin files are host configuration
 (`docs/publishing.md`).
+
+### GitHub updater and releases (Phase 5, 2026-12-16)
+- **Updater:** brief Part 9.1 option (1), a small custom updater on WordPress's native
+  `pre_set_site_transient_update_plugins/themes` and `plugins_api` hooks (no third-party
+  library). Core's newer `update_{plugins,themes}_{hostname}` hooks were not used: WordPress only
+  runs them after a successful WordPress.org check, so an outage there would hide our updates.
+  The `Update URI` header is still set, so WordPress.org never offers a same-named package.
+- One updater class, shipped as identical copies in theme and plugin (only the class name and
+  text domain differ; a unit test enforces it), so each package updates on its own.
+- Repository default comes from the `Update URI` header (this public repo); `TIMETOOLS_GITHUB_REPO`
+  and `TIMETOOLS_GITHUB_TOKEN` in `wp-config.php` override/extend it. No token is needed now.
+- Release-check cache: 6 hours, 1 hour after an error; "Check again" refreshes it.
+- `release.yml` publishes a package only when its version has a dated changelog section (written
+  by `bin/bump-version`) and no tag yet. The current 0.1.0 versions were never bumped, so merging
+  this branch into `main` publishes nothing until the owner approves a release.
+- The theme hides leftover `[timetools_…]` shortcodes if the plugin is inactive (found in QA:
+  the Contact page showed raw shortcode text with the plugin deactivated).
+- Tool source files (`engine.js`, `ui.js`) ship next to the minified bundle in the plugin ZIP
+  (GPL source availability; ~40 KB).

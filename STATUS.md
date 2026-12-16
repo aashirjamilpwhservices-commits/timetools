@@ -41,9 +41,14 @@
   125/125 (adds a crawl of every sitemap URL: meta lengths, canonical, robots, one H1,
   schema set, images, internal links; robots.txt, llms.txt, noindex, headers, no CSP errors).
 
+- Phase 5 so far: GitHub updater in theme and plugin, `bin/bump-version`, `bin/release.mjs`
+  (version check, release notes), `bin/build-zip.sh`, `release.yml`; `npm run test:update`
+  (13 checks on a ZIP-installed site with mocked GitHub: detection, notes, failures, invalid
+  and renamed packages, independent updates, settings kept, deactivate/reactivate, theme
+  switch). Docs: `docs/releases-and-updates.md`. Fixed: raw shortcode text with plugin inactive.
+
 ## Next
-- Phase 5 QA (brief Part 5 list), ending with Checkpoint 4 (QA report + screenshots).
-- Update testing needs the GitHub updater, `release.yml` and `bin/bump-version` first.
+- Phase 5 QA (rest of the brief's list), ending with Checkpoint 4 (QA report + screenshots).
 
 ## Not done yet / notes
 - PR workflow not yet run on GitHub (runs on the first pull request).
