@@ -31,7 +31,7 @@
 .tt-button--secondary {
 	background: var(--tt-surface);
 	color: var(--tt-ink);
-	border-color: var(--tt-border-strong);
+	border-color: var(--tt-border-control);
 }
 .tt-button--secondary:hover {
 	background: var(--tt-surface-soft);
@@ -100,7 +100,7 @@
 	width: 100%;
 	min-height: var(--tt-control-height);
 	padding: 0 var(--tt-space-3);
-	border: 1px solid var(--tt-border-strong);
+	border: 1px solid var(--tt-border-control);
 	border-radius: var(--tt-radius-md);
 	background: var(--tt-surface);
 	color: var(--tt-ink);
@@ -150,7 +150,7 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	background: var(--tt-surface);
+	background: var(--tt-surface-raised);
 	border: 1px solid var(--tt-border);
 	border-radius: var(--tt-radius-lg);
 	overflow: hidden;
@@ -227,7 +227,7 @@
 }
 .tt-card--featured {
 	border-color: var(--tt-accent-200);
-	background: linear-gradient(180deg, var(--tt-accent-50), var(--tt-surface) 70%);
+	background: linear-gradient(180deg, var(--tt-accent-50), var(--tt-surface-raised) 70%);
 }
 .tt-grid {
 	display: grid;
@@ -462,7 +462,7 @@
 .tt-result {
 	border: 1px solid var(--tt-border);
 	border-radius: var(--tt-radius-lg);
-	background: var(--tt-surface);
+	background: var(--tt-surface-raised);
 	box-shadow: var(--tt-shadow-sm);
 	overflow: hidden;
 }
@@ -669,7 +669,7 @@
 
 /* Tool panel: the card every calculator/converter renders inside (plugin markup). */
 .tt-tool {
-	background: var(--tt-surface);
+	background: var(--tt-surface-raised);
 	border: 1px solid var(--tt-border);
 	border-radius: var(--tt-radius-lg);
 	box-shadow: var(--tt-shadow-md);

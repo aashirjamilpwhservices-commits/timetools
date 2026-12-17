@@ -3,6 +3,25 @@
 Newest first. "Pending" items wait for an owner checkpoint; everything else is a working
 decision that can be revisited.
 
+## 2026-12-17 — Light and dark mode (owner requirement)
+
+- Built as a design-system extension: each colour token is defined once with CSS
+  `light-dark(LIGHT, DARK)`, chosen by `color-scheme` on `<html>`. This keeps one source of
+  truth instead of two token blocks, and lets a block opt back into light (`.tt-paper`) or
+  print force light with one property.
+- Browsers without `light-dark()` (roughly before 2024) get an automatic light-only copy of
+  the tokens and no toggle, so nothing breaks there.
+- New tokens: `--tt-surface-raised` (elevated surfaces are lighter in dark mode instead of
+  relying on shadows), `--tt-border-control` (input/select/button edges at 3:1 — this also
+  darkens light-mode input borders, which were 1.5:1 before), `--tt-inverse` /
+  `--tt-on-inverse`, `--tt-overlay`, shadow tints, and print/paper tokens. The last hex
+  colours in component CSS were replaced by tokens.
+- The choice is stored in localStorage only (`timetools-theme`), like calculator entries.
+  The no-flash script is the theme's existing inline script, extended; its CSP hash updates
+  automatically.
+- Switching is instant (no colour transition), which also satisfies reduced motion.
+- Content images are opaque WebP photos/graphics, so none disappear on dark backgrounds.
+
 ## 2026-12-17 — Cluster pages (Phase 1B, owner asked to build them)
 
 - Built in the brief's order: **Time to Decimal** (`/time-to-decimal/`), **Hours From Now**

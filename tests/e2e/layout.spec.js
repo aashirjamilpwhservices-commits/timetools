@@ -3,6 +3,7 @@
 // unlabeled form fields, layout shift after load, broken internal links (once per page),
 // and an axe-core accessibility scan (once per page, mobile width).
 const { test, expect } = require('@playwright/test');
+const { shot } = require('./helpers');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const WIDTHS = [360, 390, 768, 1024, 1280, 1440];
@@ -72,7 +73,7 @@ for (const p of PAGES) {
 				);
 
 				await page.screenshot({
-					path: `test-results/screenshots/${p.name}-${width}.png`,
+					path: shot(`${p.name}-${width}.png`),
 					fullPage: true,
 				});
 

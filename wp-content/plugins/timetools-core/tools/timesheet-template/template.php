@@ -44,7 +44,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</form>
 
 	<div class="tt-ts-preview">
-		<div class="tt-ts-sheet" data-sheet data-weeks="1">
+		<div class="tt-ts-sheet tt-paper" data-sheet data-weeks="1">
 			<p class="tt-ts-sheet__title"><?php esc_html_e( 'Timesheet', 'timetools-core' ); ?></p>
 			<div class="tt-ts-sheet__fields">
 				<?php

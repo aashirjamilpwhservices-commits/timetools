@@ -13,4 +13,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Updates from GitHub Releases (`theme-v*` tags) in Dashboard → Updates, with release notes and safe failure handling.
 - If the tools plugin is inactive, its shortcodes are hidden instead of shown as raw text.
 - Small buttons keep a 44px touch target on touch screens.
+- Light and dark mode for the whole site: header toggle (remembered per browser; follows the system setting until used), no flash on load, native controls switch too, print always light. Dark colour tokens for every surface, text, border, accent and status colour, all WCAG AA; input borders darkened to 3:1 in light mode as well.
 - Converter panel component (`.tt-convert`) for input → result tools; the new tool pages are listed in the footer and on the 404 page.

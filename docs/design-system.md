@@ -21,20 +21,71 @@ Source CSS (`assets/src/css/`, concatenated in file-name order by `npm run build
 
 | Group | Tokens | Notes |
 |---|---|---|
-| Neutrals | `--tt-ink`, `--tt-text`, `--tt-text-muted`, `--tt-text-subtle`, `--tt-surface`, `--tt-surface-soft`, `--tt-surface-sunken`, `--tt-border`, `--tt-border-strong` | Slate scale. Muted 7.6:1, subtle 4.8:1 on white |
+| Neutrals | `--tt-ink`, `--tt-text`, `--tt-text-muted`, `--tt-text-subtle`, `--tt-surface` (page), `--tt-surface-raised` (cards, tool and result panels), `--tt-surface-soft`, `--tt-surface-sunken`, `--tt-border`, `--tt-border-strong`, `--tt-border-control` (input/select/button edges), `--tt-inverse` / `--tt-on-inverse`, `--tt-overlay` | Slate scale, light and dark (see "Light and dark mode") |
 | Accent (provisional) | `--tt-accent-50 … 800`, `--tt-accent`, `--tt-accent-hover`, `--tt-on-accent` | Only these change for the final brand colour. Text uses 700+ (5.5:1) |
 | Status | `--tt-success`, `--tt-warning`, `--tt-danger`, `--tt-info` (+ `-soft` backgrounds) | Validation and callouts |
 | Type | `--tt-font`, `--tt-fw-regular/medium/semibold`, `--tt-fs-xs … 2xl`, `--tt-lh-tight/snug/body` | H1–H3 sizes are fluid (`clamp`) |
 | Spacing | `--tt-space-1 … 8` | 4px base: 4, 8, 12, 16, 24, 32, 48, 64 |
 | Widths | `--tt-width-prose` (44rem), `--tt-width-content` (72rem), `--tt-gutter` | ~70-character reading width |
 | Radii | `--tt-radius-sm/md/lg/pill` | 6 / 10 / 16 px |
-| Shadows | `--tt-shadow-sm/md/lg` | Subtle; removed in print |
+| Shadows | `--tt-shadow-sm/md/lg` (built from `--tt-shadow-tint-1…3`) | Subtle; softer role in dark mode; removed in print |
+| Print / paper | `--tt-print-ink`, `--tt-print-paper`, `--tt-print-line(-strong)`, `--tt-print-fill(-soft)`, `--tt-print-muted` | Fixed light values for print-outs and the on-screen timesheet "paper" |
 | Focus | `--tt-focus` | Two-ring focus, visible on every surface |
 | Controls | `--tt-control-height` (44px), `--tt-header-height` | 44px minimum touch target |
 | Motion | `--tt-ease`, `--tt-duration` | Set to 0 under `prefers-reduced-motion` |
 
 Breakpoints (mobile first): 40rem (640px), 48rem (768px), 64rem (1024px), 80rem (1280px).
 The desktop navigation and sidebar start at 64rem.
+
+## Light and dark mode
+
+Every colour token is written once as `light-dark(LIGHT, DARK)`. The browser picks the value
+from the element's `color-scheme`, which is set on `<html>`:
+
+| State | How |
+|---|---|
+| First visit | Follows the system setting (`prefers-color-scheme`). |
+| After the toggle | The choice is saved in `localStorage` (`timetools-theme`) and used on every page. |
+| System changes | Followed live until the visitor chooses. |
+| No JavaScript | `color-scheme: light dark` follows the system; the toggle keeps its space but is hidden. |
+| Old browser without `light-dark()` | `npm run build` appends a light-only copy of the tokens inside `@supports not (color: light-dark(#000, #fff))`; the head script keeps such browsers light and hides the toggle. |
+| Print | Always light (`09-print.css` forces `color-scheme: light`). |
+| Paper preview | Add class `tt-paper` to keep a block light in dark mode (the timesheet template sheet). |
+
+**No flash:** one inline script in `<head>` (in `inc/assets.php`, allowed by its CSP hash)
+sets `data-theme` before the first paint and points `<meta name="theme-color">` at the chosen
+mode (`#ffffff` light, `#0f1722` dark). Switching is instant; nothing animates.
+
+**Toggle:** `<button class="tt-theme-toggle" data-theme-toggle>` in the header, right of the
+navigation from 64rem and beside the menu button on phones. Material Symbols `dark_mode`
+(shown in light mode) and `light_mode` (shown in dark mode), inline SVG with `currentColor`.
+`aria-label` and `title` change with the state ("Switch to dark mode" / "Switch to light
+mode"). 44×44px in both states; focus ring from the base styles.
+
+**Dark palette** (values; light values are unchanged from Checkpoint 2):
+
+| Token | Light | Dark |
+|---|---|---|
+| `--tt-surface` (page) | `#ffffff` | `#0f1722` |
+| `--tt-surface-raised` | `#ffffff` | `#172130` |
+| `--tt-surface-soft` | `#f8fafc` | `#1d2838` |
+| `--tt-surface-sunken` | `#f1f5f9` | `#0b1119` |
+| `--tt-ink` / `--tt-text` | `#0f172a` / `#1e293b` | `#f1f5f9` / `#dbe3ec` |
+| `--tt-text-muted` / `--tt-text-subtle` | `#475569` / `#5b6b80` | `#a9b5c4` / `#97a5b7` |
+| `--tt-border` / `--tt-border-strong` | `#e2e8f0` / `#cbd5e1` | `#2a3748` / `#3d4d63` |
+| `--tt-border-control` | `#7c8799` | `#6b7a90` |
+| `--tt-accent` (700) / hover (800) | `#0f766e` / `#115e59` | `#5eead4` / `#99f6e4` |
+| `--tt-accent-50` (tint) / `--tt-accent-600` (focus) | `#f0fdfa` / `#0d9488` | `#10302e` / `#2dd4bf` |
+| `--tt-on-accent` | `#ffffff` | `#042f2e` |
+| Danger / warning / success / info | `#b91c1c` / `#a16207` / `#15803d` / `#1d4ed8` | `#fca5a5` / `#fcd34d` / `#86efac` / `#93c5fd` |
+
+Contrast (WCAG AA), checked for every text token on every surface it is used on: body text
+≥12:1, muted ≥6.8:1, subtle ≥4.5:1, links ≥5:1 (light) and ≥9.5:1 (dark), status text ≥4.5:1
+on its soft background; control borders and the focus ring ≥3:1 in both modes. axe runs on
+every page in both modes in `npm run test:e2e` with zero contrast violations.
+
+**Rule for new work:** use tokens only — no hex, `rgb()` or named colours in components.
+Every new component and page must look right in both modes; check both screenshot sets.
 
 ## Editor
 

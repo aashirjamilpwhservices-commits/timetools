@@ -18,6 +18,12 @@ module.exports = defineConfig({
 		trace: 'off',
 		deviceScaleFactor: 1,
 	},
+	// Every test runs in both colour modes (the site follows the system setting on a first
+	// visit). Screenshots: test-results/screenshots/light/ and …/dark/.
+	projects: [
+		{ name: 'light', use: { colorScheme: 'light' } },
+		{ name: 'dark', use: { colorScheme: 'dark' } },
+	],
 	webServer: process.env.PLAYGROUND_URL
 		? undefined
 		: {

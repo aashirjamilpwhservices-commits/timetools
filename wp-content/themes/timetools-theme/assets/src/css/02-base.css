@@ -118,14 +118,14 @@ kbd {
 	left: var(--tt-space-4);
 	top: -100px;
 	z-index: 100;
-	background: var(--tt-ink);
-	color: #fff;
+	background: var(--tt-inverse);
+	color: var(--tt-on-inverse);
 	padding: var(--tt-space-2) var(--tt-space-4);
 	border-radius: var(--tt-radius-sm);
 }
 .tt-skip-link:focus {
 	top: var(--tt-space-3);
-	color: #fff;
+	color: var(--tt-on-inverse);
 }
 .tt-icon {
 	width: 1.25em;

@@ -56,6 +56,10 @@ Source paths: `wp-content/themes/timetools-theme/`, `wp-content/plugins/timetool
 - **Owner override (2026-12-16):** the brief's "Rank Math 90+" target is removed. Never
   lengthen content, add filler or raise keyword density to chase the score; report actual
   scores. Details and per-page scores: `DECISIONS.md`.
+- **Light and dark mode (owner, 2026-12-17):** every component and page supports both, using
+  the colour tokens only (no hard-coded colours). New tokens get a light and a dark value
+  (`light-dark()` in `01-tokens.css`) that pass WCAG AA. Check both screenshot sets
+  (`test-results/screenshots/light/` and `/dark/`). Details: `docs/design-system.md`.
 - Vanilla JS only (no jQuery, no front-end frameworks). WordPress coding standards,
   prefixed everything, sanitize input, escape output, nonces + capability checks.
 
@@ -65,8 +69,9 @@ npm ci                       # dev dependencies only (never shipped in release Z
 npm run test:unit            # node --test on tests/unit (calculation engine)
 npm run lint:php             # php -l on every PHP file
 bin/playground.sh            # WordPress Playground on http://127.0.0.1:9400
-npm run test:e2e             # Playwright: screenshots at 360/390/768/1024/1280/1440,
-                             # overflow, console errors, alt text, labels, CLS, axe
+npm run test:e2e             # Playwright, in light AND dark mode: screenshots at
+                             # 360/390/768/1024/1280/1440, overflow, console errors, alt
+                             # text, labels, CLS, axe (incl. contrast), theme toggle
 ```
 `test:e2e` starts Playground itself (see `playwright.config.js`). Review the screenshots in
 `test-results/screenshots/` yourself, fix, re-run. The PR workflow

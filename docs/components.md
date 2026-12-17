@@ -26,4 +26,6 @@ Run `npm run build` after any CSS/JS change (the PR check fails if built files a
 | **Ad slot** | `timetools_ad_slot( 'below-tool'|'in-content'|'sidebar' )` → empty `div[data-ad-slot]`. Reserves fixed space only when the `timetools_ads_enabled` filter is true (turn on with the ad code, so nothing shifts). No ad code. | Below tool (via `timetools_after_tool` hook) |
 | **Affiliate slot** | `timetools_affiliate_slot()` → empty `div[data-affiliate-slot]`, hidden while empty. No links/products/disclosure yet. | Below tool |
 | **Search form** | `get_search_form()` → `searchform.php` (field + button components). | Search page, 404 |
+| **Theme toggle** | `<button class="tt-theme-toggle" data-theme-toggle>` in `header.php` with the `dark_mode` and `light_mode` icons; behaviour in `assets/src/js/navigation.js`, no-flash script in `inc/assets.php`. Label/title switch with the state. 44×44px. See `design-system.md` → Light and dark mode. | Header, every page |
+| **Paper block** | Add class `tt-paper` to keep a block in light colours in dark mode (it sets `color-scheme: light`). | Timesheet template preview |
 | **Skip link** | `.tt-skip-link` to `#main` in `header.php`. | Every page |

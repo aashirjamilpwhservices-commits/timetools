@@ -2,6 +2,7 @@
 // print, time format and keyboard focus. The calculation rules themselves are covered by
 // tests/unit/time-card-engine.test.mjs.
 const { test, expect } = require('@playwright/test');
+const { shot } = require('./helpers');
 const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('fs');
 
@@ -103,7 +104,7 @@ test('CSV download and printable timesheet', async ({ page }) => {
 	await expect(sheet).toBeVisible();
 	await expect(sheet).toContainText('Employee signature');
 	await expect(sheet).toContainText('Test Person');
-	await page.screenshot({ path: 'test-results/screenshots/time-card-print.png', fullPage: true });
+	await page.screenshot({ path: shot('time-card-print.png'), fullPage: true });
 });
 
 test('copy for Excel or Sheets puts tab-separated rows on the clipboard', async ({ page, context }) => {
@@ -151,6 +152,6 @@ test('filled calculator has no serious accessibility issues', async ({ page }) =
 	for (const w of [360, 768, 1280]) {
 		await page.setViewportSize({ width: w, height: 900 });
 		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-		await page.locator('#calculator').screenshot({ path: `test-results/screenshots/time-card-filled-${w}.png` });
+		await page.locator('#calculator').screenshot({ path: shot(`time-card-filled-${w}.png`) });
 	}
 });

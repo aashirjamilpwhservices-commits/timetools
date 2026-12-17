@@ -25,7 +25,7 @@
 }
 .tt-ts-sheet {
 	padding: var(--tt-space-4);
-	background: #fff;
+	background: var(--tt-print-paper);
 	border: 1px solid var(--tt-border);
 	box-shadow: var(--tt-shadow-sm);
 	color: var(--tt-ink);
@@ -125,7 +125,7 @@
 		border: 0;
 		box-shadow: none;
 		padding: 0;
-		color: #000;
+		color: var(--tt-print-ink);
 		font-size: 10pt;
 	}
 	.tt-ts-sheet__table {
@@ -134,7 +134,7 @@
 	.tt-ts-sheet__table th,
 	.tt-ts-sheet__table td {
 		height: 26pt;
-		border-color: #777;
+		border-color: var(--tt-print-line-strong);
 	}
 	.tt-ts-sheet[data-weeks="2"] .tt-ts-sheet__table th,
 	.tt-ts-sheet[data-weeks="2"] .tt-ts-sheet__table td {

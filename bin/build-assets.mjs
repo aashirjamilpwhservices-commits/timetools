@@ -23,7 +23,32 @@ export const ICONS = [
 	'keyboard_arrow_down', 'check_circle', 'error', 'info', 'arrow_forward', 'chevron_right', 'search',
 	'lunch_dining', 'bedtime', 'event', 'payments', 'table_view', 'mail', 'article',
 	'format_list_bulleted', 'help', 'description', 'history', 'lock', 'content_copy',
+	'dark_mode', 'light_mode',
 ];
+
+// Light/dark: colour tokens are written once as `--tt-x: light-dark(LIGHT, DARK);`. Browsers
+// without light-dark() would drop those values, so this adds a light-only copy for them
+// (the inline head script also hides the toggle there).
+export function lightDarkFallback(css) {
+	const decls = [];
+	const re = /(--tt-[\w-]+)\s*:\s*light-dark\(/g;
+	let m;
+	while ((m = re.exec(css))) {
+		let depth = 1;
+		let i = re.lastIndex;
+		let comma = -1;
+		for (; i < css.length && depth > 0; i++) {
+			const c = css[i];
+			if (c === '(') depth++;
+			else if (c === ')') depth--;
+			else if (c === ',' && depth === 1 && comma < 0) comma = i;
+		}
+		if (comma < 0) throw new Error(`lightDarkFallback: no light value for ${m[1]}`);
+		decls.push(`${m[1]}: ${css.slice(re.lastIndex, comma).trim()};`);
+	}
+	if (!decls.length) return '';
+	return `@supports not (color: light-dark(#000, #fff)) {\n:root {\n${decls.join('\n')}\n}\n}\n`;
+}
 
 // Conservative CSS minifier: drops comments and collapses whitespace. Spaces before ':'
 // and around '+'/'-' are kept (descendant selectors like `.a :where(b)`, and calc()).
@@ -65,7 +90,7 @@ function build() {
 		.sort()
 		.map((f) => readFileSync(join(cssDir, f), 'utf8'))
 		.join('\n');
-	writeFileSync(join(theme, 'assets/css/main.min.css'), minifyCss(css) + '\n');
+	writeFileSync(join(theme, 'assets/css/main.min.css'), minifyCss(css + '\n' + lightDarkFallback(css)) + '\n');
 
 	const jsDir = join(theme, 'assets/src/js');
 	for (const f of readdirSync(jsDir).filter((n) => n.endsWith('.js'))) {

@@ -115,7 +115,7 @@
 	padding: var(--tt-space-3);
 	border: 1px solid var(--tt-border);
 	border-radius: var(--tt-radius-md);
-	background: var(--tt-surface);
+	background: var(--tt-surface-raised);
 	display: grid;
 	gap: var(--tt-space-2);
 }
@@ -400,7 +400,7 @@
 	}
 	.tt-timesheet {
 		display: block;
-		color: #000;
+		color: var(--tt-print-ink);
 		font-size: 10pt;
 	}
 	html.tt-tc-printing body > :not(.tt-timesheet) {
@@ -434,18 +434,18 @@
 	}
 	.tt-timesheet__table th,
 	.tt-timesheet__table td {
-		border: 1px solid #999;
+		border: 1px solid var(--tt-print-line);
 		padding: 3pt 5pt;
 		text-align: left;
 		white-space: nowrap;
 	}
 	.tt-timesheet__table thead th {
-		background: #eee;
+		background: var(--tt-print-fill);
 	}
 	.tt-timesheet__sub > *,
 	.tt-timesheet__total > * {
 		font-weight: 600;
-		background: #f4f4f4;
+		background: var(--tt-print-fill-soft);
 	}
 	.tt-timesheet__table tr {
 		break-inside: avoid;
@@ -460,18 +460,18 @@
 		flex: 1;
 		display: flex;
 		justify-content: space-between;
-		border-top: 1px solid #000;
+		border-top: 1px solid var(--tt-print-ink);
 		padding-top: 4pt;
 		font-size: 9pt;
 	}
 	.tt-timesheet__sign span:last-child {
 		min-width: 30%;
-		border-left: 1px solid #000;
+		border-left: 1px solid var(--tt-print-ink);
 		padding-left: 6pt;
 	}
 	.tt-timesheet__note {
 		margin: 8pt 0 0;
 		font-size: 8pt;
-		color: #333;
+		color: var(--tt-print-muted);
 	}
 }

@@ -59,6 +59,47 @@
 	vertical-align: 0;
 }
 
+/* Header actions: colour-mode toggle + menu button (phones); the toggle sits right of the
+   navigation from 64rem. */
+.tt-header__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+}
+.tt-theme-toggle {
+	display: inline-grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: var(--tt-control-height);
+	height: var(--tt-control-height); /* 44×44 in both states: the header never shifts */
+	padding: 0;
+	border: 1px solid var(--tt-border-control);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface);
+	color: var(--tt-ink);
+	cursor: pointer;
+}
+.tt-theme-toggle:hover {
+	background: var(--tt-surface-soft);
+}
+.tt-theme-toggle .tt-icon {
+	width: 1.25rem;
+	height: 1.25rem;
+	vertical-align: 0;
+}
+.tt-theme-toggle .tt-icon--to-light,
+:root[data-theme="dark"] .tt-theme-toggle .tt-icon--to-dark {
+	display: none;
+}
+:root[data-theme="dark"] .tt-theme-toggle .tt-icon--to-light {
+	display: block;
+}
+/* No JavaScript, or a browser without light-dark(): the toggle cannot work. Keep its space. */
+html:not(.js) .tt-theme-toggle,
+.tt-theme-fixed .tt-theme-toggle {
+	visibility: hidden;
+}
+
 /* Navigation: mobile first (panel below the bar), horizontal from 64rem. */
 .tt-nav-toggle {
 	display: inline-flex;
@@ -66,7 +107,7 @@
 	gap: var(--tt-space-2);
 	min-height: var(--tt-control-height);
 	padding: 0 var(--tt-space-3);
-	border: 1px solid var(--tt-border);
+	border: 1px solid var(--tt-border-control);
 	border-radius: var(--tt-radius-md);
 	background: var(--tt-surface);
 	color: var(--tt-ink);
@@ -130,6 +171,22 @@ html:not(.js) .tt-nav-toggle {
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--tt-space-5);
+		min-height: var(--tt-header-height);
+	}
+	/* Bar children join the header row: brand, navigation, then the toggle on the right. */
+	.tt-header__bar {
+		display: contents;
+	}
+	.tt-brand {
+		order: 1;
+	}
+	.tt-nav,
+	.js .tt-nav {
+		order: 2;
+		margin-left: auto;
+	}
+	.tt-header__actions {
+		order: 3;
 	}
 	.tt-nav-toggle,
 	html:not(.js) .tt-nav-toggle {

@@ -57,6 +57,11 @@
   domain move, not built and why, risks) linking the publishing, releases, adding-a-tool and
   design docs.
 
+- 2026-12-17: cluster pages Time to Decimal, Hours From Now and Hours Calculator (tools + launch
+  content). Light and dark mode for the whole site with a header toggle (tokens via `light-dark()`,
+  no flash, print light). Full Playwright run in both modes 340/340 (axe incl. contrast, zero
+  violations); unit 137/137; PHPCS clean. Side-by-side screenshots: `docs/qa/dark-mode/`.
+
 ## Next
 - First release question (theme and plugin v1.0.0), then the post-build report (brief 13.2,
   with a fresh competitor check). Brand chosen at the very end (owner, 2026-12-17).

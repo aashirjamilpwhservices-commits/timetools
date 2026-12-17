@@ -39,8 +39,16 @@ function timetools_theme_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'timetools_theme_enqueue_assets', 5 );
 
-/* The theme's only inline script: marks the document as JS-capable before CSS applies. */
-const TIMETOOLS_THEME_INLINE_JS = "document.documentElement.classList.add('js')";
+/*
+ * The theme's only inline script, run in <head> before first paint:
+ * 1. marks the document as JS-capable (avoids a menu flash on mobile);
+ * 2. sets data-theme on <html> — the visitor's saved choice (localStorage
+ *    "timetools-theme"), otherwise the system setting — so the right colours paint first
+ *    with no flash; browsers without CSS light-dark() stay light and hide the toggle;
+ * 3. points the theme-color meta tags at the chosen mode.
+ * Keep it one line: its sha256 hash is sent in the Content-Security-Policy.
+ */
+const TIMETOOLS_THEME_INLINE_JS = "(function(d){d.classList.add('js');var t=null,c={light:'#ffffff',dark:'#0f1722'};try{t=localStorage.getItem('timetools-theme')}catch(e){}if(!(window.CSS&&CSS.supports('color','light-dark(#000,#fff)'))){t='light';d.classList.add('tt-theme-fixed')}else if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme-source','system')}d.setAttribute('data-theme',t);if(d.getAttribute('data-theme-source')!=='system'){var m=document.querySelectorAll('meta[name=\"theme-color\"]');for(var i=0;i<m.length;i++){m[i].setAttribute('content',c[t])}}})(document.documentElement)";
 
 /**
  * Lets a Content-Security-Policy allow the inline script above by its hash
@@ -56,10 +64,13 @@ function timetools_theme_csp_script_hashes( $hashes ) {
 add_filter( 'timetools_csp_script_hashes', 'timetools_theme_csp_script_hashes' );
 
 /**
- * Preloads the two Poppins weights used above the fold (400 body, 600 headings), and marks
- * the document as JS-capable before CSS applies (avoids a menu flash on mobile).
+ * Prints the theme-color meta tags and the inline script above (colour mode, JS flag), then
+ * preloads the two Poppins weights used above the fold (400 body, 600 headings).
  */
 function timetools_theme_head_early() {
+	// Browser chrome colour per mode (mirrors --tt-chrome-light / --tt-chrome-dark).
+	echo '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">' . "\n";
+	echo '<meta name="theme-color" content="#0f1722" media="(prefers-color-scheme: dark)">' . "\n";
 	echo '<script>' . TIMETOOLS_THEME_INLINE_JS . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Constant script.
 	foreach ( array( 400, 600 ) as $weight ) {
 		printf(

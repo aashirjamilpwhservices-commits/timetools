@@ -155,9 +155,9 @@
 	background: var(--tt-surface-soft);
 }
 .tt-category-nav [aria-current="page"] {
-	background: var(--tt-ink);
-	border-color: var(--tt-ink);
-	color: #fff;
+	background: var(--tt-inverse);
+	border-color: var(--tt-inverse);
+	color: var(--tt-on-inverse);
 }
 .tt-empty {
 	padding: var(--tt-space-7) var(--tt-space-5);

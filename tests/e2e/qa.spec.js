@@ -3,6 +3,7 @@
 // tablets (touch), landscape layouts, long unbroken text, reduced motion, anchor targets,
 // clipped text, and print output of an article.
 const { test, expect, devices } = require('@playwright/test');
+const { shot } = require('./helpers');
 
 const PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/blog/', '/contact/', '/?s=overtime', '/no-such-page/'];
 
@@ -109,7 +110,7 @@ for (const name of ['Pixel 7', 'iPhone 13', 'iPad Mini']) {
 			for (const sel of ['#tt-tc-d0-s0-in', '#tt-tc-d0-break', '[data-day="0"] [data-action="add-shift"]']) {
 				expect((await page.locator(sel).boundingBox()).height, sel).toBeGreaterThanOrEqual(44);
 			}
-			await page.screenshot({ path: `test-results/screenshots/device-${name.replace(/\s+/g, '-').toLowerCase()}.png` });
+			await page.screenshot({ path: shot(`device-${name.replace(/\s+/g, '-').toLowerCase()}.png`) });
 		});
 	});
 }
@@ -122,7 +123,7 @@ test('phone and tablet landscape: no overflow', async ({ page }) => {
 			expect(await overflow(page), `${path} at ${w}x${h}`).toBeLessThanOrEqual(0);
 		}
 		await page.goto('/');
-		await page.screenshot({ path: `test-results/screenshots/home-landscape-${w}x${h}.png`, fullPage: true });
+		await page.screenshot({ path: shot(`home-landscape-${w}x${h}.png`), fullPage: true });
 	}
 });
 
@@ -194,5 +195,5 @@ test('an article prints cleanly: content only, no navigation or footer', async (
 		expect(visible, sel).toBe(false);
 	}
 	await expect(page.locator('h1')).toBeVisible();
-	await page.screenshot({ path: 'test-results/screenshots/article-print.png', fullPage: true });
+	await page.screenshot({ path: shot('article-print.png'), fullPage: true });
 });

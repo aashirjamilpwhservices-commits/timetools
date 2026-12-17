@@ -1,6 +1,7 @@
 // Phase 1 pages: contact form spam protection (real message arrives, junk is blocked),
 // military time converter, printable timesheet template, content structure.
 const { test, expect } = require('@playwright/test');
+const { shot } = require('./helpers');
 const fs = require('fs');
 const path = require('path');
 
@@ -46,7 +47,7 @@ test.describe('contact form', () => {
 	});
 
 	test('rate limit stops a fourth message within the hour', async ({ browser, baseURL }) => {
-		const context = await browser.newContext({ baseURL, extraHTTPHeaders: { 'X-TT-Test-IP': fakeIp() } });
+		const context = await browser.newContext({ baseURL, colorScheme: test.info().project.use.colorScheme, extraHTTPHeaders: { 'X-TT-Test-IP': fakeIp() } });
 		const page = await context.newPage();
 		for (let i = 0; i < 4; i++) {
 			await page.goto('/contact/');
@@ -99,7 +100,7 @@ test('timesheet template switches weekly/biweekly, fills dates, prints only the 
 	await page.emulateMedia({ media: 'print' });
 	await expect(page.locator('.tt-ts-controls')).toBeHidden();
 	await expect(page.locator('.tt-header')).toBeHidden();
-	await page.screenshot({ path: 'test-results/screenshots/timesheet-template-print.png', fullPage: true });
+	await page.screenshot({ path: shot('timesheet-template-print.png'), fullPage: true });
 });
 
 test('every content page has one H1, a TOC, one FAQ section matching the FAQ schema', async ({ page }) => {

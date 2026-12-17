@@ -26,6 +26,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<span class="tt-brand__mark"><?php echo timetools_icon( 'schedule' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?></span>
 					<span class="tt-brand__name"><?php bloginfo( 'name' ); ?></span>
 				</a>
+				<div class="tt-header__actions">
+				<button class="tt-theme-toggle" type="button" data-theme-toggle
+					aria-label="<?php esc_attr_e( 'Switch to dark mode', 'timetools-theme' ); ?>"
+					title="<?php esc_attr_e( 'Switch to dark mode', 'timetools-theme' ); ?>"
+					data-label-to-dark="<?php esc_attr_e( 'Switch to dark mode', 'timetools-theme' ); ?>"
+					data-label-to-light="<?php esc_attr_e( 'Switch to light mode', 'timetools-theme' ); ?>">
+					<?php
+					echo timetools_icon( 'dark_mode', 'tt-icon--to-dark' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
+					echo timetools_icon( 'light_mode', 'tt-icon--to-light' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
+					?>
+				</button>
 				<button class="tt-nav-toggle" type="button" aria-expanded="false" aria-controls="tt-primary-nav"
 					data-label-open="<?php esc_attr_e( 'Menu', 'timetools-theme' ); ?>"
 					data-label-close="<?php esc_attr_e( 'Close', 'timetools-theme' ); ?>">
@@ -35,6 +46,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					?>
 					<span class="tt-nav-toggle__label"><?php esc_html_e( 'Menu', 'timetools-theme' ); ?></span>
 				</button>
+				</div>
 			</div>
 			<nav class="tt-nav" id="tt-primary-nav" aria-label="<?php esc_attr_e( 'Main', 'timetools-theme' ); ?>">
 				<?php
