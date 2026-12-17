@@ -928,3 +928,262 @@
 	border-color: var(--tt-accent-600);
 	box-shadow: 0 0 0 3px var(--tt-accent-100);
 }
+
+/* Tool card: icon, group label, name, one-line description, arrow. The name link is
+   stretched over the whole card, so the card is one link (one tab stop). Equal heights. */
+.tt-tool-card {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: var(--tt-space-4);
+	height: 100%;
+	padding: var(--tt-space-4) var(--tt-space-4) var(--tt-space-4) var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	background: var(--tt-surface-raised);
+	-webkit-tap-highlight-color: transparent;
+	transition: border-color var(--tt-duration) var(--tt-ease), box-shadow var(--tt-duration) var(--tt-ease), transform var(--tt-duration) var(--tt-ease);
+}
+.tt-tool-card__icon {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-accent-50);
+	color: var(--tt-accent);
+}
+.tt-tool-card__icon .tt-icon {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+.tt-tool-card__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--tt-space-1);
+	min-width: 0;
+}
+.tt-tool-card__group {
+	color: var(--tt-text-subtle);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.tt-tool-card__title {
+	margin: 0;
+	font-size: var(--tt-fs-base);
+	line-height: var(--tt-lh-snug);
+}
+.tt-tool-card__link {
+	color: var(--tt-ink);
+	text-decoration: none;
+}
+.tt-tool-card__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+.tt-tool-card__link:focus-visible {
+	box-shadow: none;
+	outline: none;
+}
+.tt-tool-card__desc {
+	margin: 0;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+	line-height: var(--tt-lh-snug);
+}
+.tt-tool-card__arrow {
+	flex: 0 0 auto;
+	align-self: center;
+	color: var(--tt-text-subtle);
+	transition: color var(--tt-duration) var(--tt-ease), transform var(--tt-duration) var(--tt-ease);
+}
+.tt-tool-card__arrow .tt-icon {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+@media (hover: hover) {
+	.tt-tool-card:hover {
+		border-color: var(--tt-accent-200);
+		box-shadow: var(--tt-shadow-md);
+	}
+	.tt-tool-card:hover .tt-tool-card__arrow {
+		color: var(--tt-accent);
+		transform: translateX(0.125rem);
+	}
+}
+.tt-tool-card:focus-within {
+	border-color: var(--tt-accent-600);
+	box-shadow: var(--tt-focus);
+}
+.tt-tool-card:active {
+	transform: scale(0.99);
+}
+.tt-tool-card:has([aria-current="page"]) {
+	border-color: var(--tt-accent-200);
+	background: var(--tt-accent-50);
+}
+
+/* Tool grid: 1 column on phones, then 2 / 3 / 4 as its container widens. */
+.tt-tool-grid-wrap,
+.tt-tool-section,
+.tt-tools-group,
+.tt-tools-page {
+	container-type: inline-size;
+}
+.tt-tool-grid {
+	display: grid;
+	gap: var(--tt-space-4);
+	grid-template-columns: 1fr;
+}
+@container (min-width: 36rem) {
+	.tt-tool-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@container (min-width: 54rem) {
+	.tt-tool-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+@container (min-width: 70rem) {
+	.tt-tool-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+/* Tool sections (Popular tools, Related tools, groups on /tools/) */
+.tt-tool-section {
+	margin-top: var(--tt-space-7);
+}
+.tt-tool-section__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--tt-space-2) var(--tt-space-4);
+	margin-bottom: var(--tt-space-4);
+}
+.tt-tool-section__title {
+	margin: 0;
+	font-size: var(--tt-fs-xl);
+}
+.tt-tool-section__more {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tt-space-1);
+	min-height: var(--tt-control-height);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-tool-section__more .tt-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+/* Tools page: search, group chips, live count, groups */
+.tt-tools-filter {
+	display: grid;
+	gap: var(--tt-space-3);
+	margin-bottom: var(--tt-space-6);
+}
+.tt-tools-filter__search {
+	position: relative;
+	max-width: 32rem;
+}
+.tt-tools-filter__icon {
+	position: absolute;
+	top: 50%;
+	left: var(--tt-space-3);
+	width: 1.25rem;
+	height: 1.25rem;
+	transform: translateY(-50%);
+	color: var(--tt-text-muted);
+	pointer-events: none;
+}
+.tt-tools-filter__input.tt-input {
+	padding-left: calc(var(--tt-space-3) * 2 + 1.25rem);
+}
+.tt-tools-filter__count {
+	margin: 0;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
+.tt-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+}
+.tt-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-4);
+	border: 1px solid var(--tt-border-control);
+	border-radius: var(--tt-radius-pill);
+	background: var(--tt-surface);
+	color: var(--tt-text);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color var(--tt-duration) var(--tt-ease), border-color var(--tt-duration) var(--tt-ease), color var(--tt-duration) var(--tt-ease);
+}
+@media (hover: hover) {
+	.tt-chip:hover {
+		background: var(--tt-surface-soft);
+		color: var(--tt-ink);
+	}
+}
+.tt-chip__count {
+	color: var(--tt-text-subtle);
+	font-size: var(--tt-fs-xs);
+}
+.tt-chip[aria-current="true"] {
+	border-color: var(--tt-inverse);
+	background: var(--tt-inverse);
+	color: var(--tt-on-inverse);
+}
+.tt-chip[aria-current="true"] .tt-chip__count {
+	color: inherit;
+}
+.tt-tools-group + .tt-tools-group {
+	margin-top: var(--tt-space-7);
+}
+.tt-tools-group {
+	scroll-margin-top: var(--tt-space-4);
+}
+.tt-tools-group[hidden],
+.tt-tool-card-wrap[hidden],
+[data-tool-card][hidden] {
+	display: none;
+}
+.tt-tools-empty {
+	display: grid;
+	justify-items: center;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-7) var(--tt-space-4);
+	border: 1px dashed var(--tt-border-strong);
+	border-radius: var(--tt-radius-lg);
+	color: var(--tt-text-muted);
+	text-align: center;
+}
+.tt-tools-empty[hidden] {
+	display: none;
+}
+.tt-tools-empty p {
+	margin: 0;
+}
+.tt-tools-empty .tt-icon {
+	width: 2rem;
+	height: 2rem;
+}
+.tt-tools-page__back {
+	margin-top: var(--tt-space-6);
+}

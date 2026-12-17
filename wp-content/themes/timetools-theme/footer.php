@@ -17,18 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<p class="tt-footer__title"><?php bloginfo( 'name' ); ?></p>
 					<p class="tt-footer__note"><?php esc_html_e( 'Free time card and work-hours tools for US workers and small employers. Results are estimates, not payroll or legal advice — check your pay with your employer and your state\'s rules.', 'timetools-theme' ); ?></p>
 				</div>
-				<nav aria-label="<?php esc_attr_e( 'Tools and guides', 'timetools-theme' ); ?>">
-					<p class="tt-footer__title"><?php esc_html_e( 'Tools and guides', 'timetools-theme' ); ?></p>
+				<?php timetools_footer_tools(); ?>
+				<nav aria-label="<?php esc_attr_e( 'Guides', 'timetools-theme' ); ?>">
+					<p class="tt-footer__title"><?php esc_html_e( 'Guides', 'timetools-theme' ); ?></p>
 					<?php
 					timetools_print_link_list(
 						timetools_fallback_items(
 							array(
-								''                    => __( 'Time Card Calculator', 'timetools-theme' ),
-								'military-time-chart' => __( 'Military Time Chart', 'timetools-theme' ),
-								'timesheet-template'  => __( 'Timesheet Template', 'timetools-theme' ),
-								'time-to-decimal'     => __( 'Time to Decimal Converter', 'timetools-theme' ),
-								'hours-calculator'    => __( 'Hours Calculator', 'timetools-theme' ),
-								'hours-from-now'      => __( 'Hours From Now', 'timetools-theme' ),
 								'what-is-a-timesheet' => __( 'What Is a Timesheet?', 'timetools-theme' ),
 								'blog'                => __( 'Blog', 'timetools-theme' ),
 							)

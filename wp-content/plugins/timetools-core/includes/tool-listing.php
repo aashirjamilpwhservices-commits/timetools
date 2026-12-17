@@ -411,8 +411,10 @@ function timetools_core_related_guides( $post, $max = 3 ) {
 	if ( ! $post || 'publish' !== $post->post_status ) {
 		return array();
 	}
-	$needle = 'href="' . get_permalink( $post ) . '"';
-	$found  = array();
+	$url     = get_permalink( $post );
+	$path    = (string) wp_parse_url( $url, PHP_URL_PATH );
+	$needles = array( 'href="' . $url . '"', 'href="' . ( '' !== $path ? $path : '/' ) . '"' );
+	$found   = array();
 	foreach ( get_posts(
 		array(
 			'post_type'      => 'post',
@@ -421,8 +423,11 @@ function timetools_core_related_guides( $post, $max = 3 ) {
 			'no_found_rows'  => true,
 		)
 	) as $candidate ) {
-		if ( false !== strpos( $candidate->post_content, $needle ) ) {
-			$found[] = $candidate;
+		foreach ( $needles as $needle ) {
+			if ( false !== strpos( $candidate->post_content, $needle ) ) {
+				$found[] = $candidate;
+				break;
+			}
 		}
 		if ( count( $found ) >= $max ) {
 			break;
@@ -598,7 +603,8 @@ add_action( 'pre_get_posts', 'timetools_core_listing_query' );
  * @return array
  */
 function timetools_core_listing_robots( $robots ) {
-	if ( timetools_core_listing_not_live() ) {
+	// A listing below its threshold (404 to visitors, previewable by editors) and any 404.
+	if ( is_404() || timetools_core_listing_not_live() ) {
 		$robots['index']  = 'noindex';
 		$robots['follow'] = 'follow';
 	}
@@ -676,21 +682,31 @@ function timetools_core_sitemap_entry( $url, $type, $entry ) {
 add_filter( 'rank_math/sitemap/entry', 'timetools_core_sitemap_entry', 10, 3 );
 
 /**
- * Turns on Rank Math's sitemap for tool entries, once. Rank Math sets its per-type sitemap
- * switches when it is set up; tool entries may come later. The owner can switch it off
- * afterwards in Rank Math → Sitemap Settings and it stays off.
+ * Rank Math defaults for tool entries, the tools page and group pages, set once. Rank Math
+ * sets its per-type switches when it is set up; tool entries and groups may come later.
+ * Sets: tool entries and groups in the sitemap (groups appear only while a group page is
+ * live, see timetools_core_sitemap_exclude_groups), the tools page title and description,
+ * and the group page title and description. The owner can change all of them afterwards
+ * in Rank Math (Titles & Meta, Sitemap Settings); this never runs again.
  */
 function timetools_core_enable_tool_sitemap() {
 	if ( get_option( 'timetools_core_tool_sitemap_set' ) ) {
 		return;
 	}
-	$options = get_option( 'rank-math-options-sitemap' );
-	if ( ! is_array( $options ) ) {
+	$sitemap = get_option( 'rank-math-options-sitemap' );
+	$titles  = get_option( 'rank-math-options-titles' );
+	if ( ! is_array( $sitemap ) || ! is_array( $titles ) ) {
 		return; // Rank Math not set up yet; try again on a later upgrade or install.
 	}
-	$options['pt_timetools_tool_sitemap'] = 'on';
-	update_option( 'rank-math-options-sitemap', $options );
-	update_option( 'timetools_core_tool_sitemap_set', 1, false );
+	$sitemap['pt_timetools_tool_sitemap']            = 'on';
+	$sitemap['tax_timetools_tool_group_sitemap']     = 'on';
+	$titles['pt_timetools_tool_archive_title']       = timetools_core_archive_text()['title'] . ' %sep% %sitename%';
+	$titles['pt_timetools_tool_archive_description'] = timetools_core_archive_text()['intro'];
+	$titles['tax_timetools_tool_group_title']        = '%term% %sep% %sitename%';
+	$titles['tax_timetools_tool_group_description']  = '%term_description%';
+	update_option( 'rank-math-options-sitemap', $sitemap );
+	update_option( 'rank-math-options-titles', $titles );
+	update_option( 'timetools_core_tool_sitemap_set', 2, false );
 }
 
 // Breadcrumbs and schema (Rank Math).

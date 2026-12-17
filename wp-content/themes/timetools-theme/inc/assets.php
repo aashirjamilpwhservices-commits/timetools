@@ -39,6 +39,26 @@ function timetools_theme_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'timetools_theme_enqueue_assets', 5 );
 
+/**
+ * The tools page script (group chips and search), only on /tools/.
+ */
+function timetools_theme_enqueue_tools_page() {
+	if ( ! is_post_type_archive( 'timetools_tool' ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'timetools-tools-page',
+		TIMETOOLS_THEME_URI . '/assets/js/tools-page.min.js',
+		array(),
+		timetools_theme_asset_version( 'assets/js/tools-page.min.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'timetools_theme_enqueue_tools_page' );
+
 /*
  * The theme's only inline script, run in <head> before first paint:
  * 1. marks the document as JS-capable (avoids a menu flash on mobile);

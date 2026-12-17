@@ -527,9 +527,20 @@ html:not(.js) .tt-nav__item--search {
 	display: grid;
 	gap: var(--tt-space-6);
 }
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
 	.tt-footer__grid {
-		grid-template-columns: 1.4fr 1fr 1fr;
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.tt-footer__grid > :first-child {
+		grid-column: 1 / -1;
+	}
+}
+@media (min-width: 64rem) {
+	.tt-footer__grid {
+		grid-template-columns: 1.4fr 1fr 1fr 1fr;
+	}
+	.tt-footer__grid > :first-child {
+		grid-column: auto;
 	}
 }
 .tt-footer__title {

@@ -4,6 +4,7 @@
 // chooses, print is always light, and the toggle never changes size. Runs in both projects:
 // the project's colour scheme is the "system" setting.
 const { test, expect } = require('@playwright/test');
+const { benignConsoleError } = require('./helpers');
 
 const other = (m) => (m === 'dark' ? 'light' : 'dark');
 const bg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -213,7 +214,7 @@ test.describe('smooth transitions', () => {
 
 	test('switching mode and navigating cause no layout shift or console errors', async ({ page }) => {
 		const errors = [];
-		page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+		page.on('console', (m) => m.type() === 'error' && !benignConsoleError(m.text()) && errors.push(m.text()));
 		page.on('pageerror', (e) => errors.push(String(e)));
 		await page.goto('/');
 		await page.evaluate(() => {

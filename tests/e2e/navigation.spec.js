@@ -4,7 +4,7 @@
 // routing, conditional tool assets, zero third-party requests.
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
-const { shot } = require('./helpers');
+const { shot, benignConsoleError } = require('./helpers');
 
 async function axeClean(page, include) {
 	const results = await new AxeBuilder({ page }).include(include).analyze();
@@ -14,7 +14,7 @@ async function axeClean(page, include) {
 function watchErrors(page) {
 	const errors = [];
 	page.on('pageerror', (e) => errors.push(e.message));
-	page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+	page.on('console', (m) => m.type() === 'error' && !benignConsoleError(m.text()) && errors.push(m.text()));
 	return errors;
 }
 

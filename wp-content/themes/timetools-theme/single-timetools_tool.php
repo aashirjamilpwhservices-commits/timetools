@@ -5,7 +5,8 @@
  * Layout: breadcrumb (not on the homepage) → H1 → byline → content. The content holds the
  * short what/how/included block, the tool's shortcode, then the guide, examples and FAQs.
  * The calculator itself is rendered by the timetools-core plugin. On wide screens a sticky
- * "On this page" sidebar sits next to the content.
+ * "On this page" sidebar sits next to the content. Below the tool: Popular tools (homepage
+ * tool) or Related tools and Related guides (every other tool).
  *
  * @package timetools-theme
  */
@@ -35,6 +36,7 @@ while ( have_posts() ) :
 					<?php echo $timetools_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Tool markup and filtered post content. ?>
 				</div>
 			</article>
+			<?php timetools_tool_page_extras(); ?>
 		</div>
 		<?php echo $timetools_aside; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_* in timetools_toc_list(). ?>
 	</div>

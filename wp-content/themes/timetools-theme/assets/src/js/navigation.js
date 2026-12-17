@@ -72,7 +72,7 @@
 		} else {
 			unlockScroll();
 			if (restoreFocus) {
-				toggle.focus();
+				toggle.focus({ preventScroll: true });
 			}
 		}
 	}
@@ -303,7 +303,7 @@
 		dialog.addEventListener('close', function () {
 			unlockScroll();
 			if (opener && opener.isConnected) {
-				opener.focus();
+				opener.focus({ preventScroll: true }); // keep the reader's place on the page
 			}
 		});
 		dialog.querySelector('[data-search-close]').addEventListener('click', function () {
@@ -319,6 +319,12 @@
 		dialog.addEventListener('keydown', function (e) {
 			var list = visibleLinks();
 			var i = list.indexOf(document.activeElement);
+			// One Escape closes (in a search box with text, Chrome would only clear the text).
+			if (e.key === 'Escape') {
+				e.preventDefault();
+				dialog.close();
+				return;
+			}
 			if (e.key === 'ArrowDown' && list.length) {
 				e.preventDefault();
 				list[i < 0 ? 0 : Math.min(i + 1, list.length - 1)].focus();
