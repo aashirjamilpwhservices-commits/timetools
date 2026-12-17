@@ -67,7 +67,8 @@ test('every sitemap URL: meta, canonical, robots, H1, schema, images, links', as
 		expect(n('WebSite'), `${p} WebSite`).toBe(1);
 		expect(n('BreadcrumbList'), `${p} BreadcrumbList`).toBe(p === '/' ? 0 : 1);
 		expect(n('FAQPage'), `${p} FAQPage`).toBeLessThanOrEqual(1);
-		expect(n('SoftwareApplication'), `${p} SoftwareApplication`).toBe(TOOL_PAGES.includes(p) ? 1 : 0);
+		expect(n('WebApplication'), `${p} WebApplication`).toBe(TOOL_PAGES.includes(p) ? 1 : 0);
+		expect(n('SoftwareApplication'), `${p} no SoftwareApplication`).toBe(0);
 		expect(n('Article') + n('BlogPosting'), `${p} Article`).toBe(ARTICLES.includes(p) ? 1 : 0);
 		expect(n('Person'), `${p} Person only as an article author`).toBe(ARTICLES.includes(p) ? 1 : 0);
 

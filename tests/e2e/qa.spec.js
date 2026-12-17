@@ -24,8 +24,8 @@ test('every focusable element shows a visible focus indicator', async ({ page })
 				if (!el || el === document.body) return null;
 				const cs = getComputedStyle(el);
 				const r = el.getBoundingClientRect();
-				// A card's single stretched link shows its ring on the whole card (.tt-card:focus-within).
-				const host = el.closest('.tt-card') || el;
+				// A card's single stretched link shows its ring on the whole card (:focus-within).
+				const host = el.closest('.tt-card, .tt-tool-card') || el;
 				const hs = getComputedStyle(host);
 				const shadow = (v) => v !== 'none' && /rgb\((?!0, 0, 0\))|rgba\([^)]*,\s*(?:0?\.[1-9]|1)\d*\)/.test(v);
 				const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2) || shadow(cs.boxShadow) || shadow(hs.boxShadow);

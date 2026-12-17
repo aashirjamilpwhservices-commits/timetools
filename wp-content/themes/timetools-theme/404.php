@@ -19,16 +19,19 @@ get_header();
 		<?php get_search_form(); ?>
 		<ul class="tt-link-list">
 			<?php
-			foreach ( timetools_fallback_items(
-				array(
-					''                    => __( 'Time Card Calculator', 'timetools-theme' ),
-					'military-time-chart' => __( 'Military Time Chart', 'timetools-theme' ),
-					'timesheet-template'  => __( 'Timesheet Template', 'timetools-theme' ),
-					'hours-calculator'    => __( 'Hours Calculator', 'timetools-theme' ),
-					'time-to-decimal'     => __( 'Time to Decimal Converter', 'timetools-theme' ),
-					'blog'                => __( 'Blog', 'timetools-theme' ),
-				)
-			) as $timetools_item ) {
+			$timetools_nav   = timetools_nav_data();
+			$timetools_items = array();
+			$timetools_tools = function_exists( 'timetools_core_popular_tools' ) ? timetools_core_popular_tools( 6 ) : array();
+			foreach ( $timetools_tools ? $timetools_tools : array_slice( $timetools_nav['tools'], 0, 6 ) as $timetools_tool ) {
+				$timetools_items[] = array( $timetools_tool['url'], $timetools_tool['title'] );
+			}
+			if ( $timetools_nav['stage']['archive'] ) {
+				$timetools_items[] = array( $timetools_nav['archive_url'], __( 'All tools', 'timetools-theme' ) );
+			}
+			foreach ( timetools_fallback_items( array( 'blog' => __( 'Blog', 'timetools-theme' ) ) ) as $timetools_item ) {
+				$timetools_items[] = $timetools_item;
+			}
+			foreach ( $timetools_items as $timetools_item ) {
 				printf( '<li><a href="%1$s">%2$s%3$s</a></li>', esc_url( $timetools_item[0] ), timetools_icon( 'arrow_forward' ), esc_html( $timetools_item[1] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon escaped in helper.
 			}
 			?>
