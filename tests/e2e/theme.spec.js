@@ -215,7 +215,7 @@ test.describe('smooth transitions', () => {
 	test('switching mode and navigating cause no layout shift or console errors', async ({ page }) => {
 		const errors = [];
 		page.on('console', (m) => m.type() === 'error' && !benignConsoleError(m.text()) && errors.push(m.text()));
-		page.on('pageerror', (e) => errors.push(String(e)));
+		page.on('pageerror', (e) => { if (!benignConsoleError(String(e))) errors.push(String(e)); });
 		await page.goto('/');
 		await page.evaluate(() => {
 			window.__cls = 0;

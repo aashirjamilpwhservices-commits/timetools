@@ -172,7 +172,9 @@ function timetools_core_launch_image( $dir, $name, array $meta, $post_id ) {
 		$att = $existing[0]->ID;
 	} else {
 		$upload = wp_upload_dir();
-		$file   = trailingslashit( $upload['path'] ) . $name . '.webp';
+		clearstatcache();
+		wp_mkdir_p( $upload['path'] );
+		$file = trailingslashit( $upload['path'] ) . $name . '.webp';
 		copy( $src, $file );
 		$att = wp_insert_attachment(
 			array(
@@ -479,7 +481,9 @@ function timetools_core_launch_brand_image( $src, $name, $alt ) {
 		return (int) $existing[0]->ID;
 	}
 	$upload = wp_upload_dir();
-	$file   = trailingslashit( $upload['path'] ) . $name . '.png';
+	clearstatcache(); // The month folder may be gone if its last file was just deleted.
+	wp_mkdir_p( $upload['path'] );
+	$file = trailingslashit( $upload['path'] ) . $name . '.png';
 	if ( ! copy( $src, $file ) ) {
 		return 0;
 	}
