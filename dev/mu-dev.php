@@ -32,3 +32,6 @@ add_filter(
 if ( ! empty( $_SERVER['HTTP_X_TT_TEST_IP'] ) && filter_var( wp_unslash( $_SERVER['HTTP_X_TT_TEST_IP'] ), FILTER_VALIDATE_IP ) ) { // phpcs:ignore
 	$_SERVER['REMOTE_ADDR'] = wp_unslash( $_SERVER['HTTP_X_TT_TEST_IP'] ); // phpcs:ignore
 }
+
+// Dev only: build Rank Math sitemaps fresh on every request so tests see current content.
+add_filter( 'rank_math/sitemap/enable_caching', '__return_false' );

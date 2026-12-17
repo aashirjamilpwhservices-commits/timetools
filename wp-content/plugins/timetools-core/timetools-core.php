@@ -24,6 +24,7 @@ define( 'TIMETOOLS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TIMETOOLS_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once TIMETOOLS_CORE_DIR . 'includes/post-type.php';
+require_once TIMETOOLS_CORE_DIR . 'includes/tool-listing.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/registry.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/render.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/assets.php';
@@ -32,6 +33,7 @@ require_once TIMETOOLS_CORE_DIR . 'includes/admin.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/class-timetools-core-updater.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/contact.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/launch-content.php';
+require_once TIMETOOLS_CORE_DIR . 'includes/upgrade.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/rank-math.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/llms-txt.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/security-headers.php';
@@ -48,6 +50,7 @@ require_once TIMETOOLS_CORE_DIR . 'tools/hours-calculator/register.php';
  */
 function timetools_core_activate() {
 	timetools_core_register_post_type();
+	timetools_core_register_tool_listing();
 	update_option( 'timetools_core_flush_rewrites', 1, false );
 }
 register_activation_hook( __FILE__, 'timetools_core_activate' );

@@ -11,10 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Registers the `timetools_tool` post type. The key is permanent; the public URL base is
- * the rewrite slug (`/tools/`). The directory archive stays off until a second tool exists
- * (a directory of one tool would be a thin page); enable it with the
- * `timetools_core_tools_archive` filter.
+ * Registers the `timetools_tool` post type. The key is permanent. Tool URLs are flat
+ * (/tool-slug/) and the archive is /tools/; both are set up in includes/tool-listing.php,
+ * which also keeps /tools/ unpublished until there are enough tools.
  */
 function timetools_core_register_post_type() {
 	register_post_type(
@@ -36,11 +35,9 @@ function timetools_core_register_post_type() {
 			'show_in_rest'    => true,
 			'menu_position'   => 20,
 			'menu_icon'       => 'dashicons-clock',
-			'has_archive'     => (bool) apply_filters( 'timetools_core_tools_archive', false ),
-			'rewrite'         => array(
-				'slug'       => 'tools',
-				'with_front' => false,
-			),
+			'has_archive'     => true,
+			'rewrite'         => false,
+			'query_var'       => 'timetools_tool',
 			'supports'        => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'custom-fields', 'author' ),
 			'capability_type' => 'page',
 			'map_meta_cap'    => true,

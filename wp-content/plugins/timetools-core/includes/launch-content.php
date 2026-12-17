@@ -217,8 +217,15 @@ function timetools_core_launch_manifest() {
  * @return WP_Post|null
  */
 function timetools_core_launch_existing( array $entry ) {
-	$post = get_page_by_path( $entry['slug'], OBJECT, $entry['type'] );
-	return ( $post && 'trash' !== $post->post_status ) ? $post : null;
+	// Tool entries share /slug/ URLs with pages and posts: any of them counts as existing.
+	$types = 'timetools_tool' === $entry['type'] ? array( 'timetools_tool', 'page', 'post' ) : array( $entry['type'] );
+	foreach ( $types as $type ) {
+		$post = get_page_by_path( $entry['slug'], OBJECT, $type );
+		if ( $post && 'trash' !== $post->post_status ) {
+			return $post;
+		}
+	}
+	return null;
 }
 
 /**
@@ -296,6 +303,159 @@ function timetools_core_launch_schema( $id, array $entry ) {
 }
 
 /**
+ * Creates or rewrites one manifest entry with its content, SEO fields, schema, terms, image and
+ * tool settings.
+ *
+ * @param array        $entry    Manifest entry.
+ * @param int          $order    Menu order.
+ * @param WP_Post|null $existing Existing post to rewrite, or null to create.
+ * @param array        $manifest Whole manifest (images, groups).
+ * @param string       $status   Post status for a new entry ("publish" or "draft").
+ * @param bool         $update   Whether site settings (homepage, posts page) may be changed.
+ * @return int|WP_Error Post ID.
+ */
+function timetools_core_launch_write_entry( array $entry, $order, $existing, array $manifest, $status = 'publish', $update = false ) {
+	$dir  = TIMETOOLS_CORE_DIR . 'launch-content';
+	$body = '';
+	if ( ! empty( $entry['file'] ) ) {
+		$html = (string) file_get_contents( $dir . '/' . basename( $entry['file'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+		// Internal links are written root-relative in the files; WordPress decides the real URL.
+		$html   = preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html );
+		$images = isset( $manifest['images'] ) ? $manifest['images'] : array();
+		$body   = timetools_core_launch_to_blocks(
+			$html,
+			$entry['slug'],
+			function ( $name ) use ( $dir, $images ) {
+				return isset( $images[ $name ] ) ? timetools_core_launch_image( $dir, $name, $images[ $name ], 0 ) : 0;
+			}
+		);
+	}
+	$args = array(
+		'post_type'    => $entry['type'],
+		'post_name'    => $entry['slug'],
+		'post_title'   => $entry['title'],
+		'post_content' => $body,
+		'post_excerpt' => isset( $entry['excerpt'] ) ? $entry['excerpt'] : '',
+		'post_status'  => $status,
+		'menu_order'   => (int) $order,
+		'post_author'  => get_current_user_id() ? get_current_user_id() : 1,
+	);
+	if ( $existing ) {
+		$args['ID'] = $existing->ID;
+		unset( $args['post_author'] );
+		$id = wp_update_post( wp_slash( $args ), true );
+	} else {
+		$id = wp_insert_post( wp_slash( $args ), true );
+	}
+	if ( is_wp_error( $id ) ) {
+		return $id;
+	}
+
+	if ( ! empty( $entry['seo'] ) ) {
+		update_post_meta( $id, 'rank_math_title', $entry['seo']['title'] . ' %sep% %sitename%' );
+		update_post_meta( $id, 'rank_math_description', $entry['seo']['description'] );
+		update_post_meta( $id, 'rank_math_focus_keyword', $entry['seo']['focus'] );
+	}
+	timetools_core_launch_schema( $id, $entry );
+	if ( ! empty( $entry['category'] ) ) {
+		$term = get_term_by( 'slug', $entry['category'], 'category' );
+		if ( $term ) {
+			wp_set_post_categories( $id, array( $term->term_id ) );
+		}
+	}
+	if ( ! empty( $entry['tags'] ) ) {
+		wp_set_post_tags( $id, $entry['tags'] );
+	}
+	if ( ! empty( $entry['image'] ) && isset( $manifest['images'][ $entry['image'] ] ) ) {
+		$att = timetools_core_launch_image( $dir, $entry['image'], $manifest['images'][ $entry['image'] ], $id );
+		if ( $att ) {
+			set_post_thumbnail( $id, $att );
+		}
+	}
+	if ( ! empty( $entry['tool'] ) ) {
+		update_post_meta( $id, '_timetools_tool_key', sanitize_key( $entry['tool'] ) );
+	}
+	if ( 'timetools_tool' === $entry['type'] ) {
+		timetools_core_launch_listing( $id, $entry, $manifest );
+	}
+	if ( 'publish' !== $status ) {
+		return $id; // Drafts never change site settings.
+	}
+	if ( ! empty( $entry['front'] ) && ( $update || ! get_option( 'timetools_front_tool' ) ) ) {
+		update_option( 'timetools_front_tool', $id );
+		update_option( 'show_on_front', 'page' );
+	}
+	if ( isset( $entry['role'] ) && 'posts_page' === $entry['role'] && ( $update || ! get_option( 'page_for_posts' ) ) ) {
+		update_option( 'page_for_posts', $id );
+	}
+	if ( 'privacy-policy' === $entry['slug'] ) {
+		update_option( 'wp_page_for_privacy_policy', $id );
+	}
+	return $id;
+}
+
+/**
+ * Tool groups from the manifest: created when missing (existing groups are never changed).
+ *
+ * @param array $manifest Manifest.
+ * @return string[] Report lines.
+ */
+function timetools_core_launch_groups( array $manifest ) {
+	$report = array();
+	if ( ! taxonomy_exists( 'timetools_tool_group' ) ) {
+		return $report;
+	}
+	foreach ( (array) ( isset( $manifest['toolGroups'] ) ? $manifest['toolGroups'] : array() ) as $slug => $group ) {
+		if ( term_exists( $slug, 'timetools_tool_group' ) ) {
+			continue;
+		}
+		$term = wp_insert_term(
+			$group['name'],
+			'timetools_tool_group',
+			array(
+				'slug'        => $slug,
+				'description' => isset( $group['description'] ) ? $group['description'] : '',
+			)
+		);
+		if ( ! is_wp_error( $term ) ) {
+			update_term_meta( (int) $term['term_id'], 'timetools_order', isset( $group['order'] ) ? (int) $group['order'] : 0 );
+			/* translators: %s: group name. */
+			$report[] = sprintf( __( 'Created tool group: %s', 'timetools-core' ), $group['name'] );
+		}
+	}
+	return $report;
+}
+
+/**
+ * A tool entry's listing fields from the manifest: group, icon, card description, sort, Popular.
+ *
+ * @param int   $id       Post ID.
+ * @param array $entry    Manifest entry.
+ * @param array $manifest Manifest.
+ */
+function timetools_core_launch_listing( $id, array $entry, array $manifest ) {
+	timetools_core_launch_groups( $manifest );
+	if ( ! empty( $entry['group'] ) ) {
+		$term = get_term_by( 'slug', $entry['group'], 'timetools_tool_group' );
+		if ( $term ) {
+			wp_set_object_terms( $id, array( (int) $term->term_id ), 'timetools_tool_group' );
+		}
+	}
+	if ( isset( $entry['icon'] ) ) {
+		update_post_meta( $id, '_timetools_icon', timetools_core_sanitize_tool_icon( $entry['icon'] ) );
+	}
+	if ( isset( $entry['card'] ) ) {
+		update_post_meta( $id, '_timetools_card_desc', sanitize_text_field( $entry['card'] ) );
+	}
+	if ( isset( $entry['sort'] ) ) {
+		update_post_meta( $id, '_timetools_sort', (int) $entry['sort'] );
+	}
+	if ( isset( $entry['popular'] ) ) {
+		update_post_meta( $id, '_timetools_popular', (bool) $entry['popular'] );
+	}
+}
+
+/**
  * Installs the launch content.
  *
  * @param string $mode "missing" (create only what does not exist) or "update" (rewrite in place).
@@ -336,6 +496,9 @@ function timetools_core_install_launch_content( $mode = 'missing' ) {
 		update_term_meta( (int) $term['term_id'], 'rank_math_description', $cat['seo']['description'] );
 	}
 
+	$report = array_merge( $report, timetools_core_launch_groups( $manifest ) );
+	timetools_core_enable_tool_sitemap();
+
 	foreach ( $manifest['entries'] as $order => $entry ) {
 		if ( 'timetools_tool' === $entry['type'] && ! post_type_exists( 'timetools_tool' ) ) {
 			continue;
@@ -347,76 +510,11 @@ function timetools_core_install_launch_content( $mode = 'missing' ) {
 			continue;
 		}
 
-		$body = '';
-		if ( ! empty( $entry['file'] ) ) {
-			$html = (string) file_get_contents( $dir . '/' . basename( $entry['file'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
-			// Internal links are written root-relative in the files; WordPress decides the real URL.
-			$html   = preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html );
-			$images = isset( $manifest['images'] ) ? $manifest['images'] : array();
-			$body   = timetools_core_launch_to_blocks(
-				$html,
-				$entry['slug'],
-				function ( $name ) use ( $dir, $images ) {
-					return isset( $images[ $name ] ) ? timetools_core_launch_image( $dir, $name, $images[ $name ], 0 ) : 0;
-				}
-			);
-		}
-		$args = array(
-			'post_type'    => $entry['type'],
-			'post_name'    => $entry['slug'],
-			'post_title'   => $entry['title'],
-			'post_content' => $body,
-			'post_excerpt' => isset( $entry['excerpt'] ) ? $entry['excerpt'] : '',
-			'post_status'  => 'publish',
-			'menu_order'   => (int) $order,
-			'post_author'  => get_current_user_id() ? get_current_user_id() : 1,
-		);
-		if ( $existing ) {
-			$args['ID'] = $existing->ID;
-			unset( $args['post_author'] );
-			$id = wp_update_post( wp_slash( $args ), true );
-		} else {
-			$id = wp_insert_post( wp_slash( $args ), true );
-		}
+		$id = timetools_core_launch_write_entry( $entry, (int) $order, $existing, $manifest, 'publish', $update );
 		if ( is_wp_error( $id ) ) {
 			/* translators: 1: page address, 2: error message. */
 			$report[] = sprintf( __( 'Could not create %1$s: %2$s', 'timetools-core' ), '/' . $entry['slug'] . '/', $id->get_error_message() );
 			continue;
-		}
-
-		if ( ! empty( $entry['seo'] ) ) {
-			update_post_meta( $id, 'rank_math_title', $entry['seo']['title'] . ' %sep% %sitename%' );
-			update_post_meta( $id, 'rank_math_description', $entry['seo']['description'] );
-			update_post_meta( $id, 'rank_math_focus_keyword', $entry['seo']['focus'] );
-		}
-		timetools_core_launch_schema( $id, $entry );
-		if ( ! empty( $entry['category'] ) ) {
-			$term = get_term_by( 'slug', $entry['category'], 'category' );
-			if ( $term ) {
-				wp_set_post_categories( $id, array( $term->term_id ) );
-			}
-		}
-		if ( ! empty( $entry['tags'] ) ) {
-			wp_set_post_tags( $id, $entry['tags'] );
-		}
-		if ( ! empty( $entry['image'] ) && isset( $manifest['images'][ $entry['image'] ] ) ) {
-			$att = timetools_core_launch_image( $dir, $entry['image'], $manifest['images'][ $entry['image'] ], $id );
-			if ( $att ) {
-				set_post_thumbnail( $id, $att );
-			}
-		}
-		if ( ! empty( $entry['tool'] ) ) {
-			update_post_meta( $id, '_timetools_tool_key', sanitize_key( $entry['tool'] ) );
-		}
-		if ( ! empty( $entry['front'] ) && ( $update || ! get_option( 'timetools_front_tool' ) ) ) {
-			update_option( 'timetools_front_tool', $id );
-			update_option( 'show_on_front', 'page' );
-		}
-		if ( isset( $entry['role'] ) && 'posts_page' === $entry['role'] && ( $update || ! get_option( 'page_for_posts' ) ) ) {
-			update_option( 'page_for_posts', $id );
-		}
-		if ( 'privacy-policy' === $entry['slug'] ) {
-			update_option( 'wp_page_for_privacy_policy', $id );
 		}
 		/* translators: %s: page address, e.g. /contact/. */
 		$report[] = sprintf( $existing ? __( 'Updated %s', 'timetools-core' ) : __( 'Created %s', 'timetools-core' ), '/' . $entry['slug'] . '/' );

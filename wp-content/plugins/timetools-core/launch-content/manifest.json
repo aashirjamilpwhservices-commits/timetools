@@ -1,5 +1,5 @@
 {
-	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type.",
+	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type. Tool entries (type timetools_tool) also carry their listing fields: group (a key of toolGroups), icon (Material Symbols name), card (one-line card description), popular and sort. After a plugin update, a tool entry that does not exist yet is created as a draft for review (includes/upgrade.php).",
 	"lastReviewed": "2026-12-17",
 	"entries": [
 		{
@@ -15,10 +15,15 @@
 				"description": "Free time card calculator with lunch, overtime and split shifts. Add up weekly or biweekly hours, get decimal totals and print a timesheet. No sign-up."
 			},
 			"schema": "software",
-			"app": "Time Card Calculator"
+			"app": "Time Card Calculator",
+			"group": "work-hours",
+			"icon": "punch_clock",
+			"card": "Add up daily and weekly hours with lunch breaks, overtime and pay.",
+			"popular": true,
+			"sort": 10
 		},
 		{
-			"type": "page",
+			"type": "timetools_tool",
 			"slug": "military-time-chart",
 			"file": "military-time-chart.html",
 			"title": "Military Time Chart",
@@ -28,7 +33,13 @@
 				"description": "Military time chart for every hour from 0000 to 2359, with standard time, how each time is said, a free converter, and easy rules to convert by hand."
 			},
 			"schema": "software",
-			"app": "Military Time Converter"
+			"app": "Military Time Converter",
+			"tool": "military-time-converter",
+			"group": "time-conversion",
+			"icon": "schedule",
+			"card": "Convert between 24-hour military time and AM/PM time.",
+			"popular": true,
+			"sort": 10
 		},
 		{
 			"type": "page",
@@ -45,7 +56,7 @@
 			"schema": "article"
 		},
 		{
-			"type": "page",
+			"type": "timetools_tool",
 			"slug": "timesheet-template",
 			"file": "timesheet-template.html",
 			"title": "Timesheet Template",
@@ -55,10 +66,16 @@
 				"description": "Free printable timesheet template in weekly and biweekly versions, with lunch columns and signature lines. Print it or save it as a PDF in seconds."
 			},
 			"schema": "software",
-			"app": "Timesheet Template Maker"
+			"app": "Timesheet Template Maker",
+			"tool": "timesheet-template",
+			"group": "templates",
+			"icon": "table_view",
+			"card": "Print a weekly or biweekly timesheet with signature lines.",
+			"popular": true,
+			"sort": 10
 		},
 		{
-			"type": "page",
+			"type": "timetools_tool",
 			"slug": "time-to-decimal",
 			"file": "time-to-decimal.html",
 			"title": "Time to Decimal Converter",
@@ -68,10 +85,16 @@
 				"description": "Convert time to decimal hours for payroll in one step, or decimal hours back to minutes. Free converter with a full 1–60 minute chart and worked examples."
 			},
 			"schema": "software",
-			"app": "Time to Decimal Converter"
+			"app": "Time to Decimal Converter",
+			"tool": "time-to-decimal",
+			"group": "time-conversion",
+			"icon": "swap_horiz",
+			"card": "Turn hours and minutes into decimal hours for payroll, and back.",
+			"popular": true,
+			"sort": 20
 		},
 		{
-			"type": "page",
+			"type": "timetools_tool",
 			"slug": "hours-from-now",
 			"file": "hours-from-now.html",
 			"title": "Hours From Now Calculator",
@@ -81,10 +104,16 @@
 				"description": "See the exact time and date any number of hours from now or hours ago. Free calculator that crosses midnight and daylight saving, with a quick 1–72 hour table."
 			},
 			"schema": "software",
-			"app": "Hours From Now Calculator"
+			"app": "Hours From Now Calculator",
+			"tool": "hours-from-now",
+			"group": "time-conversion",
+			"icon": "update",
+			"card": "Find the clock time and date a number of hours from now or ago.",
+			"popular": false,
+			"sort": 30
 		},
 		{
-			"type": "page",
+			"type": "timetools_tool",
 			"slug": "hours-calculator",
 			"file": "hours-calculator.html",
 			"title": "Hours Calculator",
@@ -94,7 +123,13 @@
 				"description": "Free hours calculator to add and subtract hours and minutes. Get the total in h:mm, decimal hours and days, with step-by-step examples you can check by hand."
 			},
 			"schema": "software",
-			"app": "Hours Calculator"
+			"app": "Hours Calculator",
+			"tool": "hours-calculator",
+			"group": "work-hours",
+			"icon": "more_time",
+			"card": "Add and subtract hours and minutes across up to 20 rows.",
+			"popular": false,
+			"sort": 20
 		},
 		{
 			"type": "page",
@@ -263,6 +298,23 @@
 				"title": "Timesheet Help: Hours, Decimals and Totals",
 				"description": "Timesheet help for US workers and small employers: convert minutes to decimal hours, total a week correctly and avoid the mistakes that change your pay."
 			}
+		}
+	},
+	"toolGroups": {
+		"work-hours": {
+			"name": "Work Hours",
+			"order": 10,
+			"description": "Calculators for the hours you work: daily and weekly totals, lunch breaks, overtime and pay estimates for time cards."
+		},
+		"time-conversion": {
+			"name": "Time Conversion",
+			"order": 20,
+			"description": "Converters for the ways time is written: 24-hour military time, AM/PM time, decimal hours and hours from now."
+		},
+		"templates": {
+			"name": "Templates",
+			"order": 30,
+			"description": "Printable templates for tracking time on paper, ready to fill in and sign."
 		}
 	}
 }

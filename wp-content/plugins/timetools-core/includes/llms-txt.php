@@ -2,7 +2,8 @@
 /**
  * /llms.txt in the format the site brief requires: the site name as "# ", the tagline
  * (Settings → General) as "> ", then "## Pages" and "## Posts" with one Markdown link per live,
- * indexable entry and its excerpt as the description. Never a plain-URL line.
+ * indexable entry and its excerpt as the description. Never a plain-URL line. Tools come first
+ * under Pages; the tools page and group hubs follow them, only once they are live.
  *
  * If Rank Math's own llms.txt module is switched on, it serves the file instead.
  *
@@ -61,6 +62,27 @@ function timetools_core_llms_line( WP_Post $post, $url ) {
 }
 
 /**
+ * Lines for the tools page and group hubs, only once they are live.
+ *
+ * @return string[]
+ */
+function timetools_core_llms_listing_lines() {
+	$lines = array();
+	if ( ! function_exists( 'timetools_core_archive_live' ) || ! timetools_core_archive_live() ) {
+		return $lines;
+	}
+	$text    = timetools_core_archive_text();
+	$lines[] = '- [' . timetools_core_llms_clean( $text['title'] ) . '](' . esc_url_raw( timetools_core_archive_url() ) . '): ' . timetools_core_llms_clean( $text['intro'] );
+	foreach ( timetools_core_tool_groups() as $group ) {
+		if ( $group['live'] ) {
+			$desc    = timetools_core_llms_clean( $group['term']->description );
+			$lines[] = '- [' . timetools_core_llms_clean( $group['name'] ) . '](' . esc_url_raw( get_term_link( $group['term'] ) ) . ')' . ( '' !== $desc ? ': ' . $desc : '' );
+		}
+	}
+	return $lines;
+}
+
+/**
  * Builds the llms.txt text.
  *
  * @return string
@@ -96,10 +118,18 @@ function timetools_core_llms_text() {
 			return array( 'timetools_tool' !== $a->post_type, $a->menu_order, $a->ID ) <=> array( 'timetools_tool' !== $b->post_type, $b->menu_order, $b->ID );
 		}
 	);
+	$listed = false;
 	foreach ( $entries as $entry ) {
+		if ( ! $listed && 'timetools_tool' !== $entry->post_type ) {
+			$pages  = array_merge( $pages, timetools_core_llms_listing_lines() );
+			$listed = true;
+		}
 		if ( (int) $entry->ID !== $front_id && timetools_core_llms_include( $entry ) ) {
 			$pages[] = timetools_core_llms_line( $entry, get_permalink( $entry ) );
 		}
+	}
+	if ( ! $listed ) {
+		$pages = array_merge( $pages, timetools_core_llms_listing_lines() );
 	}
 
 	$posts = array();
