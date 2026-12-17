@@ -26,7 +26,7 @@ Source CSS (`assets/src/css/`, concatenated in file-name order by `npm run build
 | Status | `--tt-success`, `--tt-warning`, `--tt-danger`, `--tt-info` (+ `-soft` backgrounds) | Validation and callouts |
 | Type | `--tt-font`, `--tt-fw-regular/medium/semibold`, `--tt-fs-xs … 2xl`, `--tt-lh-tight/snug/body` | H1–H3 sizes are fluid (`clamp`) |
 | Spacing | `--tt-space-1 … 8` | 4px base: 4, 8, 12, 16, 24, 32, 48, 64 |
-| Widths | `--tt-width-prose` (44rem), `--tt-width-content` (72rem), `--tt-gutter` | ~70-character reading width |
+| Widths | `--tt-width-prose` (44rem), `--tt-width-tool` (56rem), `--tt-width-content` (72rem), `--tt-width-aside` (17rem), `--tt-gutter` | ~70-character reading width; wide screens (75rem+) add the 17rem TOC sidebar so the 72rem page is filled without long lines |
 | Radii | `--tt-radius-sm/md/lg/pill` | 6 / 10 / 16 px |
 | Shadows | `--tt-shadow-sm/md/lg` (built from `--tt-shadow-tint-1…3`) | Subtle; softer role in dark mode; removed in print |
 | Print / paper | `--tt-print-ink`, `--tt-print-paper`, `--tt-print-line(-strong)`, `--tt-print-fill(-soft)`, `--tt-print-muted` | Fixed light values for print-outs and the on-screen timesheet "paper" |

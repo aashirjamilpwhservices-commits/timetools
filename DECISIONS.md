@@ -250,3 +250,12 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
 - The brand name is chosen at the very end, when the product is complete. Until then "Time
   Tools" stays a placeholder set only in WordPress settings; the brand step is listed in
   `docs/handover.md` §4.
+
+## 2026-12-17 — Wide-screen layout (owner feedback)
+- Owner: content looked narrow and left-aligned on large screens (empty right third).
+- Text stays at a readable width (about 44–52rem). From 75rem, pages with a table of contents
+  get a sticky "On this page" sidebar (17rem) next to the content, which fills the 72rem page;
+  pages without a TOC (contact, legal) are centred, as posts already were. Below 75rem nothing
+  changes except centring. The TOC exists twice in the HTML; CSS shows only one, so screen
+  readers meet one. Also fixed: the header wrapped onto two rows at 1024–1100px after the
+  theme toggle was added.

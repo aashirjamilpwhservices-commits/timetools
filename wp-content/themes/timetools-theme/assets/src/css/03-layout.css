@@ -203,6 +203,22 @@ html:not(.js) .tt-nav-toggle {
 		justify-content: flex-end;
 		gap: var(--tt-space-1);
 	}
+	.tt-brand,
+	.tt-nav__list a {
+		white-space: nowrap;
+	}
+}
+/* 64–80rem: tighter links so brand, five links and the toggle fit on one row. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+	.tt-header__inner {
+		gap: var(--tt-space-4);
+	}
+	.tt-nav__list {
+		gap: 0;
+	}
+	.tt-nav__list a {
+		padding: 0 var(--tt-space-2);
+	}
 }
 
 /* Page header (title area) */
@@ -217,6 +233,53 @@ html:not(.js) .tt-nav-toggle {
 	color: var(--tt-text-muted);
 	max-width: var(--tt-width-prose);
 	margin: 0;
+}
+
+/*
+ * Article layout (pages, posts, tool pages): one centred column. From 75rem, content with a
+ * table of contents gets a second column with a sticky "On this page" list, so wide screens
+ * are used without making lines of text too long.
+ */
+.tt-layout__main {
+	width: 100%;
+	max-width: var(--tt-width-prose);
+	margin-inline: auto;
+}
+.tt-layout__aside {
+	display: none;
+}
+@media (min-width: 75rem) {
+	.tt-layout--toc {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--tt-width-aside);
+		gap: var(--tt-space-7);
+		align-items: start;
+	}
+	.tt-layout--toc .tt-layout__main,
+	.tt-tool-page.tt-layout--toc .tt-layout__main {
+		max-width: none;
+		margin-inline: 0;
+	}
+	.tt-layout--toc .tt-page-header,
+	.tt-layout--toc .tt-prose,
+	.tt-tool-page.tt-layout--toc .tt-page-header,
+	.tt-tool-page.tt-layout--toc .tt-prose {
+		max-width: none;
+	}
+	.tt-layout--toc .tt-prose > .tt-toc {
+		display: none;
+	}
+	.tt-layout--toc .tt-layout__aside {
+		display: block;
+		position: sticky;
+		top: var(--tt-space-5);
+		max-height: calc(100vh - 2 * var(--tt-space-5));
+		overflow-y: auto;
+	}
+	/* Line up with the H1, below the breadcrumb when there is one. */
+	.tt-layout--toc:has(.tt-layout__main > .tt-breadcrumb) .tt-layout__aside {
+		margin-top: var(--tt-space-7);
+	}
 }
 
 /* Two-column layout with desktop sidebar (ad slot / related). */

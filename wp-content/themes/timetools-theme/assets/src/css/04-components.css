@@ -400,6 +400,42 @@
 	text-decoration: underline;
 }
 
+/* TOC, sidebar variant (wide screens): same list, no box toggle. */
+.tt-toc-aside {
+	padding: var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-raised);
+	font-size: var(--tt-fs-sm);
+}
+.tt-toc-aside__title {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	margin: 0 0 var(--tt-space-3);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+}
+.tt-toc-aside ol {
+	margin: 0;
+	padding: 0 0 0 1.25rem;
+}
+.tt-toc-aside li {
+	margin: var(--tt-space-2) 0;
+}
+.tt-toc-aside li ol {
+	padding-left: var(--tt-space-4);
+	list-style: disc;
+}
+.tt-toc-aside a {
+	color: var(--tt-text);
+	text-decoration: none;
+}
+.tt-toc-aside a:hover {
+	color: var(--tt-accent);
+	text-decoration: underline;
+}
+
 /* FAQ accordion (native details/summary). Used for Rank Math FAQ blocks, core details
    blocks and any FAQ section — one look everywhere. */
 .tt-faq {

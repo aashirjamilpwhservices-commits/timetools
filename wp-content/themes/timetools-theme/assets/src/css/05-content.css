@@ -78,8 +78,11 @@
 	margin-top: 0;
 }
 @media (min-width: 64rem) {
+	.tt-tool-page .tt-layout__main {
+		max-width: var(--tt-width-tool);
+	}
 	.tt-tool-page .tt-prose {
-		max-width: 56rem;
+		max-width: var(--tt-width-tool);
 	}
 }
 

@@ -98,6 +98,8 @@
 	/* Widths */
 	--tt-width-prose: 44rem;   /* ~70 characters reading width */
 	--tt-width-content: 72rem; /* page container */
+	--tt-width-tool: 56rem;    /* tool pages: calculator column */
+	--tt-width-aside: 17rem;   /* sticky "On this page" sidebar */
 	--tt-gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
 
 	/* Radii */

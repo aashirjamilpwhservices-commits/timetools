@@ -14,4 +14,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - If the tools plugin is inactive, its shortcodes are hidden instead of shown as raw text.
 - Small buttons keep a 44px touch target on touch screens.
 - Light and dark mode for the whole site: header toggle (remembered per browser; follows the system setting until used), no flash on load, native controls switch too, print always light. Dark colour tokens for every surface, text, border, accent and status colour, all WCAG AA; input borders darkened to 3:1 in light mode as well.
+- Wide screens: pages, posts and tool pages with a table of contents show it as a sticky sidebar beside the content, so the full page width is used; other pages are centred. The header stays on one row from 1024px.
 - Converter panel component (`.tt-convert`) for input → result tools; the new tool pages are listed in the footer and on the 404 page.

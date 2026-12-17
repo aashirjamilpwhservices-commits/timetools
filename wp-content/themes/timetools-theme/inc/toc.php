@@ -8,6 +8,10 @@
  * (e.g. FAQ questions, the calculator's own title). Turn off per page with the custom
  * field `timetools_hide_toc` = 1.
  *
+ * On wide screens (75rem and up) the same list is also shown as a sticky sidebar next to the
+ * content (`timetools_toc_aside()`); CSS shows exactly one of the two, so only one is ever in
+ * the accessibility tree.
+ *
  * @package timetools-theme
  */
 
@@ -76,6 +80,8 @@ function timetools_toc_filter( $content ) {
 
 	$toc = timetools_toc_markup( $items );
 
+	$GLOBALS['timetools_toc_items'] = $items;
+
 	// Insert before the first H2 that is in the TOC.
 	foreach ( $items as $item ) {
 		if ( 2 === $item[0] ) {
@@ -93,13 +99,23 @@ function timetools_toc_filter( $content ) {
 add_filter( 'the_content', 'timetools_toc_filter', 20 );
 
 /**
- * Builds the TOC markup: H2 items with nested H3 items.
+ * Builds the TOC box shown inside the content: a collapsible block with the list.
  *
  * @param array $items [level, id, text] in document order.
  * @return string
  */
 function timetools_toc_markup( array $items ) {
-	$html    = '<details class="tt-toc" open><summary>' . timetools_icon( 'format_list_bulleted' ) . esc_html__( 'On this page', 'timetools-theme' ) . timetools_icon( 'keyboard_arrow_down', 'tt-icon--chevron' ) . '</summary><nav aria-label="' . esc_attr__( 'Table of contents', 'timetools-theme' ) . '"><ol>';
+	return '<details class="tt-toc" open><summary>' . timetools_icon( 'format_list_bulleted' ) . esc_html__( 'On this page', 'timetools-theme' ) . timetools_icon( 'keyboard_arrow_down', 'tt-icon--chevron' ) . '</summary><nav aria-label="' . esc_attr__( 'Table of contents', 'timetools-theme' ) . '">' . timetools_toc_list( $items ) . '</nav></details>';
+}
+
+/**
+ * Builds the TOC list: H2 items with nested H3 items.
+ *
+ * @param array $items [level, id, text] in document order.
+ * @return string
+ */
+function timetools_toc_list( array $items ) {
+	$html    = '<ol>';
 	$in_sub  = false;
 	$open_li = false;
 	foreach ( $items as $item ) {
@@ -129,5 +145,32 @@ function timetools_toc_markup( array $items ) {
 	if ( $open_li ) {
 		$html .= '</li>';
 	}
-	return $html . '</ol></nav></details>';
+	return $html . '</ol>';
+}
+
+/**
+ * Renders the post content into a string so the template knows whether it has a TOC.
+ *
+ * @return string Filtered content HTML.
+ */
+function timetools_get_rendered_content() {
+	unset( $GLOBALS['timetools_toc_items'] );
+	ob_start();
+	if ( is_singular( 'timetools_tool' ) && function_exists( 'timetools_core_the_tool_if_missing' ) ) {
+		timetools_core_the_tool_if_missing();
+	}
+	the_content();
+	return (string) ob_get_clean();
+}
+
+/**
+ * Sticky sidebar TOC for wide screens. Empty when the content has no TOC.
+ *
+ * @return string
+ */
+function timetools_toc_aside() {
+	if ( empty( $GLOBALS['timetools_toc_items'] ) ) {
+		return '';
+	}
+	return '<nav class="tt-layout__aside tt-toc-aside" aria-labelledby="tt-toc-aside-title"><p class="tt-toc-aside__title" id="tt-toc-aside-title">' . timetools_icon( 'format_list_bulleted' ) . esc_html__( 'On this page', 'timetools-theme' ) . '</p>' . timetools_toc_list( $GLOBALS['timetools_toc_items'] ) . '</nav>';
 }

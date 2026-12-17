@@ -129,3 +129,48 @@ for (const p of PAGES) {
 		}
 	});
 }
+
+// Wide screens: pages with a table of contents use a sticky sidebar; others are centred.
+test.describe('article layout on wide screens', () => {
+	test('header stays on one row from 1024 to 1440', async ({ page }) => {
+		for (const width of [1024, 1100, 1200, 1280, 1440]) {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto('/military-time-chart/');
+			const h = await page.locator('.tt-header').evaluate((el) => el.offsetHeight);
+			expect(h, `${width}px`).toBeLessThanOrEqual(80);
+		}
+	});
+
+	test('sidebar TOC from 1200px, inline TOC below', async ({ page }) => {
+		for (const url of ['/', '/military-time-chart/', '/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/']) {
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await page.goto(url);
+			const aside = page.locator('.tt-toc-aside');
+			await expect(aside, url).toBeVisible();
+			await expect(page.locator('.tt-prose .tt-toc'), url).toBeHidden();
+			// Content and sidebar together fill the page container.
+			const [main, side, cont] = await Promise.all([
+				page.locator('.tt-layout__main').boundingBox(),
+				aside.boundingBox(),
+				page.locator('.tt-layout').boundingBox(),
+			]);
+			expect(side.x, url).toBeGreaterThan(main.x + main.width);
+			expect(cont.x + cont.width - (side.x + side.width), url).toBeLessThan(40);
+			// Sticky while reading.
+			await page.mouse.wheel(0, 2500);
+			await expect.poll(async () => (await aside.boundingBox()).y, url).toBeLessThan(40);
+			await page.setViewportSize({ width: 1024, height: 900 });
+			await expect(aside, url).toBeHidden();
+			await expect(page.locator('.tt-prose .tt-toc'), url).toBeVisible();
+		}
+	});
+
+	test('pages without a TOC are centred', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/contact/');
+		const box = await page.locator('.tt-layout__main').boundingBox();
+		const left = box.x;
+		const right = 1440 - (box.x + box.width);
+		expect(Math.abs(left - right)).toBeLessThan(20);
+	});
+});

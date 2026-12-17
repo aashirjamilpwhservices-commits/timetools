@@ -15,7 +15,12 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	?>
-	<div class="tt-container tt-container--prose">
+	<?php
+	$timetools_content = timetools_get_rendered_content();
+	$timetools_aside   = timetools_toc_aside();
+	?>
+	<div class="tt-container tt-layout<?php echo $timetools_aside ? ' tt-layout--toc' : ''; ?>">
+		<div class="tt-layout__main">
 		<?php timetools_breadcrumbs(); ?>
 		<article <?php post_class( 'tt-article' ); ?>>
 			<header class="tt-page-header">
@@ -30,14 +35,14 @@ while ( have_posts() ) :
 						array(
 							'loading'       => 'eager',
 							'fetchpriority' => 'high',
-							'sizes'         => '(min-width: 48rem) 44rem, 100vw',
+							'sizes'         => '(min-width: 75rem) 52rem, (min-width: 48rem) 44rem, 100vw',
 						)
 					);
 					?>
 				</figure>
 			<?php endif; ?>
 			<div class="tt-prose">
-				<?php the_content(); ?>
+				<?php echo $timetools_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered post content. ?>
 			</div>
 			<?php if ( get_the_author() ) : ?>
 			<aside class="tt-author-box" aria-label="<?php esc_attr_e( 'About the author', 'timetools-theme' ); ?>">
@@ -49,6 +54,8 @@ while ( have_posts() ) :
 			<?php endif; ?>
 		</article>
 		<?php timetools_related_posts(); ?>
+		</div>
+		<?php echo $timetools_aside; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_* in timetools_toc_list(). ?>
 	</div>
 	<?php
 endwhile;
