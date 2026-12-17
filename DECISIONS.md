@@ -292,4 +292,6 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
 - Tests: Chromium sometimes logs "Transition was aborted because of invalid state" when it
   skips the optional page-to-page fade on a slow dev server; the navigation completes, so the
   test suites ignore that one message.
-
+- With the plugin switched off, the five tool URLs return 404 (tools are plugin content, as the
+  project rules assign them); switching it back on restores them unchanged. Pages, posts and
+  the homepage keep working either way (update test `lifecycle.spec.js`).

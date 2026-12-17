@@ -7,13 +7,15 @@ test.describe.configure({ mode: 'serial' });
 
 let page;
 let before;
-const PATHS = ['/', '/military-time-chart/', '/timesheet-template/', '/what-is-a-timesheet/', '/blog/', '/about-us/', '/contact/'];
+const PAGES = ['/', '/what-is-a-timesheet/', '/blog/', '/about-us/', '/contact/'];
+// Tool entries belong to the plugin: with it off they are gone (404, no errors); back on, back.
+const TOOLS = ['/military-time-chart/', '/timesheet-template/'];
 const state = async () => (await page.request.get('/wp-admin/?tt_state=1')).json();
 
 async function pagesRender({ tool }) {
-	for (const path of PATHS) {
+	for (const path of [...PAGES, ...TOOLS]) {
 		const res = await page.request.get(path);
-		expect(res.status(), path).toBe(200);
+		expect(res.status(), path).toBe(!tool && TOOLS.includes(path) ? 404 : 200);
 		const html = await res.text();
 		expect(html, `${path}: no raw shortcode`).not.toMatch(/\[timetools[_a-z-]*/);
 		expect(html, `${path}: no PHP error`).not.toMatch(/Fatal error|critical error|Warning:/);
