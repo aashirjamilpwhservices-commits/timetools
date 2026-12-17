@@ -9,7 +9,7 @@
 <li>Add lunch or breaks</li>
 <li>Optional: add your hourly rate</li>
 <li>Read your hours and pay</li>
-<li>Print or export</li>
+<li>Print, download a CSV or copy to a spreadsheet</li>
 </ol>
 </div>
 <div class="tt-tool-intro__panel">
@@ -18,13 +18,13 @@
 <li>Weekly and biweekly time cards</li>
 <li>Lunch minutes and lunch punches</li>
 <li>Split shifts</li>
-<li>Overnight shifts</li>
+<li>Overnight and 12-hour-plus shifts</li>
 <li>Federal and California overtime</li>
 <li>Punch rounding</li>
 <li>Decimal and h:mm results</li>
 <li>Gross-pay estimate</li>
 <li>Printable PDF timesheet with signature lines</li>
-<li>CSV export</li>
+<li>CSV export and copy to Excel or Google Sheets</li>
 <li>Automatic browser-save</li>
 <li>Free, no sign-up</li>
 </ul>
@@ -56,6 +56,22 @@
 <li><strong>Convert the minutes to decimal hours for pay.</strong> Divide the minutes by 60: 7 hours 45 minutes is 7 + 45 ÷ 60 = 7.75 hours.</li>
 </ol>
 <p>The step people most often get wrong is the last one. Writing 7 hours 45 minutes as "7.45" underpays the worker by 18 minutes, because 0.45 of an hour is only 27 minutes. The conversion table below avoids that mistake.</p>
+<h3>Common shifts at a glance</h3>
+<p>These are typical shifts worked out with the five steps above, so you can check a day without doing the sums.</p>
+<figure class="wp-block-table"><table>
+<thead><tr><th>Clock in</th><th>Clock out</th><th>Unpaid break</th><th>Hours (h:mm)</th><th>Decimal</th></tr></thead>
+<tbody>
+<tr><td>8:00 AM</td><td>4:30 PM</td><td>30 min</td><td>8:00</td><td>8.00</td></tr>
+<tr><td>9:00 AM</td><td>5:00 PM</td><td>30 min</td><td>7:30</td><td>7.50</td></tr>
+<tr><td>9:00 AM</td><td>5:00 PM</td><td>1 hour</td><td>7:00</td><td>7.00</td></tr>
+<tr><td>8:00 AM</td><td>5:00 PM</td><td>1 hour</td><td>8:00</td><td>8.00</td></tr>
+<tr><td>10:00 AM</td><td>6:45 PM</td><td>45 min</td><td>8:00</td><td>8.00</td></tr>
+<tr><td>3:00 PM</td><td>11:30 PM</td><td>30 min</td><td>8:00</td><td>8.00</td></tr>
+<tr><td>11:00 PM</td><td>7:30 AM (next day)</td><td>30 min</td><td>8:00</td><td>8.00</td></tr>
+<tr><td>7:00 AM</td><td>7:00 PM</td><td>30 min</td><td>11:30</td><td>11.50</td></tr>
+<tr><td>6:00 PM</td><td>6:30 AM (next day)</td><td>30 min</td><td>12:00</td><td>12.00</td></tr>
+</tbody>
+</table></figure>
 
 <h2>Minutes to decimal hours</h2>
 <p>Payroll systems multiply hours by a pay rate, so they need hours as a decimal. The most common values are 15 minutes = 0.25, 30 minutes = 0.50 and 45 minutes = 0.75. For any other minute count, divide by 60 and round to two decimal places.</p>
@@ -89,6 +105,7 @@
 <h2>How overtime works</h2>
 <h3>The federal rule</h3>
 <p>Under the Fair Labor Standards Act (FLSA), covered non-exempt employees must receive overtime pay for hours worked over 40 in a workweek, at no less than one and one-half times their regular rate of pay (<a href="https://www.dol.gov/agencies/whd/overtime" rel="noopener">US Department of Labor: Overtime Pay</a>). Federal law does not require overtime for working more than eight hours in a day, or for weekends or holidays as such.</p>
+<p>The rule covers non-exempt employees. Some salaried employees in executive, administrative and professional jobs are exempt, but only when the job meets the tests the Department of Labor sets out. Being paid a salary does not, on its own, make a job exempt. If you are not sure which group you are in, ask your employer or check the same Department of Labor page.</p>
 <p>A workweek is a fixed, regularly recurring period of seven consecutive 24-hour days. It can start on any day and at any hour, and each workweek stands alone. Hours cannot be averaged across two or more weeks (<a href="https://www.ecfr.gov/current/title-29/section-778.104" rel="noopener">29 CFR 778.104</a>). That is why this calculator works out overtime for each week of a biweekly period separately. If you work 50 hours one week and 30 the next, you are owed 10 overtime hours, even though the two weeks average 40.</p>
 <h3>The California rule</h3>
 <p>California adds daily overtime on top of the weekly rule (<a href="https://www.dir.ca.gov/dlse/faq_overtime.htm" rel="noopener">California Labor Commissioner: Overtime FAQ</a>):</p>
@@ -99,7 +116,7 @@
 </ul>
 <p>Hours already paid as daily overtime are not counted again toward the 40-hour weekly total, so nothing is paid twice. The calculator applies this order automatically.</p>
 <h3>Other states</h3>
-<p>A few other states have their own daily overtime rules, and some exempt certain jobs or industries. Rules vary by state, so check your state labor department. If you know your thresholds, choose <strong>Custom</strong> and enter the daily and weekly limits that apply to you. For a full explanation, read <a href="/how-to-calculate-overtime-pay/">how to calculate overtime pay</a>.</p>
+<p>A few other states have their own daily overtime rules, and some exempt certain jobs or industries. Rules vary by state, so check your state labor department. If you know your thresholds, choose <strong>Custom</strong> and enter the daily and weekly limits that apply to you. You can also set the overtime pay rate to 2× if your contract pays double time for overtime. For a full explanation, read <a href="/how-to-calculate-overtime-pay/">how to calculate overtime pay</a>.</p>
 
 <h2>Lunch and break rules</h2>
 <p>Federal law does not require lunch or coffee breaks. When an employer does offer short breaks, usually 5 to 20 minutes, those breaks are paid and count as hours worked. A bona fide meal period, typically 30 minutes or more, generally does not need to be paid, as long as the employee is completely relieved from duty (<a href="https://www.dol.gov/general/topic/workhours/breaks" rel="noopener">US Department of Labor: Breaks and Meal Periods</a>).</p>

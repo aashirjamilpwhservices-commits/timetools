@@ -7,7 +7,7 @@
  */
 import {
 	MAX_SHIFTS, WEEK_DAYS, emptyCard, emptyDay, resizeCard, computeCard, parseTime,
-	formatTime, formatHM, formatDecimal, formatMoney, periodDates, timesheetRows, toCsv,
+	formatTime, formatHM, formatDecimal, formatMoney, periodDates, timesheetRows, toCsv, toTsv,
 } from './engine.js';
 
 const STORAGE_KEY = 'timetools-time-card-v1';
@@ -49,6 +49,7 @@ function sanitizeCard(raw) {
 		overtimeRule: ['federal', 'california', 'custom', 'none'].includes(raw.overtimeRule) ? raw.overtimeRule : 'federal',
 		customDaily: str(raw.customDaily, 5),
 		customWeekly: str(raw.customWeekly, 5),
+		customRate: String(raw.customRate) === '2' ? '2' : '1.5',
 		autoDeduct: {
 			enabled: !!(raw.autoDeduct && raw.autoDeduct.enabled),
 			minutes: str(raw.autoDeduct && raw.autoDeduct.minutes, 3),
@@ -355,6 +356,8 @@ function initTimeCard(root) {
 			weeksBox.replaceChildren(el('div', { class: 'tt-table-wrap', tabindex: '0', role: 'region', 'aria-label': wt.caption || '' }, table));
 		}
 
+		out('ot-mult', card.overtimeRule === 'custom' && card.customRate === '2' ? '2' : '1.5');
+
 		const payBox = q('[data-pay]');
 		payBox.hidden = !result.pay;
 		if (result.pay) {
@@ -468,6 +471,42 @@ function initTimeCard(root) {
 			a.remove();
 			setTimeout(() => URL.revokeObjectURL(url), 1000);
 			live.textContent = t.csvDone;
+		},
+		copy() {
+			if (!result.hasData) {
+				live.textContent = t.nothingToExport;
+				return;
+			}
+			const text = toTsv(card, result, currency, locale);
+			const label = q('[data-copy-label]');
+			const done = (ok) => {
+				live.textContent = ok ? t.copyDone : t.copyFailed;
+				if (!ok || !label) return;
+				label.dataset.text = label.dataset.text || label.textContent;
+				label.textContent = t.copied;
+				clearTimeout(label.timer);
+				label.timer = setTimeout(() => (label.textContent = label.dataset.text), 2000);
+			};
+			const fallback = () => {
+				// Older browsers / non-secure contexts: copy through a hidden textarea.
+				const ta = el('textarea', { class: 'screen-reader-text', readonly: '', 'aria-hidden': 'true' });
+				ta.value = text;
+				document.body.append(ta);
+				ta.select();
+				let ok = false;
+				try {
+					ok = document.execCommand('copy');
+				} catch (e) {
+					ok = false;
+				}
+				ta.remove();
+				done(ok);
+			};
+			if (navigator.clipboard && window.isSecureContext) {
+				navigator.clipboard.writeText(text).then(() => done(true), fallback);
+			} else {
+				fallback();
+			}
 		},
 		clear() {
 			if (!window.confirm(t.confirmClear)) return;

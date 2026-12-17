@@ -1,13 +1,13 @@
 # Competitor feature and keyword audit — "time card calculator" (US)
 
-Re-checked 2026-12-16 at the start of Phase 3 (brief Part 1.4.1). Updated again for the
-post-build report.
+Re-checked 2026-12-16 at the start of Phase 3 (brief Part 1.4.1). Pages of the main
+competitors opened and read directly on 2026-12-17 (see "Direct page check" below).
 
-**Method and limits.** Competitor sites cannot be fetched from the cloud environment (its
-network allows only development hosts), so this audit uses live US web-search results and
-the descriptions those results return. Exact on-page headings were not available for
-every site. A deeper pass with page fetches is possible if the owner allows those hosts.
-No competitor text, design, brand or trademarked name is copied.
+**Method and limits.** The 2026-12-16 pass used live US web-search results. On 2026-12-17 the
+owner allowed the main competitor hosts and their tool pages were downloaded and read (tool
+inputs, settings, headings, FAQs, content sections). One listed site did not respond from
+the cloud environment and is noted as not checked. No competitor text, design, brand or
+trademarked name is copied.
 
 ## What the live results show
 
@@ -61,3 +61,31 @@ No competitor text, design, brand or trademarked name is copied.
 | overtime by state | Homepage overtime section + "How to Calculate Overtime Pay" post (scoped honestly) |
 
 No branded keywords, no trademarked names, no separate page per synonym.
+
+## Direct page check (2026-12-17)
+
+Five main competitor tool pages were read in full: the long-running exact-match incumbent,
+a desktop time-clock vendor's free calculator, two large general calculator sites, and a
+shift-scheduling app's free tool. A sixth small site did not respond. Findings, without
+their wording:
+
+| What they have | Ours before | Action |
+|---|---|---|
+| Typed times without a colon ("855"), single digits, 24-hour entry | ✔ | Already in the parser ("930", "9a", "noon", "21:30"). |
+| Weeks per period 1, 2, 3 or a month; days per week setting | ✔ / ✘ | 1–4 weeks. A calendar month is left out on purpose (see above); empty days already count as zero, so no "days per week" setting is needed. |
+| Overtime premium choice (time and a half **or double time**) and a custom rate | ✘ | **Added:** the Custom rule now has an overtime pay rate of 1.5× or 2×, shown in the totals, the print-out and the CSV. Unit- and browser-tested. |
+| Overtime "cap" modes (pay only up to N hours) | ✘ | Not included: paying fewer hours than were worked is not lawful for non-exempt workers under the FLSA, so we do not offer it. |
+| Rounding 5/6/10/15/30/60 min, round breaks too | ✔ (5/6/10/15) | 30- and 60-minute rounding left out: 29 CFR 785.48 names rounding to 5 minutes, a tenth or a quarter of an hour as accepted practice when it evens out over time; coarser rounding is outside that and risks underpaying. Rounding breaks: breaks are entered as minutes or as punches, and lunch punches are rounded like any punch. |
+| Email / share link with the data | ✘ | Still left out on purpose (would send or expose wage data). |
+| Copy straight into a spreadsheet | ✘ | **Added:** "Copy for Excel or Sheets" puts tab-separated rows (same rows as the CSV) on the clipboard, with formula-injection guarding and a visible "Copied" confirmation. Brief A1 lists it. |
+| Quick reference table of common shifts → hours worked | ✘ | **Added** to the homepage ("Common shifts at a glance"), our own rows, including overnight and 12-hour shifts. |
+| Exempt vs non-exempt explanation | ✘ | **Added** a short, sourced paragraph under "The federal rule": salary alone does not make a job exempt. |
+| "Who is this for" / industry sections (construction, restaurants, healthcare) | partly | Not added as separate sections: they would mostly repeat the same steps (filler). The 12-hour/overnight cases they mention are covered by the tool, the shift table and the FAQs. |
+| Weekly total converted from total minutes, not from summed daily decimals | ✔ | The engine works in integer minutes, so totals never drift. |
+| FAQs | ✔ | Two competitors have none or one is product-led; ours answer from DOL/FLSA sources. |
+| History of time clocks, minimum wage notes | ✘ | Not added: off the searcher's task (adding hours and pay). |
+
+What we have that none of the five has: California daily overtime, double time and the
+7th-day rule; per-workweek overtime across biweekly periods; lunch punches; split shifts
+(up to 4); auto-deduct with a threshold; printable timesheet with signature lines; CSV and
+copy-to-spreadsheet; explained worked examples; a privacy promise backed by no server calls.

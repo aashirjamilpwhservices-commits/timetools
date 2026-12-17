@@ -106,6 +106,28 @@ test('CSV download and printable timesheet', async ({ page }) => {
 	await page.screenshot({ path: 'test-results/screenshots/time-card-print.png', fullPage: true });
 });
 
+test('copy for Excel or Sheets puts tab-separated rows on the clipboard', async ({ page, context }) => {
+	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+	await fillWeek(page);
+	await page.click('[data-action="copy"]');
+	await expect(page.locator('[data-copy-label]')).toHaveText('Copied');
+	const text = await page.evaluate(() => navigator.clipboard.readText());
+	expect(text).toContain('Pay period total\t\t\t150 min\t47:30\t47.50\t40.00\t7.50\t0.00');
+	await expect(page.locator('[data-copy-label]')).toHaveText('Copy for Excel or Sheets', { timeout: 4000 });
+});
+
+test('custom overtime rule can pay overtime at 2x', async ({ page }) => {
+	await fillWeek(page);
+	await page.fill('#tt-tc-rate', '20');
+	await page.selectOption('#tt-tc-ot', 'custom'); // opens More options by itself
+	await page.selectOption('#tt-tc-custom-rate', '2');
+	await expect(page.locator('[data-out="ot-mult"]')).toHaveText('2');
+	await expect(page.locator('[data-out="pay-overtime"]')).toHaveText('$300.00');
+	await page.selectOption('#tt-tc-ot', 'federal');
+	await expect(page.locator('[data-out="ot-mult"]')).toHaveText('1.5');
+	await expect(page.locator('[data-out="pay-overtime"]')).toHaveText('$225.00');
+});
+
 test('24-hour format converts entered times', async ({ page }) => {
 	await page.fill('#tt-tc-d0-s0-in', '9:30');
 	await page.fill('#tt-tc-d0-s0-out', '5:15');

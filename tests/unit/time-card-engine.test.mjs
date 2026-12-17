@@ -4,7 +4,7 @@ import {
 	parseTime, parseMinutes, parseHours, parseMoney,
 	formatTime, formatHM, formatDecimal, formatMoney,
 	roundPunch, shiftLength, emptyCard, resizeCard, periodDates,
-	computeCard, splitWeek, timesheetRows, toCsv,
+	computeCard, splitWeek, timesheetRows, toCsv, toTsv,
 } from '../../wp-content/plugins/timetools-core/tools/time-card-calculator/engine.js';
 
 /** Builds a card from compact day specs: [['9:00 am','5:00 pm', 30], ...]. */
@@ -358,5 +358,34 @@ describe('card state, print and CSV', () => {
 		assert.match(csv, /"Week 1 total"/);
 		assert.match(csv, /"Pay period total"(,"[^"]*")*,"40:00","40.00","40.00","0.00","0.00"/);
 		assert.match(csv, /"Gross pay estimate","\$800.00"/);
+	});
+	test('Copy-to-spreadsheet text: tab-separated, same rows as CSV, formula-safe', () => {
+		const c = card(week(5, ['9:00 am', '5:00 pm']), { employee: '=SUM(A1)\tx', rate: '20' });
+		const tsv = toTsv(c, computeCard(c));
+		const lines = tsv.trimEnd().split('\n');
+		assert.equal(lines[0], "Employee\t'=SUM(A1) x");
+		assert.equal(lines.length, toCsv(c, computeCard(c)).trimEnd().split('\r\n').length);
+		assert.ok(lines.some((l) => /^Pay period total(\t[^\t]*)*\t40:00\t40.00\t40.00\t0.00\t0.00$/.test(l)));
+		assert.ok(lines.includes('Gross pay estimate\t$800.00'));
+	});
+});
+
+describe('custom overtime pay rate', () => {
+	test('custom rule pays overtime at 2x when chosen, 1.5x by default', () => {
+		const spec = week(5, ['8:00 am', '6:00 pm']); // 10 h a day, 50 h, 10 h overtime
+		const r15 = computeCard(card(spec, { overtimeRule: 'custom', customDaily: '', customWeekly: '40', rate: '20' }));
+		assert.equal(r15.totals.overtime, 600);
+		assert.equal(r15.pay.overtime, 30000);
+		assert.equal(r15.pay.overtimeMultiplier, 1.5);
+		const c2 = card(spec, { overtimeRule: 'custom', customDaily: '', customWeekly: '40', customRate: '2', rate: '20' });
+		const r2 = computeCard(c2);
+		assert.equal(r2.pay.overtime, 40000);
+		assert.equal(r2.pay.total, 80000 + 40000);
+		assert.match(toCsv(c2, r2), /"Overtime pay \(2x\)","\$400.00"/);
+	});
+	test('the 2x choice only applies to the custom rule', () => {
+		const r = computeCard(card(week(5, ['8:00 am', '6:00 pm']), { overtimeRule: 'federal', customRate: '2', rate: '20' }));
+		assert.equal(r.pay.overtime, 30000);
+		assert.equal(r.pay.overtimeMultiplier, 1.5);
 	});
 });

@@ -135,6 +135,9 @@ $timetools_tc_config = array(
 		/* translators: 1: total hours h:mm, 2: decimal hours, 3: regular decimal hours, 4: overtime decimal hours. */
 		'summary'         => __( 'Total %1$s hours (%2$s), %3$s regular, %4$s overtime.', 'timetools-core' ),
 		'csvDone'         => __( 'CSV file downloaded.', 'timetools-core' ),
+		'copied'          => __( 'Copied', 'timetools-core' ),
+		'copyDone'        => __( 'Copied. Paste it into Excel or Google Sheets.', 'timetools-core' ),
+		'copyFailed'      => __( 'This browser blocked copying. Use Download CSV instead.', 'timetools-core' ),
 		'nothingToExport' => __( 'Enter at least one shift first.', 'timetools-core' ),
 		'seventhDay'      => __( '7th consecutive day', 'timetools-core' ),
 		'overnight'       => __( 'ends next day', 'timetools-core' ),
@@ -176,7 +179,7 @@ $timetools_tc_config = array(
 		'otHelp'          => array(
 			'federal'    => __( 'Over 40 hours in a workweek is overtime. Each workweek is counted on its own.', 'timetools-core' ),
 			'california' => __( 'Over 8 hours a day or 40 a week is 1.5×, over 12 a day is 2×, plus the 7th-consecutive-day rule.', 'timetools-core' ),
-			'custom'     => __( 'Set your daily and weekly thresholds under More options.', 'timetools-core' ),
+			'custom'     => __( 'Set your daily and weekly thresholds and the overtime pay rate under More options.', 'timetools-core' ),
 			'none'       => __( 'Every hour is counted at the regular rate.', 'timetools-core' ),
 		),
 		'weekTable'       => array(
@@ -273,6 +276,13 @@ $timetools_tc_config = array(
 					<input class="tt-input" type="text" id="tt-tc-custom-weekly" data-setting="customWeekly" inputmode="decimal" autocomplete="off" maxlength="5" aria-describedby="tt-tc-custom-help">
 					<p class="tt-field__help" id="tt-tc-custom-help"><?php esc_html_e( 'Leave one empty to skip it.', 'timetools-core' ); ?></p>
 				</div>
+				<div class="tt-field tt-tc-custom" data-custom-ot hidden>
+					<label class="tt-field__label" for="tt-tc-custom-rate"><?php esc_html_e( 'Overtime pay rate', 'timetools-core' ); ?></label>
+					<select class="tt-select" id="tt-tc-custom-rate" data-setting="customRate">
+						<option value="1.5"><?php esc_html_e( '1.5× (time and a half)', 'timetools-core' ); ?></option>
+						<option value="2"><?php esc_html_e( '2× (double time)', 'timetools-core' ); ?></option>
+					</select>
+				</div>
 				<div class="tt-field tt-tc-auto">
 					<span class="tt-tc-check">
 						<input type="checkbox" id="tt-tc-auto" data-setting="autoDeduct.enabled">
@@ -312,7 +322,7 @@ $timetools_tc_config = array(
 			</div>
 			<dl class="tt-result__rows">
 				<div class="tt-result__row"><dt><?php esc_html_e( 'Regular hours', 'timetools-core' ); ?></dt><dd><span data-out="regular-dec">0.00</span> <span class="tt-tc-hm" data-out="regular-hm">0:00</span></dd></div>
-				<div class="tt-result__row"><dt><?php esc_html_e( 'Overtime hours (1.5×)', 'timetools-core' ); ?></dt><dd><span data-out="overtime-dec">0.00</span> <span class="tt-tc-hm" data-out="overtime-hm">0:00</span></dd></div>
+				<div class="tt-result__row"><dt><?php esc_html_e( 'Overtime hours', 'timetools-core' ); ?> (<span data-out="ot-mult">1.5</span>×)</dt><dd><span data-out="overtime-dec">0.00</span> <span class="tt-tc-hm" data-out="overtime-hm">0:00</span></dd></div>
 				<div class="tt-result__row" data-row="double" hidden><dt><?php esc_html_e( 'Double time hours (2×)', 'timetools-core' ); ?></dt><dd><span data-out="double-dec">0.00</span> <span class="tt-tc-hm" data-out="double-hm">0:00</span></dd></div>
 				<div class="tt-result__row"><dt><?php esc_html_e( 'Unpaid breaks', 'timetools-core' ); ?></dt><dd><span data-out="breaks-hm">0:00</span></dd></div>
 				<div class="tt-result__row"><dt><?php esc_html_e( 'Days worked', 'timetools-core' ); ?></dt><dd><span data-out="days">0</span></dd></div>
@@ -335,6 +345,7 @@ $timetools_tc_config = array(
 		<div class="tt-tc-actions">
 			<button type="button" class="tt-button" data-action="print"><?php timetools_core_tc_icon( 'print' ); ?><?php esc_html_e( 'Print or save as PDF', 'timetools-core' ); ?></button>
 			<button type="button" class="tt-button tt-button--secondary" data-action="csv"><?php timetools_core_tc_icon( 'download' ); ?><?php esc_html_e( 'Download CSV', 'timetools-core' ); ?></button>
+			<button type="button" class="tt-button tt-button--secondary" data-action="copy"><?php timetools_core_tc_icon( 'content_copy' ); ?><span data-copy-label><?php esc_html_e( 'Copy for Excel or Sheets', 'timetools-core' ); ?></span></button>
 			<button type="button" class="tt-button tt-button--danger" data-action="clear"><?php timetools_core_tc_icon( 'delete' ); ?><?php esc_html_e( 'Clear all', 'timetools-core' ); ?></button>
 		</div>
 		<p class="tt-tc-privacy" id="tt-tc-privacy"><?php timetools_core_tc_icon( 'lock' ); ?><?php esc_html_e( 'Your entries stay in this browser. They are saved on this device only and never sent to a server.', 'timetools-core' ); ?></p>

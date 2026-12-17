@@ -1,6 +1,6 @@
 {
 	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type.",
-	"lastReviewed": "2026-12-16",
+	"lastReviewed": "2026-12-17",
 	"entries": [
 		{
 			"type": "timetools_tool",

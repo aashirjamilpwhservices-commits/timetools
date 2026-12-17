@@ -11,7 +11,8 @@
  * - California: 1.5x over 8 hours in a day (up to 12) and over 40 in a week; 2x over 12 in
  *   a day. On the 7th consecutive day worked in a workweek: 1.5x for the first 8 hours,
  *   2x after 8. Weekly overtime counts only hours not already paid as daily overtime.
- * - Custom: 1.5x over an optional daily and/or weekly threshold (no double time).
+ * - Custom: overtime over an optional daily and/or weekly threshold, paid at 1.5x (default)
+ *   or 2x for every overtime hour (no separate double-time band).
  * - None: every hour is regular time.
  *
  * Conventions (stated on the page):
@@ -206,6 +207,7 @@ export function emptyCard(weeks = 1) {
 		overtimeRule: 'federal',
 		customDaily: '8',
 		customWeekly: '40',
+		customRate: '1.5',
 		autoDeduct: { enabled: false, minutes: '30', after: '6' },
 		rate: '',
 		days: Array.from({ length: weeks * WEEK_DAYS }, emptyDay),
@@ -293,6 +295,8 @@ export function parseCard(card) {
 			rule: ['federal', 'california', 'custom', 'none'].includes(card.overtimeRule) ? card.overtimeRule : 'federal',
 			daily: card.overtimeRule === 'custom' ? hours(card.customDaily, 'custom-daily', null) : null,
 			weekly: card.overtimeRule === 'custom' ? hours(card.customWeekly, 'custom-weekly', null) : null,
+			// Overtime pay multiplier, in halves (3 = 1.5x, 4 = 2x) so pay stays integer maths.
+			halves: card.overtimeRule === 'custom' && String(card.customRate) === '2' ? 4 : 3,
 		},
 		autoDeduct: {
 			enabled: !!auto.enabled,
@@ -473,9 +477,10 @@ export function calculate(input) {
 	if (input.rateCents != null) {
 		const r = input.rateCents;
 		const regular = Math.round((totals.regular * r) / 60);
-		const overtime = Math.round((totals.overtime * r * 3) / 120);
+		const halves = input.overtime.halves || 3;
+		const overtime = Math.round((totals.overtime * r * halves) / 120);
 		const double = Math.round((totals.double * r * 2) / 60);
-		pay = { rateCents: r, regular, overtime, double, total: regular + overtime + double };
+		pay = { rateCents: r, overtimeMultiplier: halves / 2, regular, overtime, double, total: regular + overtime + double };
 	}
 	const errors = [];
 	const warnings = [];
@@ -526,35 +531,49 @@ export function timesheetRows(card, result) {
 	return { header, rows, weekRows, totalRow };
 }
 
-const csvCell = (v) => {
-	const s = String(v == null ? '' : v);
-	// Quote every field; neutralise spreadsheet formula injection.
-	const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
-	return `"${safe.replace(/"/g, '""')}"`;
-};
-
-/** CSV text of the time card (opens in Excel / Google Sheets). */
-export function toCsv(card, result, currency = 'USD', locale = 'en-US') {
+/**
+ * The export table as rows of cells: employee and period, the timesheet, then pay.
+ * One source for the CSV download and the copy-to-spreadsheet text.
+ */
+function exportRows(card, result, currency, locale) {
 	const { header, rows, weekRows, totalRow } = timesheetRows(card, result);
 	const dates = periodDates(card.startDate, card.days.length);
-	const lines = [];
-	lines.push(['Employee', card.employee || ''].map(csvCell).join(','));
-	if (dates[0].iso) lines.push(['Pay period', `${dates[0].iso} to ${dates[dates.length - 1].iso}`].map(csvCell).join(','));
-	lines.push('');
-	lines.push(header.map(csvCell).join(','));
-	const perWeek = WEEK_DAYS;
+	const out = [['Employee', card.employee || '']];
+	if (dates[0].iso) out.push(['Pay period', `${dates[0].iso} to ${dates[dates.length - 1].iso}`]);
+	out.push([], header);
 	rows.forEach((r, i) => {
-		lines.push(r.map(csvCell).join(','));
-		if ((i + 1) % perWeek === 0) lines.push(weekRows[(i + 1) / perWeek - 1].map(csvCell).join(','));
+		out.push(r);
+		if ((i + 1) % WEEK_DAYS === 0) out.push(weekRows[(i + 1) / WEEK_DAYS - 1]);
 	});
-	lines.push(totalRow.map(csvCell).join(','));
+	out.push(totalRow);
 	if (result.pay) {
-		lines.push('');
-		lines.push(['Hourly rate', formatMoney(result.pay.rateCents, currency, locale)].map(csvCell).join(','));
-		lines.push(['Regular pay', formatMoney(result.pay.regular, currency, locale)].map(csvCell).join(','));
-		lines.push(['Overtime pay (1.5x)', formatMoney(result.pay.overtime, currency, locale)].map(csvCell).join(','));
-		lines.push(['Double-time pay (2x)', formatMoney(result.pay.double, currency, locale)].map(csvCell).join(','));
-		lines.push(['Gross pay estimate', formatMoney(result.pay.total, currency, locale)].map(csvCell).join(','));
+		const m = String(result.pay.overtimeMultiplier || 1.5);
+		out.push([],
+			['Hourly rate', formatMoney(result.pay.rateCents, currency, locale)],
+			['Regular pay', formatMoney(result.pay.regular, currency, locale)],
+			[`Overtime pay (${m}x)`, formatMoney(result.pay.overtime, currency, locale)],
+			['Double-time pay (2x)', formatMoney(result.pay.double, currency, locale)],
+			['Gross pay estimate', formatMoney(result.pay.total, currency, locale)]);
 	}
-	return lines.join('\r\n') + '\r\n';
+	return out;
+}
+
+// Neutralise spreadsheet formula injection (a cell starting with = + - @ tab or CR).
+const safeCell = (v) => {
+	const s = String(v == null ? '' : v);
+	return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+};
+
+/** CSV text of the time card (opens in Excel / Google Sheets). Every field quoted. */
+export function toCsv(card, result, currency = 'USD', locale = 'en-US') {
+	return exportRows(card, result, currency, locale)
+		.map((r) => r.map((v) => `"${safeCell(v).replace(/"/g, '""')}"`).join(','))
+		.join('\r\n') + '\r\n';
+}
+
+/** Tab-separated text for pasting straight into Excel or Google Sheets. */
+export function toTsv(card, result, currency = 'USD', locale = 'en-US') {
+	return exportRows(card, result, currency, locale)
+		.map((r) => r.map((v) => safeCell(v).replace(/[\t\r\n]+/g, ' ')).join('\t'))
+		.join('\n') + '\n';
 }
