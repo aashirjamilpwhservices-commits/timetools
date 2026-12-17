@@ -14,7 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="tt-container">
 			<div class="tt-footer__grid">
 				<div>
-					<p class="tt-footer__title"><?php bloginfo( 'name' ); ?></p>
+					<?php timetools_brand( 'footer' ); ?>
+					<?php if ( get_bloginfo( 'description' ) ) : ?>
+					<p class="tt-footer__tagline"><?php bloginfo( 'description' ); ?></p>
+					<?php endif; ?>
 					<p class="tt-footer__note"><?php esc_html_e( 'Free time card and work-hours tools for US workers and small employers. Results are estimates, not payroll or legal advice — check your pay with your employer and your state\'s rules.', 'timetools-theme' ); ?></p>
 				</div>
 				<?php timetools_footer_tools(); ?>

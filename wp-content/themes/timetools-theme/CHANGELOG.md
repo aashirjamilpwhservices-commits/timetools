@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Added
+- Brand: ClockMyPay. Built-in logo (teal clock-and-check mark + two-tone wordmark) as inline SVG that follows light and dark mode, in the header and footer at a fixed height (no layout shift); the footer shows the tagline.
+- Replace the logo without code: Customize → Site Identity → Logo, a new optional Dark mode logo (falls back to the normal logo), and Site Icon. Default favicons (SVG, 32px, Apple touch icon) until a Site Icon is set.
+- Bylines never show a login name such as "admin": until an author sets a public name, the site name is shown.
 - Theme foundation: header with mobile/desktop navigation, footer, homepage tool layout, single post, blog index with pinned guides, category/tag archives, search, 404, standard pages.
 - Design tokens and shared components (button, form field, card, callout, table, breadcrumb, table of contents, FAQ accordion, result panel, tool intro, byline, pagination, ad and affiliate placeholders).
 - Self-hosted Poppins (400/500/600) with a metric-adjusted fallback; self-hosted Material Symbols icons.

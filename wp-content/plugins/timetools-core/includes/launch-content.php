@@ -456,6 +456,116 @@ function timetools_core_launch_listing( $id, array $entry, array $manifest ) {
 }
 
 /**
+ * Creates (once) a media item from a brand PNG shipped with the theme.
+ *
+ * @param string $src  Absolute file path.
+ * @param string $name Media slug.
+ * @param string $alt  Alt text.
+ * @return int Attachment ID or 0.
+ */
+function timetools_core_launch_brand_image( $src, $name, $alt ) {
+	if ( ! file_exists( $src ) ) {
+		return 0;
+	}
+	$existing = get_posts(
+		array(
+			'post_type'   => 'attachment',
+			'name'        => $name,
+			'numberposts' => 1,
+			'post_status' => 'inherit',
+		)
+	);
+	if ( $existing ) {
+		return (int) $existing[0]->ID;
+	}
+	$upload = wp_upload_dir();
+	$file   = trailingslashit( $upload['path'] ) . $name . '.png';
+	if ( ! copy( $src, $file ) ) {
+		return 0;
+	}
+	$att = wp_insert_attachment(
+		array(
+			'post_mime_type' => 'image/png',
+			'post_name'      => $name,
+			'post_title'     => $alt,
+			'post_status'    => 'inherit',
+		),
+		$file
+	);
+	if ( ! $att || is_wp_error( $att ) ) {
+		return 0;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	wp_update_attachment_metadata( $att, wp_generate_attachment_metadata( $att, $file ) );
+	update_post_meta( $att, '_wp_attachment_image_alt', $alt );
+	return (int) $att;
+}
+
+/**
+ * Site identity, only where the owner has not set it: the tagline, the Site Icon, and Rank
+ * Math's Organization name, logo and default share image. The images come from the theme's
+ * brand files (when the theme is active). Never overwrites an owner's choice.
+ *
+ * @param array $manifest Launch manifest.
+ * @return string[] Report lines.
+ */
+function timetools_core_launch_brand( array $manifest ) {
+	$report  = array();
+	$tagline = isset( $manifest['site']['tagline'] ) ? $manifest['site']['tagline'] : '';
+	$current = get_option( 'blogdescription' );
+	if ( $tagline && ( '' === $current || 'Just another WordPress site' === $current ) ) {
+		update_option( 'blogdescription', $tagline );
+		/* translators: %s: tagline. */
+		$report[] = sprintf( __( 'Set the tagline: %s', 'timetools-core' ), $tagline );
+	}
+	if ( ! function_exists( 'timetools_brand_files' ) ) {
+		return $report;
+	}
+	$files = timetools_brand_files();
+	$name  = get_bloginfo( 'name' );
+
+	if ( ! get_option( 'site_icon' ) ) {
+		$icon = timetools_core_launch_brand_image( $files['site_icon'], 'site-icon', $name );
+		if ( $icon ) {
+			update_option( 'site_icon', $icon );
+			$report[] = __( 'Set the Site Icon (browser tab and home-screen icon).', 'timetools-core' );
+		}
+	}
+
+	if ( defined( 'RANK_MATH_VERSION' ) ) {
+		$titles = (array) get_option( 'rank-math-options-titles', array() );
+		$before = $titles;
+		foreach ( array( 'knowledgegraph_name', 'website_name' ) as $key ) {
+			if ( empty( $titles[ $key ] ) ) {
+				$titles[ $key ] = $name;
+			}
+		}
+		if ( empty( $titles['knowledgegraph_type'] ) ) {
+			$titles['knowledgegraph_type'] = 'company';
+		}
+		if ( empty( $titles['knowledgegraph_logo'] ) ) {
+			$logo = timetools_core_launch_brand_image( $files['site_icon'], 'site-icon', $name );
+			if ( $logo ) {
+				$titles['knowledgegraph_logo']    = wp_get_attachment_url( $logo );
+				$titles['knowledgegraph_logo_id'] = $logo;
+			}
+		}
+		if ( empty( $titles['open_graph_image'] ) ) {
+			$social = timetools_core_launch_brand_image( $files['social'], 'social-share-default', $name );
+			if ( $social ) {
+				$titles['open_graph_image']    = wp_get_attachment_url( $social );
+				$titles['open_graph_image_id'] = $social;
+			}
+		}
+		if ( $titles !== $before ) {
+			update_option( 'rank-math-options-titles', $titles );
+			$report[] = __( 'Set the Rank Math Organization name, logo and default share image.', 'timetools-core' );
+		}
+	}
+	return $report;
+}
+
+/**
  * Installs the launch content.
  *
  * @param string $mode "missing" (create only what does not exist) or "update" (rewrite in place).
@@ -496,7 +606,7 @@ function timetools_core_install_launch_content( $mode = 'missing' ) {
 		update_term_meta( (int) $term['term_id'], 'rank_math_description', $cat['seo']['description'] );
 	}
 
-	$report = array_merge( $report, timetools_core_launch_groups( $manifest ) );
+	$report = array_merge( $report, timetools_core_launch_groups( $manifest ), timetools_core_launch_brand( $manifest ) );
 	timetools_core_enable_tool_sitemap();
 
 	foreach ( $manifest['entries'] as $order => $entry ) {

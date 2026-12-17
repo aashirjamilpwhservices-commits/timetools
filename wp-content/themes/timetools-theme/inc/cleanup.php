@@ -66,7 +66,7 @@ remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
 remove_action( 'wp_body_open', 'wp_global_styles_render_svg_filters' );
 
 /**
- * If the Time Tools Core plugin is ever inactive, its shortcodes stay unregistered and
+ * If the ClockMyPay Core plugin is ever inactive, its shortcodes stay unregistered and
  * WordPress would print them as raw text. Remove any that are left after shortcodes ran,
  * so visitors never see "[timetools_…]". Presentation only: no tool logic lives here.
  *

@@ -120,6 +120,7 @@
 	--tt-control-height: 2.75rem; /* 44px minimum touch target */
 	--tt-target: 3rem;            /* 48px: header icon buttons, mobile menu rows */
 	--tt-header-height: 4rem;
+	--tt-logo-height: 2.25rem; /* header and footer logo (36px) */
 
 	/* Motion (disabled entirely under prefers-reduced-motion) */
 	--tt-ease: cubic-bezier(0.2, 0, 0, 1);

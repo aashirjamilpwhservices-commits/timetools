@@ -55,9 +55,9 @@ for (const [name, message] of [
 		await expect(wrap).toContainText(message);
 		await expect(wrap).not.toContainText('Update to');
 		await page.goto('/wp-admin/plugins.php');
-		await expect(page.locator('.notice-warning').filter({ hasText: 'Time Tools Core' })).toContainText(message);
+		await expect(page.locator('.notice-warning').filter({ hasText: 'ClockMyPay Core' })).toContainText(message);
 		await page.goto('/wp-admin/themes.php');
-		await expect(page.locator('.notice-warning').filter({ hasText: 'Time Tools Theme' })).toContainText(message);
+		await expect(page.locator('.notice-warning').filter({ hasText: 'ClockMyPay Theme' })).toContainText(message);
 		await frontWorks();
 		// The notice never shows GitHub internals or credentials.
 		await expect(page.locator('body')).not.toContainText(/token\s*[:=]|Bearer|cURL error/i);
@@ -67,22 +67,22 @@ for (const [name, message] of [
 test('no releases yet: nothing offered, no notice', async () => {
 	await scenario('none');
 	const wrap = await updatesScreen();
-	await expect(wrap).not.toContainText('Time Tools');
+	await expect(wrap).not.toContainText('ClockMyPay');
 });
 
 test('new releases are detected for each package, ignoring drafts, prereleases and other tags', async () => {
 	await scenario('ok');
 	const wrap = await updatesScreen();
-	const pluginRow = page.locator('#update-plugins-table tr').filter({ hasText: 'Time Tools Core' });
-	const themeRow = page.locator('#update-themes-table tr').filter({ hasText: 'Time Tools Theme' });
+	const pluginRow = page.locator('#update-plugins-table tr').filter({ hasText: 'ClockMyPay Core' });
+	const themeRow = page.locator('#update-themes-table tr').filter({ hasText: 'ClockMyPay Theme' });
 	await expect(pluginRow).toContainText(`You have version ${before.plugin_version} installed. Update to ${next.plugin}.`);
 	await expect(themeRow).toContainText(`You have version ${before.theme_version} installed. Update to ${next.theme}.`);
 	await expect(wrap).not.toContainText(/9\.0\.0|8\.0\.0|7\.0\.0/);
 
 	// Beside the plugin, with the changelog in the native details window.
 	await page.goto('/wp-admin/plugins.php');
-	const notice = page.locator('tr.plugin-update-tr').filter({ hasText: 'Time Tools Core' });
-	await expect(notice).toContainText(`There is a new version of Time Tools Core available.`);
+	const notice = page.locator('tr.plugin-update-tr').filter({ hasText: 'ClockMyPay Core' });
+	await expect(notice).toContainText(`There is a new version of ClockMyPay Core available.`);
 	await expect(notice.locator('a.open-plugin-details-modal')).toHaveText(`View version ${next.plugin} details`);
 	await notice.locator('a.open-plugin-details-modal').click();
 	const details = page.frameLocator('#TB_iframeContent');
@@ -92,7 +92,7 @@ test('new releases are detected for each package, ignoring drafts, prereleases a
 	const notes = await page.request.get('/wp-admin/admin-ajax.php?action=timetools_release_notes_timetools-theme');
 	expect(notes.status()).toBe(200);
 	const html = await notes.text();
-	expect(html).toContain(`Time Tools Theme ${next.theme}`);
+	expect(html).toContain(`ClockMyPay Theme ${next.theme}`);
 	expect(html).toContain('Update test build.');
 	expect(html).not.toContain('timetools: requires');
 });
@@ -110,8 +110,8 @@ async function runUpdate(kind, label) {
 test('an invalid package is refused before anything is replaced', async () => {
 	await scenario('invalid');
 	await updatesScreen();
-	const out = await runUpdate('plugin', 'Time Tools Core');
-	expect(out).toContain('The update package for Time Tools Core is not valid, so nothing was changed.');
+	const out = await runUpdate('plugin', 'ClockMyPay Core');
+	expect(out).toContain('The update package for ClockMyPay Core is not valid, so nothing was changed.');
 	const s = await state();
 	expect(s.plugin_version).toBe(before.plugin_version);
 	expect(s.plugin_active).toBe(true);
@@ -122,7 +122,7 @@ test('an invalid package is refused before anything is replaced', async () => {
 test('plugin updates on its own; a wrongly named package folder is corrected', async () => {
 	await scenario('renamed');
 	await updatesScreen();
-	const out = await runUpdate('plugin', 'Time Tools Core');
+	const out = await runUpdate('plugin', 'ClockMyPay Core');
 	expect(out).toContain('All updates have been completed');
 	const s = await state();
 	expect(s.plugin_version).toBe(next.plugin);
@@ -136,7 +136,7 @@ test('plugin updates on its own; a wrongly named package folder is corrected', a
 test('theme updates on its own; settings and content are kept', async () => {
 	await scenario('ok');
 	await updatesScreen();
-	const out = await runUpdate('theme', 'Time Tools Theme');
+	const out = await runUpdate('theme', 'ClockMyPay Theme');
 	expect(out).toContain('All updates have been completed');
 	const s = await state();
 	expect(s.theme_version).toBe(next.theme);
@@ -150,9 +150,9 @@ test('theme updates on its own; settings and content are kept', async () => {
 
 test('after updating, nothing more is offered and the versions are shown', async () => {
 	const wrap = await updatesScreen();
-	await expect(wrap).not.toContainText('Time Tools');
+	await expect(wrap).not.toContainText('ClockMyPay');
 	await page.goto('/wp-admin/plugins.php');
 	await expect(page.locator('tr[data-slug="timetools-core"]')).toContainText(`Version ${next.plugin}`);
 	await page.goto('/wp-admin/themes.php');
-	await expect(page.locator('.theme.active')).toContainText('Time Tools Theme');
+	await expect(page.locator('.theme.active')).toContainText('ClockMyPay Theme');
 });

@@ -1,5 +1,6 @@
 {
 	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type. Tool entries (type timetools_tool) also carry their listing fields: group (a key of toolGroups), icon (Material Symbols name), card (one-line card description), popular and sort. After a plugin update, a tool entry that does not exist yet is created as a draft for review (includes/upgrade.php).",
+	"site": { "tagline": "Count your hours. Know your pay." },
 	"lastReviewed": "2026-12-17",
 	"entries": [
 		{

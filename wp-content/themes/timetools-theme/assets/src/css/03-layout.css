@@ -34,6 +34,10 @@
 	gap: 0 var(--tt-space-4);
 	min-height: var(--tt-header-height);
 }
+/* Brand (logo): the built-in logo is an inline SVG mark (tile = accent, lines = on-accent)
+   plus the site name as text, so it follows light and dark mode. An uploaded logo is shown
+   at --tt-logo-height; an uploaded dark-mode logo swaps in for dark mode. Width and height
+   attributes reserve the space, so nothing shifts while it loads. */
 .tt-brand {
 	display: inline-flex;
 	align-items: center;
@@ -42,7 +46,8 @@
 	margin-right: auto;
 	color: var(--tt-ink);
 	font-weight: var(--tt-fw-semibold);
-	font-size: var(--tt-fs-md);
+	font-size: 1.1875rem;
+	line-height: 1;
 	text-decoration: none;
 	letter-spacing: -0.01em;
 	min-height: var(--tt-control-height);
@@ -50,20 +55,53 @@
 .tt-brand:hover {
 	color: var(--tt-ink);
 }
-.tt-brand__mark {
-	display: grid;
+.tt-logo-mark {
+	display: block;
 	flex: 0 0 auto;
-	place-items: center;
-	width: 2rem;
-	height: 2rem;
-	border-radius: var(--tt-radius-sm);
-	background: var(--tt-accent);
-	color: var(--tt-on-accent);
+	width: var(--tt-logo-height);
+	height: var(--tt-logo-height);
 }
-.tt-brand__mark .tt-icon {
-	width: 1.25rem;
-	height: 1.25rem;
-	vertical-align: 0;
+.tt-logo-mark__tile {
+	fill: var(--tt-accent);
+}
+.tt-logo-mark__line {
+	fill: none;
+	stroke: var(--tt-on-accent);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.tt-brand__name {
+	white-space: nowrap;
+}
+.tt-brand__name-accent {
+	color: var(--tt-accent);
+}
+.tt-brand__img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: var(--tt-logo-height);
+}
+.tt-brand__img--dark {
+	display: none;
+}
+:root[data-theme="dark"] .tt-brand--has-dark .tt-brand__img--light {
+	display: none;
+}
+:root[data-theme="dark"] .tt-brand--has-dark .tt-brand__img--dark {
+	display: block;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .tt-brand--has-dark .tt-brand__img--light {
+		display: none;
+	}
+	:root:not([data-theme]) .tt-brand--has-dark .tt-brand__img--dark {
+		display: block;
+	}
+}
+.tt-brand--footer {
+	margin: 0 0 var(--tt-space-3);
 }
 .tt-header__actions {
 	display: flex;
@@ -542,6 +580,11 @@ html:not(.js) .tt-nav__item--search {
 	.tt-footer__grid > :first-child {
 		grid-column: auto;
 	}
+}
+.tt-footer__tagline {
+	margin: 0 0 var(--tt-space-2);
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-medium);
 }
 .tt-footer__title {
 	margin: 0 0 var(--tt-space-3);

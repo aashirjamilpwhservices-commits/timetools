@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Time Tools Core
+ * Plugin Name:       ClockMyPay Core
  * Description:       Tool post type, calculator registration, tool rendering and per-page asset loading for the time and hours calculator site. Calculations run in the visitor's browser; entries are never sent to the server.
  * Version:           0.1.0
  * Requires at least: 6.5
@@ -81,7 +81,7 @@ add_action( 'init', 'timetools_core_maybe_flush_rewrites', 99 );
 		'type'    => 'plugin',
 		'slug'    => 'timetools-core',
 		'id'      => plugin_basename( __FILE__ ),
-		'name'    => 'Time Tools Core',
+		'name'    => 'ClockMyPay Core',
 		'version' => TIMETOOLS_CORE_VERSION,
 		'prefix'  => 'plugin-v',
 		'main'    => basename( __FILE__ ),

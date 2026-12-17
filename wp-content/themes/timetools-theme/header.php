@@ -1,6 +1,6 @@
 <?php
 /**
- * Site header: skip link, brand, main navigation (automatic, by number of tools), tool search
+ * Site header: skip link, brand (logo), main navigation (automatic, by number of tools), tool search
  * (20+ tools), colour-mode toggle, mobile menu drawer.
  *
  * @package timetools-theme
@@ -22,10 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<a class="tt-skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'timetools-theme' ); ?></a>
 	<header class="tt-header">
 		<div class="tt-container tt-header__inner">
-			<a class="tt-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-				<span class="tt-brand__mark"><?php echo timetools_icon( 'schedule' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?></span>
-				<span class="tt-brand__name"><?php bloginfo( 'name' ); ?></span>
-			</a>
+			<?php timetools_brand( 'header' ); ?>
 			<nav class="tt-nav" id="tt-primary-nav" aria-label="<?php esc_attr_e( 'Main', 'timetools-theme' ); ?>" data-nav>
 				<div class="tt-nav__head">
 					<span class="tt-nav__title"><?php esc_html_e( 'Menu', 'timetools-theme' ); ?></span>

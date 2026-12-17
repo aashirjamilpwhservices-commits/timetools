@@ -39,8 +39,8 @@ if ( function_exists( 'timetools_core_register_post_type' ) && ! post_type_exist
 /* Pretty permalinks, site basics. Rewrite flush happens once here, never on page load. */
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure( '/%postname%/' );
-update_option( 'blogname', 'Time Tools' ); // Provisional brand until the owner supplies one.
-update_option( 'blogdescription', 'Free time card calculator, military time chart and printable timesheets for US workers and small employers.' );
+update_option( 'blogname', 'ClockMyPay' );
+update_option( 'blogdescription', 'Count your hours. Know your pay.' );
 update_option( 'timezone_string', 'America/New_York' );
 update_option( 'posts_per_page', 6 );
 

@@ -8,11 +8,12 @@ Plain steps for the site owner. Everything happens in the WordPress dashboard; n
    Appearance → Themes → Add New → Upload and Plugins → Add New → Upload. Activate both.
    Install and activate **Rank Math SEO** (free) from Plugins → Add New.
 2. **Settings → Permalinks:** choose **Post name** and save.
-3. **Settings → General:** set the **Site Title** (your brand) and the **Tagline** (one
-   sentence about the site; it becomes the summary line of `/llms.txt`).
+3. **Settings → General:** Site Title **ClockMyPay**, Tagline **Count your hours. Know your
+   pay.** (the tagline also heads the footer and `/llms.txt`). Launch content fills in the
+   tagline if it is empty.
 4. **Rank Math setup wizard** (or Rank Math → Titles & Meta / General Settings later):
    - Site type: **Small business / organization** (Organization, not Person), with your
-     site name. Add a logo if you have one.
+     site name. Launch content adds the logo if none is set (see `brand.md`).
    - Titles & Meta → **Separator**: `-` (page titles end with " - Site Title").
    - General Settings → **Breadcrumbs: on**, separator `›`, show Home.
    - Sitemap: leave on. Leave **Content AI** and the **llms.txt module off** (the plugin

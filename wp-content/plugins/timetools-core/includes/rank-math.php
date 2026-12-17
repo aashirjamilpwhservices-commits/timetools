@@ -61,7 +61,7 @@ add_filter( 'rank_math/sitemap/url', 'timetools_core_sitemap_blog_url', 10, 2 );
  * @return array
  */
 function timetools_core_rank_math_toc( $plugins ) {
-	$plugins[ plugin_basename( TIMETOOLS_CORE_FILE ) ] = __( 'Time Tools (automatic table of contents)', 'timetools-core' );
+	$plugins[ plugin_basename( TIMETOOLS_CORE_FILE ) ] = __( 'ClockMyPay (automatic table of contents)', 'timetools-core' );
 	return $plugins;
 }
 add_filter( 'rank_math/researches/toc_plugins', 'timetools_core_rank_math_toc' );

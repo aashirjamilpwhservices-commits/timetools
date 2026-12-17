@@ -1,4 +1,4 @@
-=== Time Tools Core ===
+=== ClockMyPay Core ===
 Contributors: siteowner
 Requires at least: 6.5
 Tested up to: 7.2

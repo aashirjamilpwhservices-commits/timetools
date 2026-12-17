@@ -72,6 +72,6 @@
 
 ## Not done yet / notes
 - PR workflow not yet run on GitHub (runs on the first pull request).
-- Owner to supply at the end: brand name (dev uses provisional "Time Tools"); also the byline name.
+- Brand applied: ClockMyPay (clockmypay.com), logo and tagline (`docs/brand.md`). Owner to supply: the byline (author) name.
 - Owner: switch GitHub default branch to `main` (Settings → General → Default branch).
 - 2026-12-17: competitor pages read directly (5 of 6 reachable). Added copy-to-spreadsheet, a 1.5×/2× overtime pay rate for the Custom rule, a common-shifts table and an exempt-employee note on the homepage. Details: `docs/competitor-audit.md`. Unit 112/112, browser 139/139.

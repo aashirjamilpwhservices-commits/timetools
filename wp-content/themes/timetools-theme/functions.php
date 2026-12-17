@@ -17,6 +17,7 @@ require_once TIMETOOLS_THEME_DIR . '/inc/setup.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/assets.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/cleanup.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/template-tags.php';
+require_once TIMETOOLS_THEME_DIR . '/inc/brand.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/navigation.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/tools.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/toc.php';
@@ -29,7 +30,7 @@ require_once TIMETOOLS_THEME_DIR . '/inc/class-timetools-theme-updater.php';
 		'type'    => 'theme',
 		'slug'    => 'timetools-theme',
 		'id'      => basename( TIMETOOLS_THEME_DIR ),
-		'name'    => 'Time Tools Theme',
+		'name'    => 'ClockMyPay Theme',
 		'version' => TIMETOOLS_THEME_VERSION,
 		'prefix'  => 'theme-v',
 		'main'    => 'style.css',

@@ -69,7 +69,7 @@ jobs:
             jq -r .notes <<<"$info" > "dist/$slug-notes.md"
             gh release create "$tag" "dist/$slug.zip" \
               --target "$GITHUB_SHA" \
-              --title "$( [ "$pkg" = theme ] && echo 'Time Tools Theme' || echo 'Time Tools Core' ) $version" \
+              --title "$( [ "$pkg" = theme ] && echo 'ClockMyPay Theme' || echo 'ClockMyPay Core' ) $version" \
               --notes-file "dist/$slug-notes.md"
             echo "Released $slug $version: $(gh release view "$tag" --json url -q .url)"
           done

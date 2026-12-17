@@ -183,7 +183,7 @@ decision that can be revisited.
   added later need their hosts added via the `timetools_csp_directives` filter.
 - **Rank Math TOC check**: the theme's automatic TOC is declared to Rank Math. The homepage
   tool entry gets the same test exclusions Rank Math applies to a static homepage.
-- **Dev site name** is "Time Tools" (provisional) so title lengths are realistic.
+- **Dev site name** is "ClockMyPay" with the tagline "Count your hours. Know your pay." (the brand, 2026-12-17).
 
 ### Rank Math score target removed (owner decision, 2026-12-16)
 The brief's "Rank Math 90+ on every page" is **removed from the acceptance criteria**. Rank
@@ -295,3 +295,16 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
 - With the plugin switched off, the five tool URLs return 404 (tools are plugin content, as the
   project rules assign them); switching it back on restores them unchanged. Pages, posts and
   the homepage keep working either way (update test `lifecycle.spec.js`).
+
+## 2026-12-17 — Brand: ClockMyPay (owner)
+- Display name written "ClockMyPay" (the owner wrote "clockmypay"); domain clockmypay.com only in
+  docs. Tagline "Count your hours. Know your pay." Slugs unchanged.
+- Logo made by Claude (one final design): teal tile, clock with hands at about 10:10 forming a
+  check mark, long hand breaking out of the ring; wordmark "Clock" ink + "MyPay" teal.
+- The built-in logo is inline SVG + the Site Title as text (not a media upload), so it follows
+  light/dark mode with the tokens and costs no request. Launch content therefore does not set
+  the Customizer "Logo"; it sets the Site Icon, Rank Math Organization logo (the square 512 mark,
+  which suits Google best) and the default share image, only where empty.
+- WordPress blocks SVG uploads, so docs recommend transparent PNG ≥ 600 px for owner logos.
+- No author name was given: bylines never show a login name ("admin"); until the owner sets a
+  public display name, the Site Title is shown. Owner asked for the name.

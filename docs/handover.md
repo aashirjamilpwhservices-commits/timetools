@@ -76,21 +76,11 @@ Which tool is the homepage is set in **Settings → Reading → Tool shown on th
 **Rank Math** (in the editor sidebar) holds each page's SEO title, description and focus
 keyword.
 
-## 4. Brand step (at the end, as agreed)
+## 4. Brand
 
-The brand name, logo, favicon and final colours are chosen when the product is finished.
-Nothing in the code hard-codes the current placeholder ("Time Tools"). When the brand is
-chosen:
-
-1. **Settings → General:** set the Site Title. It appears in the header, page titles, schema,
-   `llms.txt` and the footer.
-2. **Rank Math → Titles & Meta → Local SEO / Knowledge Graph:** set the organization name
-   and logo.
-3. **Appearance → Customize → Site Identity:** set the site icon (favicon).
-4. **Developer task, one release:** a logo upload in the header (the clock icon is a
-   placeholder), and the final colours. Colours change in one place,
-   `assets/src/css/01-tokens.css` (`--tt-accent-*`).
-5. **Users → Profile:** set the display name used in bylines (now "admin" on the dev site).
+The brand is **ClockMyPay** (clockmypay.com), tagline "Count your hours. Know your pay."
+Logo, icons, replacing the logo without code, and bylines: [`brand.md`](brand.md). The name
+and tagline come from Settings → General; the code hard-codes neither the brand nor the domain.
 
 ## 5. Moving to the final domain
 
@@ -122,7 +112,7 @@ Updates keep working: the GitHub connection doesn't depend on the site's domain.
   it on once there are two (`adding-a-tool.md` step 6).
 - **Rank Math Content AI and Rank Math Pro.** Not used, because the brief requires the free
   version only.
-- **The brand.** Chosen at the end (section 4).
+- **The brand.** ClockMyPay (section 4).
 
 ## 7. Remaining risks and decisions
 

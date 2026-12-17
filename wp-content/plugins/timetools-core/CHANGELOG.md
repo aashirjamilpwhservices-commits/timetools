@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Added
+- Brand: plugin display name ClockMyPay Core.
+- Launch content sets, only where empty: the tagline, the Site Icon, and Rank Math's Organization name, logo and default share image.
 - Tool groups (Tools → Tool groups, with order) and a Tool listing box per tool: group, one-line card description, icon, sort order, Popular.
 - Navigation stages from one config (`timetools_core_nav_config`): data for the header, footer, homepage and Related tools by number of published tools.
 - `/tools/` (from 8 tools) and group pages `/tools/<group>/` (from 8 tools in the group) switch on by themselves: 404 + noindex, out of the sitemap and llms.txt until then; breadcrumbs by stage; one ItemList; editable heading and intro (Settings → Reading).

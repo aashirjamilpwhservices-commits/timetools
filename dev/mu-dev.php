@@ -156,3 +156,67 @@ add_action(
 	},
 	20
 );
+
+/**
+ * Brand checks (dev only).
+ * ?tt_dev_logo=light   "uploads" dev/test-logo.png as the Customizer logo.
+ * ?tt_dev_logo=both    also "uploads" dev/test-logo-dark.png as the dark mode logo.
+ * ?tt_dev_logo=clear   removes both (back to the theme's built-in logo) and deletes the media.
+ * ?tt_dev_brand=run    runs the launch brand step (Site Icon, Rank Math logo, share image).
+ * ?tt_dev_brand=reset  undoes it. Both print JSON.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( ! function_exists( 'timetools_core_launch_brand_image' ) ) {
+			return;
+		}
+		$delete = static function ( $name ) {
+			foreach ( get_posts( array( 'post_type' => 'attachment', 'name' => $name, 'post_status' => 'inherit', 'numberposts' => -1 ) ) as $att ) { // phpcs:ignore
+				wp_delete_attachment( $att->ID, true );
+			}
+		};
+		if ( isset( $_GET['tt_dev_logo'] ) ) { // phpcs:ignore
+			$mode = sanitize_key( wp_unslash( $_GET['tt_dev_logo'] ) ); // phpcs:ignore
+			remove_theme_mod( 'custom_logo' );
+			remove_theme_mod( 'timetools_logo_dark' );
+			$delete( 'tt-test-logo' );
+			$delete( 'tt-test-logo-dark' );
+			if ( 'clear' !== $mode ) {
+				$dir = WP_CONTENT_DIR . '/timetools-dev/';
+				set_theme_mod( 'custom_logo', timetools_core_launch_brand_image( $dir . 'test-logo.png', 'tt-test-logo', 'Test logo' ) );
+				if ( 'both' === $mode ) {
+					set_theme_mod( 'timetools_logo_dark', timetools_core_launch_brand_image( $dir . 'test-logo-dark.png', 'tt-test-logo-dark', 'Test logo dark' ) );
+				}
+			}
+			wp_send_json( array( 'logo' => (int) get_theme_mod( 'custom_logo' ), 'dark' => (int) get_theme_mod( 'timetools_logo_dark' ) ) );
+		}
+		if ( isset( $_GET['tt_dev_brand'] ) ) { // phpcs:ignore
+			$mode = sanitize_key( wp_unslash( $_GET['tt_dev_brand'] ) ); // phpcs:ignore
+			$titles = (array) get_option( 'rank-math-options-titles', array() );
+			if ( 'reset' === $mode ) {
+				delete_option( 'site_icon' );
+				foreach ( array( 'knowledgegraph_logo', 'knowledgegraph_logo_id', 'open_graph_image', 'open_graph_image_id' ) as $key ) {
+					unset( $titles[ $key ] );
+				}
+				update_option( 'rank-math-options-titles', $titles );
+				$delete( 'site-icon' );
+				$delete( 'social-share-default' );
+				wp_send_json( array( 'reset' => true ) );
+			}
+			$report = timetools_core_launch_brand( timetools_core_launch_manifest() );
+			$again  = timetools_core_launch_brand( timetools_core_launch_manifest() );
+			$titles = (array) get_option( 'rank-math-options-titles', array() );
+			wp_send_json(
+				array(
+					'report'    => $report,
+					'again'     => $again,
+					'site_icon' => (int) get_option( 'site_icon' ),
+					'logo'      => isset( $titles['knowledgegraph_logo'] ) ? $titles['knowledgegraph_logo'] : '',
+					'og'        => isset( $titles['open_graph_image'] ) ? $titles['open_graph_image'] : '',
+				)
+			);
+		}
+	},
+	20
+);
