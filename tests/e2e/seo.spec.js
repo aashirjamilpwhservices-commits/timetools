@@ -4,7 +4,7 @@
 // and security headers.
 const { test, expect } = require('@playwright/test');
 
-const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/'];
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/'];
 const ARTICLES = ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/'];
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"');

@@ -17,7 +17,7 @@ const text = (html) => decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' '
 const words = (s) => s.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w));
 const count = (hay, needle) => (hay.toLowerCase().match(new RegExp(`\\b${needle.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g')) || []).length;
 const liveUrls = new Set(['/', ...manifest.entries.map((e) => `/${e.slug}/`)]);
-const phase1 = new Set(['/', '/military-time-chart/', '/what-is-a-timesheet/', '/timesheet-template/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/']);
+const phase1 = new Set(['/', '/military-time-chart/', '/what-is-a-timesheet/', '/timesheet-template/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/']);
 
 for (const e of entries) {
 	const html = readFileSync(new URL(e.file, DIR), 'utf8');

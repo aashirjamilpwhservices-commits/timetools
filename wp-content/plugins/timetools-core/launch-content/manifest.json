@@ -59,6 +59,45 @@
 		},
 		{
 			"type": "page",
+			"slug": "time-to-decimal",
+			"file": "time-to-decimal.html",
+			"title": "Time to Decimal Converter",
+			"seo": {
+				"focus": "time to decimal",
+				"title": "Time to Decimal Converter + Minutes Chart",
+				"description": "Convert time to decimal hours for payroll in one step, or decimal hours back to minutes. Free converter with a full 1–60 minute chart and worked examples."
+			},
+			"schema": "software",
+			"app": "Time to Decimal Converter"
+		},
+		{
+			"type": "page",
+			"slug": "hours-from-now",
+			"file": "hours-from-now.html",
+			"title": "Hours From Now Calculator",
+			"seo": {
+				"focus": "hours from now",
+				"title": "Hours From Now Calculator: Time & Date",
+				"description": "See the exact time and date any number of hours from now or hours ago. Free calculator that crosses midnight and daylight saving, with a quick 1–72 hour table."
+			},
+			"schema": "software",
+			"app": "Hours From Now Calculator"
+		},
+		{
+			"type": "page",
+			"slug": "hours-calculator",
+			"file": "hours-calculator.html",
+			"title": "Hours Calculator",
+			"seo": {
+				"focus": "hours calculator",
+				"title": "Hours Calculator: Add & Subtract Time",
+				"description": "Free hours calculator to add and subtract hours and minutes. Get the total in h:mm, decimal hours and days, with step-by-step examples you can check by hand."
+			},
+			"schema": "software",
+			"app": "Hours Calculator"
+		},
+		{
+			"type": "page",
 			"slug": "blog",
 			"file": null,
 			"title": "Blog",

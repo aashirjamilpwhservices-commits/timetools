@@ -103,7 +103,7 @@ test('timesheet template switches weekly/biweekly, fills dates, prints only the 
 });
 
 test('every content page has one H1, a TOC, one FAQ section matching the FAQ schema', async ({ page }) => {
-	for (const url of ['/', '/military-time-chart/', '/what-is-a-timesheet/', '/timesheet-template/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/']) {
+	for (const url of ['/', '/military-time-chart/', '/what-is-a-timesheet/', '/timesheet-template/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/']) {
 		await page.goto(url);
 		await expect(page.locator('h1'), url).toHaveCount(1);
 		await expect(page.locator('.tt-toc'), url).toHaveCount(1);
@@ -120,4 +120,60 @@ test('every content page has one H1, a TOC, one FAQ section matching the FAQ sch
 		expect(schema.count, url).toBe(1);
 		expect(schema.questions.map((q) => q.trim()), url).toEqual(visible.map((q) => q.trim()));
 	}
+});
+
+test('time to decimal converts both ways', async ({ page }) => {
+	await page.goto('/time-to-decimal/');
+	await page.fill('#tt-td-hm', '7:45');
+	await expect(page.locator('#tt-td-hm-out [data-value]')).toHaveText('7.75');
+	await page.selectOption('#tt-td-places', '3');
+	await page.fill('#tt-td-hm', '0:20');
+	await expect(page.locator('#tt-td-hm-out [data-value]')).toHaveText('0.333');
+	await page.fill('#tt-td-hm', '7:75');
+	await expect(page.locator('#tt-td-hm-out')).toHaveClass(/is-error/);
+	await expect(page.locator('#tt-td-hm')).toHaveAttribute('aria-invalid', 'true');
+	await page.fill('#tt-td-dec', '8.4');
+	await expect(page.locator('#tt-td-dec-out [data-value]')).toHaveText('8:24');
+	await expect(page.locator('.wp-block-table').first().locator('tbody tr')).toHaveCount(20);
+});
+
+test('hours from now shows a time and date, and fills the quick table', async ({ page }) => {
+	await page.clock.setFixedTime(new Date(2026, 11, 17, 21, 15));
+	await page.goto('/hours-from-now/');
+	await page.fill('#tt-hfn-hours', '8');
+	await expect(page.locator('#tt-hfn-out [data-value]')).toHaveText(/5:15\sAM, tomorrow/);
+	await expect(page.locator('#tt-hfn-out [data-sub]')).toHaveText(/Friday, December 18, 2026/);
+	await page.selectOption('#tt-hfn-dir', '-1');
+	await expect(page.locator('#tt-hfn-out [data-value]')).toHaveText(/1:15\sPM, today/);
+	await page.fill('#tt-hfn-start', '6:45 pm');
+	await page.selectOption('#tt-hfn-dir', '1');
+	await page.fill('#tt-hfn-hours', '12');
+	await expect(page.locator('#tt-hfn-out [data-value]')).toHaveText(/6:45\sAM, tomorrow/);
+	await page.fill('#tt-hfn-hours', 'abc');
+	await expect(page.locator('#tt-hfn-out')).toHaveClass(/is-error/);
+	await expect(page.locator('[data-quick] tr[data-hours="24"] td').first()).toHaveText(/6:45\sPM · Dec 18/);
+});
+
+test('hours calculator adds, subtracts, adds and removes rows', async ({ page }) => {
+	await page.goto('/hours-calculator/');
+	await page.fill('#tt-hc-r0-h', '7');
+	await page.fill('#tt-hc-r0-m', '45');
+	await page.fill('#tt-hc-r1-h', '8');
+	await page.fill('#tt-hc-r1-m', '30');
+	await expect(page.locator('[data-out="hm"]')).toHaveText('16:15');
+	await expect(page.locator('[data-out="dec"]')).toHaveText('16.25');
+	await page.click('[data-action="add"]');
+	await expect(page.locator('[data-row]')).toHaveCount(3);
+	await expect(page.locator('[data-row]').nth(2).locator('[data-field="hours"]')).toBeFocused();
+	await page.locator('[data-row]').nth(2).locator('[data-field="sign"]').selectOption('-1');
+	await page.locator('[data-row]').nth(2).locator('[data-field="minutes"]').fill('20');
+	await expect(page.locator('[data-out="hm"]')).toHaveText('15:55');
+	await page.locator('[data-row]').nth(1).locator('[data-field="minutes"]').fill('x');
+	await expect(page.locator('[data-error]')).toBeVisible();
+	await page.locator('[data-row]').nth(1).locator('[data-action="remove"]').click();
+	await expect(page.locator('[data-row]')).toHaveCount(2);
+	await expect(page.locator('[data-error]')).toBeHidden();
+	await expect(page.locator('[data-out="hm"]')).toHaveText('7:25');
+	await page.click('[data-action="clear"]');
+	await expect(page.locator('[data-out="hm"]')).toHaveText('0:00');
 });

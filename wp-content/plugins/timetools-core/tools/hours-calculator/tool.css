@@ -1,0 +1,70 @@
+/* Hours Calculator: rows of +/− hours and minutes. Uses .tt-input/.tt-select/.tt-result. */
+.tt-hc__rows {
+	list-style: none;
+	margin: 0 0 var(--tt-space-3);
+	padding: 0;
+	display: grid;
+	gap: var(--tt-space-3);
+}
+.tt-prose .tt-hc__rows {
+	padding: 0;
+}
+.tt-prose .tt-hc__rows > li {
+	margin: 0;
+	padding: 0;
+}
+.tt-hc-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr auto;
+	gap: var(--tt-space-2) var(--tt-space-3);
+	align-items: end;
+	padding: var(--tt-space-3);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+}
+.tt-hc-row::before,
+.tt-prose .tt-hc-row::before {
+	content: none;
+}
+.tt-hc-row__sign {
+	grid-column: 1 / -1;
+}
+.tt-hc-row__label {
+	display: block;
+	margin-bottom: var(--tt-space-1);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-text);
+}
+.tt-hc-row__remove {
+	min-width: 44px;
+	min-height: 44px;
+}
+.tt-hc-row__remove[hidden] {
+	display: inline-flex;
+	visibility: hidden; /* keeps the row width the same when only one row is left */
+}
+@media (min-width: 40rem) {
+	.tt-hc-row {
+		grid-template-columns: 11rem 1fr 1fr auto;
+	}
+	.tt-hc-row__sign {
+		grid-column: auto;
+	}
+}
+.tt-hc__error {
+	margin: 0 0 var(--tt-space-3);
+}
+.tt-hc__add {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+	margin-bottom: var(--tt-space-4);
+}
+@media print {
+	.tt-tool--hc .tt-hc__add,
+	.tt-tool--hc .tt-hc-row__remove {
+		display: none;
+	}
+}

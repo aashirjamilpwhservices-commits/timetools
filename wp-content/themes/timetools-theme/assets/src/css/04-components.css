@@ -686,6 +686,72 @@
 	font-size: var(--tt-fs-lg);
 }
 
+/* Converter panels: one or two side-by-side input → result panels inside a .tt-tool
+   (time to decimal, hours from now). Results reserve their height so nothing shifts. */
+.tt-convert {
+	display: grid;
+	gap: var(--tt-space-4);
+}
+@media (min-width: 40rem) {
+	.tt-convert--2 {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+.tt-convert__panel {
+	padding: var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+}
+.tt-convert__fields {
+	display: grid;
+	gap: var(--tt-space-3);
+	margin-bottom: var(--tt-space-3);
+}
+@media (min-width: 30rem) {
+	.tt-convert__fields--row {
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		align-items: start;
+	}
+}
+.tt-convert__fields .tt-field {
+	margin: 0;
+}
+.tt-prose .tt-convert__label,
+.tt-convert__label {
+	margin: 0 0 var(--tt-space-1);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-text-muted);
+}
+.tt-convert__out {
+	display: grid;
+	gap: 2px;
+	min-height: 4.25rem;
+}
+.tt-convert__value {
+	font-size: var(--tt-fs-xl);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-accent-800);
+	font-variant-numeric: tabular-nums;
+	line-height: var(--tt-lh-tight);
+	overflow-wrap: anywhere;
+}
+.tt-convert__sub {
+	font-size: var(--tt-fs-sm);
+	color: var(--tt-text-muted);
+}
+.tt-convert__out.is-error .tt-convert__value {
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-danger);
+}
+.tt-convert__note {
+	margin: var(--tt-space-3) 0 0;
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+
 /* Contact form (plugin shortcode markup). The honeypot field is off-screen for people. */
 .tt-contact__form {
 	max-width: 36rem;

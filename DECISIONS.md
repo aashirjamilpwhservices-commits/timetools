@@ -3,6 +3,24 @@
 Newest first. "Pending" items wait for an owner checkpoint; everything else is a working
 decision that can be revisited.
 
+## 2026-12-17 — Cluster pages (Phase 1B, owner asked to build them)
+
+- Built in the brief's order: **Time to Decimal** (`/time-to-decimal/`), **Hours From Now**
+  (`/hours-from-now/`), **Hours Calculator** (`/hours-calculator/`). Each has the above-tool
+  detail block, its own tool (pure engine + unit tests), 1,200+ words, 6 FAQs with matching
+  schema, links to the homepage and 2+ other pages, and official sources only.
+- **Timesheet Calculator (`/timesheet-calculator/`) not launched.** The brief allows it only
+  when it is meaningfully different from the main tool. Every input model we considered
+  (clock times, daily totals, pay-period names) is already in the time card calculator or
+  the new hours calculator, so a separate page would compete with the homepage for the same
+  intent. Its phrases stay on the homepage, as the brief says to do in that case.
+- **Work Hours Calculator (`/work-hours-calculator/`) not built yet.** The brief marks it
+  "later (KD 57)", after authority is built.
+- Hours From Now counts elapsed time in the visitor's own time zone, so daylight-saving
+  nights show the clock time they will really see. No server time is used.
+- The three pages are linked from the footer, the 404 page and relevant content, not from
+  the header menu, which stays short. The owner can add them in Appearance → Menus.
+
 ## 2026-12-16 — Checkpoint 2 (approved)
 
 - Owner approved the design system and first layouts, and chose **brand colour A, deep

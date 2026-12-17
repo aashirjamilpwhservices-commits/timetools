@@ -24,6 +24,8 @@ get_header();
 					''                    => __( 'Time Card Calculator', 'timetools-theme' ),
 					'military-time-chart' => __( 'Military Time Chart', 'timetools-theme' ),
 					'timesheet-template'  => __( 'Timesheet Template', 'timetools-theme' ),
+					'hours-calculator'    => __( 'Hours Calculator', 'timetools-theme' ),
+					'time-to-decimal'     => __( 'Time to Decimal Converter', 'timetools-theme' ),
 					'blog'                => __( 'Blog', 'timetools-theme' ),
 				)
 			) as $timetools_item ) {

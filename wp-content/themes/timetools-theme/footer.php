@@ -26,6 +26,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 								''                    => __( 'Time Card Calculator', 'timetools-theme' ),
 								'military-time-chart' => __( 'Military Time Chart', 'timetools-theme' ),
 								'timesheet-template'  => __( 'Timesheet Template', 'timetools-theme' ),
+								'time-to-decimal'     => __( 'Time to Decimal Converter', 'timetools-theme' ),
+								'hours-calculator'    => __( 'Hours Calculator', 'timetools-theme' ),
+								'hours-from-now'      => __( 'Hours From Now', 'timetools-theme' ),
 								'what-is-a-timesheet' => __( 'What Is a Timesheet?', 'timetools-theme' ),
 								'blog'                => __( 'Blog', 'timetools-theme' ),
 							)
