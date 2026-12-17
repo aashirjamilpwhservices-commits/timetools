@@ -1,10 +1,11 @@
-# Changelog — Time Tools Theme
+# Changelog — ClockMyPay Theme
 
 All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-17
 ### Added
 - Brand: ClockMyPay. Built-in logo (teal clock-and-check mark + two-tone wordmark) as inline SVG that follows light and dark mode, in the header and footer at a fixed height (no layout shift); the footer shows the tagline.
 - Replace the logo without code: Customize → Site Identity → Logo, a new optional Dark mode logo (falls back to the normal logo), and Site Icon. Default favicons (SVG, 32px, Apple touch icon) until a Site Icon is set.

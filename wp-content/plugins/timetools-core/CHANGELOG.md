@@ -1,10 +1,11 @@
-# Changelog — Time Tools Core
+# Changelog — ClockMyPay Core
 
 All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-17
 ### Added
 - Brand: plugin display name ClockMyPay Core.
 - Launch content sets, only where empty: the tagline, the Site Icon, and Rank Math's Organization name, logo and default share image.
