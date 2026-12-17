@@ -49,7 +49,7 @@ add_action(
 						'timetools_front'     => (int) get_option( 'timetools_front_tool' ),
 						'blogname'            => get_option( 'blogname' ),
 						'permalinks'          => get_option( 'permalink_structure' ),
-						'nav_menu_locations'  => get_theme_mod( 'nav_menu_locations' ),
+						'nav_menu_locations'  => array_filter( (array) get_theme_mod( 'nav_menu_locations', array() ) ), // Unset and empty are the same: no menus assigned.
 						'rank_math_titles'    => count( (array) get_option( 'rank-math-options-titles' ) ),
 						'tools'               => (int) wp_count_posts( 'timetools_tool' )->publish,
 						'pages'               => (int) wp_count_posts( 'page' )->publish,

@@ -60,6 +60,16 @@ Source paths: `wp-content/themes/timetools-theme/`, `wp-content/plugins/timetool
   the colour tokens only (no hard-coded colours). New tokens get a light and a dark value
   (`light-dark()` in `01-tokens.css`) that pass WCAG AA. Check both screenshot sets
   (`test-results/screenshots/light/` and `/dark/`). Details: `docs/design-system.md`.
+- **Niche (owner, 2026-12-17):** strictly Time & Hours. Calculators, converters and templates
+  only when the topic is time, hours, shifts, timesheets or pay-time. Never add an unrelated
+  tool; if the owner asks for one, warn first.
+- **One control, one job:** a link only navigates; a menu button only opens/closes its list.
+- **Crawlable navigation:** every navigation, dropdown, footer, card and related link is a real
+  `<a href>` in the server-rendered HTML (dropdown links in the markup, hidden until opened), so
+  crawlers and AI bots reach every tool without JavaScript or hover. Descriptive anchor text.
+  No orphan tools.
+- New components use design tokens, Material Symbols (Outlined, self-hosted SVG) and support
+  light and dark mode.
 - Vanilla JS only (no jQuery, no front-end frameworks). WordPress coding standards,
   prefixed everything, sanitize input, escape output, nonces + capability checks.
 
