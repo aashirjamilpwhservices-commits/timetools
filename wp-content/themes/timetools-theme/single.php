@@ -35,7 +35,7 @@ while ( have_posts() ) :
 						array(
 							'loading'       => 'eager',
 							'fetchpriority' => 'high',
-							'sizes'         => '(min-width: 75rem) 52rem, (min-width: 48rem) 44rem, 100vw',
+							'sizes'         => '(min-width: 80rem) 52rem, (min-width: 64rem) 42rem, (min-width: 48rem) 44rem, 100vw',
 						)
 					);
 					?>

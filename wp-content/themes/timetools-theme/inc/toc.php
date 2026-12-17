@@ -8,7 +8,7 @@
  * (e.g. FAQ questions, the calculator's own title). Turn off per page with the custom
  * field `timetools_hide_toc` = 1.
  *
- * On wide screens (75rem and up) the same list is also shown as a sticky sidebar next to the
+ * On wide screens (64rem and up) the same list is also shown as a sticky sidebar next to the
  * content (`timetools_toc_aside()`); CSS shows exactly one of the two, so only one is ever in
  * the accessibility tree.
  *

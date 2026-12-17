@@ -236,7 +236,7 @@ html:not(.js) .tt-nav-toggle {
 }
 
 /*
- * Article layout (pages, posts, tool pages): one centred column. From 75rem, content with a
+ * Article layout (pages, posts, tool pages): one centred column. From 64rem, content with a
  * table of contents gets a second column with a sticky "On this page" list, so wide screens
  * are used without making lines of text too long.
  */
@@ -248,11 +248,11 @@ html:not(.js) .tt-nav-toggle {
 .tt-layout__aside {
 	display: none;
 }
-@media (min-width: 75rem) {
+@media (min-width: 64rem) {
 	.tt-layout--toc {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) var(--tt-width-aside);
-		gap: var(--tt-space-7);
+		grid-template-columns: minmax(0, 1fr) clamp(14rem, 20vw, var(--tt-width-aside));
+		gap: clamp(var(--tt-space-6), 3vw, var(--tt-space-7));
 		align-items: start;
 	}
 	.tt-layout--toc .tt-layout__main,

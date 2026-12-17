@@ -137,11 +137,12 @@ test.describe('article layout on wide screens', () => {
 			await page.setViewportSize({ width, height: 800 });
 			await page.goto('/military-time-chart/');
 			const h = await page.locator('.tt-header').evaluate((el) => el.offsetHeight);
+			await expect(page.locator('.tt-brand'), `${width}px`).toHaveCSS('white-space', 'nowrap');
 			expect(h, `${width}px`).toBeLessThanOrEqual(80);
 		}
 	});
 
-	test('sidebar TOC from 1200px, inline TOC below', async ({ page }) => {
+	test('sidebar TOC from 1024px, inline TOC below', async ({ page }) => {
 		for (const url of ['/', '/military-time-chart/', '/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/']) {
 			await page.setViewportSize({ width: 1440, height: 900 });
 			await page.goto(url);
@@ -160,6 +161,8 @@ test.describe('article layout on wide screens', () => {
 			await page.mouse.wheel(0, 2500);
 			await expect.poll(async () => (await aside.boundingBox()).y, url).toBeLessThan(40);
 			await page.setViewportSize({ width: 1024, height: 900 });
+			await expect(aside, url).toBeVisible();
+			await page.setViewportSize({ width: 1000, height: 900 });
 			await expect(aside, url).toBeHidden();
 			await expect(page.locator('.tt-prose .tt-toc'), url).toBeVisible();
 		}
@@ -173,4 +176,13 @@ test.describe('article layout on wide screens', () => {
 		const right = 1440 - (box.x + box.width);
 		expect(Math.abs(left - right)).toBeLessThan(20);
 	});
+});
+
+test('time card: clock-in and clock-out stay on one row beside the sidebar', async ({ page }) => {
+	for (const width of [1024, 1100, 1280, 1440]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto('/');
+		const tops = await page.locator('.tt-tc-day').first().locator('.tt-tc-cell').evaluateAll((els) => els.slice(0, 2).map((e) => Math.round(e.getBoundingClientRect().top)));
+		expect(tops[0], `${width}px`).toBe(tops[1]);
+	}
 });

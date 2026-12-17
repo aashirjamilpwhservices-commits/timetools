@@ -253,9 +253,10 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
 
 ## 2026-12-17 — Wide-screen layout (owner feedback)
 - Owner: content looked narrow and left-aligned on large screens (empty right third).
-- Text stays at a readable width (about 44–52rem). From 75rem, pages with a table of contents
-  get a sticky "On this page" sidebar (17rem) next to the content, which fills the 72rem page;
-  pages without a TOC (contact, legal) are centred, as posts already were. Below 75rem nothing
-  changes except centring. The TOC exists twice in the HTML; CSS shows only one, so screen
+- Text stays at a readable width (about 44–52rem). From 64rem (1024px), pages with a table of contents
+  get a sticky "On this page" sidebar (14–17rem) next to the content, which fills the 72rem page;
+  pages without a TOC (contact, legal) are centred, as posts already were. Below 64rem nothing
+  changes except centring. Between 64 and 80rem the time card uses slimmer day and break
+  columns so clock-in and clock-out stay on one row. The TOC exists twice in the HTML; CSS shows only one, so screen
   readers meet one. Also fixed: the header wrapped onto two rows at 1024–1100px after the
   theme toggle was added.

@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Military Time converter and Timesheet Template (weekly/biweekly, printable), with aligned controls at every width.
 - Time to Decimal converter (both ways, 2–4 places), Hours From Now calculator (from now or ago, custom start time, quick 1–72 hour table) and Hours Calculator (add and subtract up to 20 rows), each with its own launch page.
 - Time Card Calculator: copy the time card into Excel or Google Sheets; overtime pay rate of 1.5× or 2× for the Custom rule.
+- Time Card Calculator: clock-in and clock-out stay on one row next to the page's "On this page" sidebar on 1024–1280px screens.
 - Tool screens follow the site's light and dark mode; printed timesheets and the timesheet preview stay light.
 - Contact form: mail only, nothing stored; nonce, honeypot, time trap and rate limit.
 - Launch content installer (Tools → Launch content): pages, posts, categories, images and SEO fields; never overwrites existing content.
