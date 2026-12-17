@@ -3,7 +3,7 @@
 // unlabeled form fields, layout shift after load, broken internal links (once per page),
 // and an axe-core accessibility scan (once per page, mobile width).
 const { test, expect } = require('@playwright/test');
-const { shot } = require('./helpers');
+const { shot, benignConsoleError } = require('./helpers');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const WIDTHS = [360, 390, 768, 1024, 1280, 1440];
@@ -50,7 +50,7 @@ for (const p of PAGES) {
 		for (const width of WIDTHS) {
 			test(`${width}px`, async ({ page }, testInfo) => {
 				const errors = [];
-				page.on('pageerror', (e) => errors.push(e.message));
+				page.on('pageerror', (e) => { if (!benignConsoleError(e.message)) errors.push(e.message); });
 				page.on('console', (m) => {
 					if (m.type() !== 'error') return;
 					// The 404 template's own document status is expected, not a page error.

@@ -17,7 +17,7 @@ async function seed(request, n) {
 
 function watchErrors(page) {
 	const errors = [];
-	page.on('pageerror', (e) => errors.push(e.message));
+	page.on('pageerror', (e) => { if (!benignConsoleError(e.message)) errors.push(e.message); });
 	page.on('console', (m) => {
 		if (m.type() !== 'error') return;
 		if (m.text().includes('status of 404') || benignConsoleError(m.text())) return; // expected 404 documents

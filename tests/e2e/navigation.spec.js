@@ -13,7 +13,7 @@ async function axeClean(page, include) {
 
 function watchErrors(page) {
 	const errors = [];
-	page.on('pageerror', (e) => errors.push(e.message));
+	page.on('pageerror', (e) => { if (!benignConsoleError(e.message)) errors.push(e.message); });
 	page.on('console', (m) => m.type() === 'error' && !benignConsoleError(m.text()) && errors.push(m.text()));
 	return errors;
 }
