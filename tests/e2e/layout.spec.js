@@ -137,7 +137,7 @@ test.describe('article layout on wide screens', () => {
 			await page.setViewportSize({ width, height: 800 });
 			await page.goto('/military-time-chart/');
 			const h = await page.locator('.tt-header').evaluate((el) => el.offsetHeight);
-			await expect(page.locator('.tt-brand'), `${width}px`).toHaveCSS('white-space', 'nowrap');
+			await expect(page.locator('.tt-header .tt-brand'), `${width}px`).toHaveCSS('white-space', 'nowrap');
 			expect(h, `${width}px`).toBeLessThanOrEqual(80);
 		}
 	});
