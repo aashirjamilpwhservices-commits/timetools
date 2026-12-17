@@ -118,12 +118,19 @@
 
 	/* Controls */
 	--tt-control-height: 2.75rem; /* 44px minimum touch target */
+	--tt-target: 3rem;            /* 48px: header icon buttons, mobile menu rows */
 	--tt-header-height: 4rem;
 
 	/* Motion (disabled entirely under prefers-reduced-motion) */
 	--tt-ease: cubic-bezier(0.2, 0, 0, 1);
 	--tt-duration: 160ms;       /* hover, focus, small state changes */
 	--tt-duration-page: 220ms;  /* page-to-page and light/dark cross-fade, menu, accordions */
+	--tt-duration-drawer: 240ms; /* mobile menu drawer slide */
+	--tt-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* Layers */
+	--tt-z-dropdown: 30;
+	--tt-z-drawer: 50;
 
 	/* Breakpoints (reference only — CSS custom properties cannot be used in media queries):
 	   sm 40rem/640px · md 48rem/768px · lg 64rem/1024px · xl 80rem/1280px */
@@ -147,5 +154,6 @@
 	:root {
 		--tt-duration: 0ms;
 		--tt-duration-page: 0ms;
+		--tt-duration-drawer: 0ms;
 	}
 }

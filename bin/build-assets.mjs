@@ -24,6 +24,11 @@ export const ICONS = [
 	'lunch_dining', 'bedtime', 'event', 'payments', 'table_view', 'mail', 'article',
 	'format_list_bulleted', 'help', 'description', 'history', 'lock', 'content_copy',
 	'dark_mode', 'light_mode',
+	// Tool icons (the choices in the plugin's Tool listing box: timetools_core_tool_icon_choices()).
+	'punch_clock', 'timer', 'avg_time', 'more_time', 'update', 'alarm', 'hourglass_top', 'timelapse',
+	'pace', 'avg_pace', 'calendar_month', 'calendar_clock', 'date_range', 'today', 'edit_calendar',
+	'pending_actions', 'work', 'work_history', 'functions', 'percent', 'receipt_long', 'swap_horiz',
+	'sync_alt', 'apps', 'search_off',
 ];
 
 // Light/dark: colour tokens are written once as `--tt-x: light-dark(LIGHT, DARK);`. Browsers

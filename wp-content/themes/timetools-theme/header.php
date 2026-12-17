@@ -1,6 +1,7 @@
 <?php
 /**
- * Site header: skip link, brand, main navigation.
+ * Site header: skip link, brand, main navigation (automatic, by number of tools), tool search
+ * (20+ tools), colour-mode toggle, mobile menu drawer.
  *
  * @package timetools-theme
  */
@@ -21,13 +22,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<a class="tt-skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'timetools-theme' ); ?></a>
 	<header class="tt-header">
 		<div class="tt-container tt-header__inner">
-			<div class="tt-header__bar">
-				<a class="tt-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<span class="tt-brand__mark"><?php echo timetools_icon( 'schedule' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?></span>
-					<span class="tt-brand__name"><?php bloginfo( 'name' ); ?></span>
-				</a>
-				<div class="tt-header__actions">
-				<button class="tt-theme-toggle" type="button" data-theme-toggle
+			<a class="tt-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+				<span class="tt-brand__mark"><?php echo timetools_icon( 'schedule' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?></span>
+				<span class="tt-brand__name"><?php bloginfo( 'name' ); ?></span>
+			</a>
+			<nav class="tt-nav" id="tt-primary-nav" aria-label="<?php esc_attr_e( 'Main', 'timetools-theme' ); ?>" data-nav>
+				<div class="tt-nav__head">
+					<span class="tt-nav__title"><?php esc_html_e( 'Menu', 'timetools-theme' ); ?></span>
+					<button class="tt-icon-button tt-nav__close" type="button" data-nav-close aria-label="<?php esc_attr_e( 'Close menu', 'timetools-theme' ); ?>">
+						<?php echo timetools_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?>
+					</button>
+				</div>
+				<?php timetools_primary_nav(); ?>
+			</nav>
+			<div class="tt-header__actions">
+				<?php if ( timetools_nav_data()['stage']['search'] ) : ?>
+				<button class="tt-icon-button tt-header__search" type="button" data-search-open aria-haspopup="dialog" aria-controls="tt-tool-search"
+					aria-label="<?php esc_attr_e( 'Search tools', 'timetools-theme' ); ?>" title="<?php esc_attr_e( 'Search tools', 'timetools-theme' ); ?>">
+					<?php echo timetools_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?>
+				</button>
+				<?php endif; ?>
+				<button class="tt-icon-button tt-theme-toggle" type="button" data-theme-toggle
 					aria-label="<?php esc_attr_e( 'Switch to dark mode', 'timetools-theme' ); ?>"
 					title="<?php esc_attr_e( 'Switch to dark mode', 'timetools-theme' ); ?>"
 					data-label-to-dark="<?php esc_attr_e( 'Switch to dark mode', 'timetools-theme' ); ?>"
@@ -37,30 +52,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 					echo timetools_icon( 'light_mode', 'tt-icon--to-light' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
 					?>
 				</button>
-				<button class="tt-nav-toggle" type="button" aria-expanded="false" aria-controls="tt-primary-nav"
-					data-label-open="<?php esc_attr_e( 'Menu', 'timetools-theme' ); ?>"
-					data-label-close="<?php esc_attr_e( 'Close', 'timetools-theme' ); ?>">
-					<?php
-					echo timetools_icon( 'menu', 'tt-icon--menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
-					echo timetools_icon( 'close', 'tt-icon--close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
-					?>
-					<span class="tt-nav-toggle__label"><?php esc_html_e( 'Menu', 'timetools-theme' ); ?></span>
+				<button class="tt-icon-button tt-nav-toggle" type="button" aria-expanded="false" aria-controls="tt-primary-nav"
+					aria-label="<?php esc_attr_e( 'Open menu', 'timetools-theme' ); ?>">
+					<?php echo timetools_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?>
 				</button>
-				</div>
 			</div>
-			<nav class="tt-nav" id="tt-primary-nav" aria-label="<?php esc_attr_e( 'Main', 'timetools-theme' ); ?>">
-				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'container'      => false,
-						'menu_class'     => 'tt-nav__list',
-						'depth'          => 1,
-						'fallback_cb'    => 'timetools_primary_menu_fallback',
-					)
-				);
-				?>
-			</nav>
 		</div>
+		<div class="tt-nav-backdrop" data-nav-backdrop></div>
 	</header>
 	<main class="tt-main" id="main">

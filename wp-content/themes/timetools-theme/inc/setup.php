@@ -29,8 +29,7 @@ function timetools_theme_setup() {
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Main menu', 'timetools-theme' ),
-			'footer'  => __( 'Footer menu', 'timetools-theme' ),
+			'footer' => __( 'Footer menu', 'timetools-theme' ),
 		)
 	);
 

@@ -98,7 +98,7 @@ for (const name of ['Pixel 7', 'iPhone 13', 'iPad Mini']) {
 			if (await toggle.isVisible()) {
 				await toggle.tap();
 				await expect(page.locator('#tt-primary-nav')).toBeVisible();
-				await toggle.tap();
+				await page.locator('[data-nav-close]').tap();
 				await expect(page.locator('#tt-primary-nav')).toBeHidden();
 			}
 			await page.locator('#tt-tc-d0-s0-in').tap();

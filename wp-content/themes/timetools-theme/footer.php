@@ -59,6 +59,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</footer>
 </div>
+<?php timetools_tool_search_dialog(); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

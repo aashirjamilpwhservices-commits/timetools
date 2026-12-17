@@ -225,6 +225,7 @@ test.describe('smooth transitions', () => {
 		await page.locator('[data-theme-toggle]').click();
 		await page.waitForTimeout(500);
 		expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.01);
+		await page.locator('.tt-nav__menu-btn').click();
 		await page.locator('.tt-header a[href*="military-time-chart"]').first().click();
 		await expect(page).toHaveURL(/military-time-chart/);
 		await page.waitForTimeout(400);
