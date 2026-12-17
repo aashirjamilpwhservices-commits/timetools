@@ -1,7 +1,6 @@
 # Status
 
-**Current phase:** Checkpoint 4 — waiting for owner sign-off on `docs/qa-report.md` and
-`docs/qa/screenshots/`. Phase 5 QA finished 2026-12-16.
+**Current phase:** Phase 6 — Handover. Checkpoint 4 approved 2026-12-17.
 
 ## Done
 - Phase 0: cloud environment, WordPress Playground dev site with Rank Math (free),
@@ -54,10 +53,15 @@
   Fixed: Add-shift touch target, Timesheet Template control alignment and button wrap.
   Final run: unit 109/109, browser 137/137, update 13/13, PHPCS clean.
 
+- Phase 6: `docs/handover.md` (what was built, theme vs plugin, editing tool pages, brand step,
+  domain move, not built and why, risks) linking the publishing, releases, adding-a-tool and
+  design docs.
+
 ## Next
-- Owner sign-off at Checkpoint 4, then Phase 6 (handover docs) and the first release question.
+- First release question (theme and plugin v1.0.0), then the post-build report (brief 13.2,
+  with a fresh competitor check). Brand chosen at the very end (owner, 2026-12-17).
 
 ## Not done yet / notes
 - PR workflow not yet run on GitHub (runs on the first pull request).
-- Owner to supply: site brand name (dev uses provisional "Time Tools") and the publisher/author name for About and bylines.
+- Owner to supply at the end: brand name (dev uses provisional "Time Tools"); also the byline name.
 - Owner: switch GitHub default branch to `main` (Settings → General → Default branch).

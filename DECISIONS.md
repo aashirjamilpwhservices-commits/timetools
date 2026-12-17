@@ -206,3 +206,10 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
   the Contact page showed raw shortcode text with the plugin deactivated).
 - Tool source files (`engine.js`, `ui.js`) ship next to the minified bundle in the plugin ZIP
   (GPL source availability; ~40 KB).
+
+### Checkpoint 4 and brand timing (owner, 2026-12-17)
+- Checkpoint 4 approved as reported, including the desktop page layout as it is (reading column
+  aligned with the logo; right side reserved for the future sidebar ad).
+- The brand name is chosen at the very end, when the product is complete. Until then "Time
+  Tools" stays a placeholder set only in WordPress settings; the brand step is listed in
+  `docs/handover.md` §4.
