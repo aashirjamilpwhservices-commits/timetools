@@ -62,6 +62,10 @@
   no flash, print light). Full Playwright run in both modes 340/340 (axe incl. contrast, zero
   violations); unit 137/137; PHPCS clean. Side-by-side screenshots: `docs/qa/dark-mode/`.
 
+- 2026-12-17: navigation for 1 to 100+ tools (header stages, mobile drawer, dropdown, tool
+  search, `/tools/` page, group pages, tool card, footer/homepage/related tools, SEO by stage),
+  missing tools created as drafts after an update. Docs: `docs/navigation.md`.
+
 ## Next
 - First release question (theme and plugin v1.0.0), then the post-build report (brief 13.2,
   with a fresh competitor check). Brand chosen at the very end (owner, 2026-12-17).

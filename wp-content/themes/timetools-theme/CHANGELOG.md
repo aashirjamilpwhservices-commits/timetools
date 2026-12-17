@@ -17,3 +17,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Wide screens: pages, posts and tool pages with a table of contents show it as a sticky sidebar beside the content, so the full page width is used; other pages are centred. The header stays on one row from 1024px.
 - Smooth motion: light/dark switch and page-to-page navigation cross-fade, in-page links scroll smoothly, the mobile menu and FAQ/contents boxes ease open; all off under reduced motion.
 - Converter panel component (`.tt-convert`) for input → result tools; the new tool pages are listed in the footer and on the 404 page.
+- Header navigation grows with the tools: 1 tool → direct link; 2–7 → "Tools" menu button (dropdown, grouped, hover intent, full keyboard support); 8+ → "Tools" link to the tools page; 20+ → quick tool search. Every link is in the HTML; without JavaScript the menu is a plain list.
+- Mobile menu is a drawer from the right with a dimmed backdrop, 48px rows, close button, scroll lock, focus trap and safe areas; no slide under reduced motion.
+- Tools page (group chips that filter in place, search from 12 tools, live count) and group pages, with one shared tool card component.
+- Footer Tools column by stage plus a Guides column; Popular tools on the homepage; Related tools and Related guides under each tool.

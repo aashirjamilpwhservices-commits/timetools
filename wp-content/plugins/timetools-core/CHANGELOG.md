@@ -6,7 +6,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 
 ### Added
-- Tools post type (`timetools_tool`, URL base `/tools/`), tool registry, shortcodes and per-page asset loading.
+- Tool groups (Tools → Tool groups, with order) and a Tool listing box per tool: group, one-line card description, icon, sort order, Popular.
+- Navigation stages from one config (`timetools_core_nav_config`): data for the header, footer, homepage and Related tools by number of published tools.
+- `/tools/` (from 8 tools) and group pages `/tools/<group>/` (from 8 tools in the group) switch on by themselves: 404 + noindex, out of the sitemap and llms.txt until then; breadcrumbs by stage; one ItemList; editable heading and intro (Settings → Reading).
+- Flat tool URLs; old `/tools/<slug>/` and `?timetools_tool=` addresses redirect permanently.
+- The five tool pages become tool entries (existing sites: converted in place on update, content and settings kept).
+- After a plugin update, a tool the site does not have yet is created as a draft (only if missing, never overwriting) and an admin notice links to it.
+- Rank Math defaults set once: tools and groups in the sitemap, tools page and group titles and descriptions. 404 pages are noindex.
+- Tools post type (`timetools_tool`, flat URLs `/<slug>/`), tool registry, shortcodes and per-page asset loading.
 - "Tool shown on the homepage" setting (Settings → Reading): serves a tool entry at the site root; its own URL redirects there.
 - Time Card Calculator: 1–4 week periods, up to 4 shifts a day, breaks or lunch punches, overnight shifts, rounding, federal/California/custom overtime, pay estimate, print/PDF timesheet, CSV export, saved in the browser only.
 - Military Time converter and Timesheet Template (weekly/biweekly, printable), with aligned controls at every width.

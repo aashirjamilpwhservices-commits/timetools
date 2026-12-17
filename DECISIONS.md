@@ -268,3 +268,28 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
   in-page scrolling, menu fade, accordion height ease. All off under reduced motion; browsers
   without support behave as before. No shimmer/skeleton loaders: content is server-rendered,
   so a fake loading state would only make pages feel slower.
+
+## 2026-12-17 — Navigation for 1 to 100+ tools (owner approved Part 1 and Part 2)
+- The header is automatic (no `primary` menu): it follows the number of published tools
+  (thresholds in one filterable config, see `docs/navigation.md`). Today: 6 tools → "Tools"
+  menu button with 3 groups. The "What Is a Timesheet?" guide moved from the header to the
+  footer Guides column and Related guides.
+- Material Symbols has no `expand_more` icon in the self-hosted package; the menu uses
+  `keyboard_arrow_down` (same chevron shape).
+- Tool URLs are flat (`/<slug>/`) for good; the five tool pages became tool entries in place,
+  so URLs, content, SEO fields and IDs are unchanged. The old `/tools/time-card-calculator/`
+  still redirects to the homepage.
+- `/tools/` and group pages answer 404 to visitors below their thresholds (editors can preview,
+  noindex) rather than showing a thin page. Beyond 60 tools: no pagination; groups with their
+  own page show 8 cards and link to it.
+- Tool search and the tools page filter run in the browser over links already in the page:
+  no server queries, nothing sent, no tracking.
+- Related guides = posts that link to the tool (no manual list to maintain).
+- Rank Math: tools and groups added to its sitemap and titles once; the owner can change them
+  afterwards. 404 pages are now noindex.
+- After a plugin update, missing tools are created as drafts only (never published or
+  overwritten automatically); a notice links to each until it is published.
+- Tests: Chromium sometimes logs "Transition was aborted because of invalid state" when it
+  skips the optional page-to-page fade on a slow dev server; the navigation completes, so the
+  test suites ignore that one message.
+

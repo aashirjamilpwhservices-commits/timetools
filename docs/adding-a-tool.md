@@ -31,12 +31,19 @@ owner edits everything else (title, intro, instructions, FAQs, SEO) in WordPress
 3. **Create the WordPress entry**: Tools → Add new tool. Choose the calculator in the
    "Calculator" box. In the content, write the short what/how/included block (use the
    `tt-tool-intro` pattern), add the tool's shortcode where the calculator goes, then the
-   guide, worked examples and a Rank Math FAQ block. The entry gets `/tools/<slug>/`.
-4. **SEO**: fill Rank Math's title, description and focus keyword for the entry.
-5. **Tests**: add the page to `tests/e2e/layout.spec.js` and run the full checks.
-6. **Tools directory**: the `/tools/` archive is off while there is one tool. With two or
-   more, enable it: `add_filter( 'timetools_core_tools_archive', '__return_true' );`
-   then re-save permalinks once.
+   guide, worked examples and a Rank Math FAQ block. The entry's URL is flat: `/<slug>/`
+   (the slug must not clash with a page or post; WordPress adds `-2` if it does).
+4. **Tool listing box** (same screen): pick its **group** (Tools → Tool groups), write the
+   one-line **card description** (max 140 characters), choose an **icon**, set the **sort
+   order** within the group and tick **Popular** if it should appear on the homepage and,
+   from 8 tools, in the footer. These drive the header menu, `/tools/`, group pages,
+   Related tools and the footer automatically. See `docs/navigation.md`.
+5. **SEO**: fill Rank Math's title, description and focus keyword for the entry.
+6. **Ship it in the launch manifest** (`launch-content/manifest.json`, `type:
+   timetools_tool`, with `tool`, `group`, `icon`, `card`, `sort`, `popular`) so sites that
+   update the plugin get it automatically **as a draft** (created only if missing, never
+   overwriting anything; the admin sees a notice with an edit link until it is published).
+7. **Tests**: add the page to `tests/e2e/layout.spec.js` and run the full checks.
 
 No theme change is needed for a new tool: the shared `single-timetools_tool.php` template
 presents it.
