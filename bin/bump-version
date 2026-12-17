@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Usage: bin/bump-version <theme|plugin> X.Y.Z
+# Sets the package version everywhere it appears and moves the changelog's "Unreleased"
+# entries under the new version. Run only after the owner approves the release.
+set -euo pipefail
+exec node "$(dirname "$0")/release.mjs" bump "$@"

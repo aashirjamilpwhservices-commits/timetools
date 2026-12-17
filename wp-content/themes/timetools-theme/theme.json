@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"layout": {
+			"contentSize": "44rem",
+			"wideSize": "56rem"
+		},
+		"color": {
+			"custom": false,
+			"customGradient": false,
+			"customDuotone": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [],
+			"gradients": [],
+			"duotone": [],
+			"text": false,
+			"background": false,
+			"link": false
+		},
+		"typography": {
+			"customFontSize": false,
+			"defaultFontSizes": false,
+			"fontSizes": [],
+			"dropCap": false,
+			"fontStyle": false,
+			"fontWeight": false,
+			"letterSpacing": false,
+			"lineHeight": false,
+			"textDecoration": false,
+			"textTransform": false,
+			"fontFamilies": [
+				{
+					"name": "Poppins",
+					"slug": "poppins",
+					"fontFamily": "Poppins, \"Poppins Fallback\", system-ui, sans-serif"
+				}
+			]
+		},
+		"spacing": {
+			"customSpacingSize": false,
+			"padding": false,
+			"margin": false,
+			"blockGap": false
+		},
+		"border": {
+			"color": false,
+			"radius": false,
+			"style": false,
+			"width": false
+		},
+		"shadow": {
+			"defaultPresets": false
+		}
+	}
+}

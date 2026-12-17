@@ -1,0 +1,43 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "timetools update test site",
+		"description": "Dev-only: theme and plugin installed from release ZIPs (bin/update-test-site.sh), for tests/update.",
+		"author": "timetools"
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "seo-by-rank-math"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "unzip",
+			"zipFile": { "resource": "vfs", "path": "/wordpress/wp-content/timetools-update-test/installed/timetools-core.zip" },
+			"extractToPath": "/wordpress/wp-content/plugins"
+		},
+		{
+			"step": "unzip",
+			"zipFile": { "resource": "vfs", "path": "/wordpress/wp-content/timetools-update-test/installed/timetools-theme.zip" },
+			"extractToPath": "/wordpress/wp-content/themes"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; require '/wordpress/wp-content/timetools-dev/setup-site.php';"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; flush_rewrite_rules( false );"
+		}
+	]
+}

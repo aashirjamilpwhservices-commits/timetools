@@ -1,0 +1,1189 @@
+/* Shared components — each built ONCE and reused on every page (docs/components.md). */
+
+/* Button */
+.tt-button,
+.wp-block-button__link,
+.wp-element-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--tt-space-2);
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-5);
+	border: 1px solid transparent;
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-accent);
+	color: var(--tt-on-accent);
+	font: inherit;
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--tt-duration) var(--tt-ease), border-color var(--tt-duration) var(--tt-ease), color var(--tt-duration) var(--tt-ease);
+}
+.tt-button:hover,
+.wp-block-button__link:hover {
+	background: var(--tt-accent-hover);
+	color: var(--tt-on-accent);
+	text-decoration: none;
+}
+.tt-button--secondary {
+	background: var(--tt-surface);
+	color: var(--tt-ink);
+	border-color: var(--tt-border-control);
+}
+.tt-button--secondary:hover {
+	background: var(--tt-surface-soft);
+	color: var(--tt-ink);
+	border-color: var(--tt-text-subtle);
+}
+.tt-button--ghost {
+	background: transparent;
+	color: var(--tt-accent);
+}
+.tt-button--ghost:hover {
+	background: var(--tt-accent-50);
+	color: var(--tt-accent-hover);
+}
+.tt-button--danger {
+	background: var(--tt-surface);
+	color: var(--tt-danger);
+	border-color: var(--tt-border-strong);
+}
+.tt-button--danger:hover {
+	background: var(--tt-danger-soft);
+	color: var(--tt-danger);
+	border-color: var(--tt-danger);
+}
+.tt-button--small {
+	min-height: 2.25rem;
+	padding: 0 var(--tt-space-3);
+}
+/* Touch screens: small buttons keep a full 44px touch target. */
+@media (pointer: coarse) {
+	.tt-button--small {
+		min-height: 2.75rem;
+	}
+}
+.tt-button:disabled,
+.tt-button[aria-disabled="true"] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Form field */
+.tt-field {
+	display: grid;
+	gap: var(--tt-space-1);
+	margin-bottom: var(--tt-space-4);
+}
+.tt-field__label {
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-ink);
+}
+.tt-field__help {
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+	margin: 0;
+}
+.tt-field__error {
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-danger);
+	margin: 0;
+}
+.tt-input,
+.tt-select,
+.tt-textarea,
+.tt-search input[type="search"] {
+	width: 100%;
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-3);
+	border: 1px solid var(--tt-border-control);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface);
+	color: var(--tt-ink);
+	font: inherit;
+	font-size: var(--tt-fs-base); /* 16px: prevents iOS zoom on focus */
+	transition: border-color var(--tt-duration) var(--tt-ease), box-shadow var(--tt-duration) var(--tt-ease);
+}
+.tt-textarea {
+	min-height: 8rem;
+	padding: var(--tt-space-3);
+	resize: vertical;
+}
+.tt-input:hover,
+.tt-select:hover,
+.tt-textarea:hover {
+	border-color: var(--tt-text-subtle);
+}
+.tt-input:focus-visible,
+.tt-select:focus-visible,
+.tt-textarea:focus-visible,
+.tt-search input[type="search"]:focus-visible {
+	border-color: var(--tt-accent-600);
+	box-shadow: 0 0 0 3px var(--tt-accent-100);
+	border-radius: var(--tt-radius-md);
+}
+.tt-input[aria-invalid="true"] {
+	border-color: var(--tt-danger);
+}
+.tt-input:disabled {
+	background: var(--tt-surface-sunken);
+	color: var(--tt-text-subtle);
+}
+
+/* Search form */
+.tt-search {
+	display: flex;
+	gap: var(--tt-space-2);
+	max-width: 32rem;
+}
+.tt-search input[type="search"] {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Card */
+.tt-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--tt-surface-raised);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	overflow: hidden;
+	transition: border-color var(--tt-duration) var(--tt-ease), box-shadow var(--tt-duration) var(--tt-ease);
+}
+.tt-card:hover {
+	border-color: var(--tt-border-strong);
+	box-shadow: var(--tt-shadow-md);
+}
+.tt-card__media {
+	aspect-ratio: 16 / 9;
+	background: var(--tt-surface-sunken);
+	overflow: hidden;
+}
+.tt-card__media--placeholder {
+	display: grid;
+	place-items: center;
+	background: linear-gradient(135deg, var(--tt-accent-50), var(--tt-surface-sunken));
+	color: var(--tt-accent-600);
+}
+.tt-card__media--placeholder .tt-icon {
+	width: 3rem;
+	height: 3rem;
+	opacity: 0.6;
+}
+.tt-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.tt-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--tt-space-2);
+	padding: var(--tt-space-5);
+	flex: 1;
+}
+.tt-card__eyebrow {
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-accent);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+.tt-card__title {
+	margin: 0;
+	font-size: var(--tt-fs-lg);
+}
+.tt-card__title a {
+	color: var(--tt-ink);
+	text-decoration: none;
+}
+.tt-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0; /* whole card clickable, one link (no duplicate tab stops) */
+}
+.tt-card__title a:focus-visible {
+	box-shadow: none;
+}
+.tt-card:focus-within {
+	box-shadow: var(--tt-focus);
+}
+.tt-card__excerpt {
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+	margin: 0;
+}
+.tt-card__meta {
+	margin-top: auto;
+	padding-top: var(--tt-space-2);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-subtle);
+}
+.tt-card--featured {
+	border-color: var(--tt-accent-200);
+	background: linear-gradient(180deg, var(--tt-accent-50), var(--tt-surface-raised) 70%);
+}
+.tt-grid {
+	display: grid;
+	gap: var(--tt-space-5);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+/* Callout */
+.tt-callout {
+	display: flex;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-4) var(--tt-space-5);
+	margin: 0 0 var(--tt-space-5);
+	border: 1px solid var(--tt-border);
+	border-left: 4px solid var(--tt-info);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-info-soft);
+	color: var(--tt-text);
+	font-size: var(--tt-fs-sm);
+}
+.tt-callout > .tt-icon {
+	color: var(--tt-info);
+	margin-top: 0.15em;
+}
+.tt-callout > div > :last-child {
+	margin-bottom: 0;
+}
+.tt-callout--note {
+	border-left-color: var(--tt-accent-600);
+	background: var(--tt-accent-50);
+}
+.tt-callout--note > .tt-icon {
+	color: var(--tt-accent);
+}
+.tt-callout--warning {
+	border-left-color: var(--tt-warning);
+	background: var(--tt-warning-soft);
+}
+.tt-callout--warning > .tt-icon {
+	color: var(--tt-warning);
+}
+
+/* Table (also styles core table blocks inside content) */
+.tt-table-wrap,
+.wp-block-table {
+	width: 100%;
+	overflow-x: auto; /* the table scrolls inside its own box; the page never scrolls sideways */
+	margin: 0 0 var(--tt-space-5);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	-webkit-overflow-scrolling: touch;
+}
+.tt-table-wrap:focus-visible,
+.wp-block-table:focus-visible {
+	outline: none;
+	box-shadow: var(--tt-focus);
+}
+.tt-table,
+.wp-block-table table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--tt-fs-sm);
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+}
+.tt-table th,
+.tt-table td,
+.wp-block-table th,
+.wp-block-table td {
+	padding: var(--tt-space-2) var(--tt-space-3);
+	text-align: left;
+	border-bottom: 1px solid var(--tt-border);
+	vertical-align: top;
+}
+.tt-table thead th,
+.wp-block-table thead th {
+	background: var(--tt-surface-soft);
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-semibold);
+	white-space: nowrap;
+}
+.tt-table tbody tr:last-child > *,
+.wp-block-table tbody tr:last-child > * {
+	border-bottom: 0;
+}
+.tt-table tbody tr:nth-child(even),
+.wp-block-table tbody tr:nth-child(even) {
+	background: var(--tt-surface-soft);
+}
+.wp-block-table figcaption {
+	padding: var(--tt-space-2) var(--tt-space-3);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+
+/* Breadcrumb */
+.tt-breadcrumb {
+	margin-bottom: var(--tt-space-4);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+.tt-breadcrumb p,
+.tt-breadcrumb .rank-math-breadcrumb p {
+	margin: 0;
+}
+.tt-breadcrumb a {
+	color: var(--tt-text-muted);
+	text-decoration: none;
+}
+.tt-breadcrumb a:hover {
+	color: var(--tt-accent);
+	text-decoration: underline;
+}
+.tt-breadcrumb .separator {
+	margin-inline: var(--tt-space-1);
+	color: var(--tt-text-subtle);
+}
+.tt-breadcrumb .last {
+	color: var(--tt-text);
+}
+
+/* Table of contents */
+.tt-toc {
+	margin: var(--tt-space-5) 0 var(--tt-space-6);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+}
+.tt-toc > summary {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	min-height: var(--tt-control-height);
+	padding: var(--tt-space-2) var(--tt-space-4);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	cursor: pointer;
+	list-style: none;
+}
+.tt-toc > summary::-webkit-details-marker {
+	display: none;
+}
+.tt-toc > summary .tt-icon--chevron {
+	margin-left: auto;
+	transition: transform var(--tt-duration) var(--tt-ease);
+}
+.tt-toc[open] > summary .tt-icon--chevron {
+	transform: rotate(180deg);
+}
+.tt-toc ol {
+	margin: 0;
+	padding: 0 var(--tt-space-4) var(--tt-space-4) calc(var(--tt-space-4) + 1.25rem);
+	font-size: var(--tt-fs-sm);
+	line-height: var(--tt-lh-snug);
+}
+.tt-toc li {
+	margin: var(--tt-space-2) 0;
+}
+.tt-toc li ol {
+	padding: 0 0 0 var(--tt-space-4);
+	list-style: disc;
+}
+.tt-toc a {
+	color: var(--tt-text);
+	text-decoration: none;
+}
+.tt-toc a:hover {
+	color: var(--tt-accent);
+	text-decoration: underline;
+}
+
+/* TOC, sidebar variant (wide screens): same list, no box toggle. */
+.tt-toc-aside {
+	padding: var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-raised);
+	font-size: var(--tt-fs-sm);
+}
+.tt-toc-aside__title {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	margin: 0 0 var(--tt-space-3);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+}
+.tt-toc-aside ol {
+	margin: 0;
+	padding: 0 0 0 1.25rem;
+}
+.tt-toc-aside li {
+	margin: var(--tt-space-2) 0;
+}
+.tt-toc-aside li ol {
+	padding-left: var(--tt-space-4);
+	list-style: disc;
+}
+.tt-toc-aside a {
+	color: var(--tt-text);
+	text-decoration: none;
+}
+.tt-toc-aside a:hover {
+	color: var(--tt-accent);
+	text-decoration: underline;
+}
+
+/* FAQ accordion (native details/summary). Used for Rank Math FAQ blocks, core details
+   blocks and any FAQ section — one look everywhere. */
+.tt-faq {
+	margin: 0 0 var(--tt-space-5);
+	border-top: 1px solid var(--tt-border);
+}
+.tt-faq__item,
+.wp-block-details {
+	border-bottom: 1px solid var(--tt-border);
+}
+.tt-faq__question,
+.wp-block-details > summary {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-4) 0;
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	cursor: pointer;
+	list-style: none;
+}
+.tt-faq__question::-webkit-details-marker,
+.wp-block-details > summary::-webkit-details-marker {
+	display: none;
+}
+.tt-faq__question::after,
+.wp-block-details > summary::after {
+	content: "";
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: 0.15em;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--tt-duration) var(--tt-ease);
+}
+.tt-faq__item[open] > .tt-faq__question::after,
+.wp-block-details[open] > summary::after {
+	transform: rotate(180deg);
+}
+.tt-faq .tt-faq__question h3 {
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: var(--tt-lh-snug);
+	letter-spacing: 0;
+}
+.tt-faq__answer,
+.wp-block-details > :not(summary) {
+	padding: 0 0 var(--tt-space-4);
+	color: var(--tt-text);
+}
+.tt-faq__answer > :last-child {
+	margin-bottom: 0;
+}
+
+/* Result panel (calculator results; payslip-like summary) */
+.tt-result {
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	background: var(--tt-surface-raised);
+	box-shadow: var(--tt-shadow-sm);
+	overflow: hidden;
+}
+.tt-result__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-4) var(--tt-space-5);
+	border-bottom: 1px solid var(--tt-border);
+	background: var(--tt-surface-soft);
+}
+.tt-result__title {
+	margin: 0;
+	font-size: var(--tt-fs-base);
+}
+.tt-result__rows {
+	margin: 0;
+	padding: var(--tt-space-2) var(--tt-space-5);
+}
+.tt-result__row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-2) 0;
+	border-bottom: 1px dashed var(--tt-border);
+	font-variant-numeric: tabular-nums;
+}
+.tt-result__row:last-child {
+	border-bottom: 0;
+}
+.tt-result__row dt {
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
+.tt-result__row dd {
+	margin: 0;
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	text-align: right;
+}
+.tt-result__total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-4) var(--tt-space-5);
+	background: var(--tt-accent-50);
+	border-top: 1px solid var(--tt-accent-100);
+	font-variant-numeric: tabular-nums;
+}
+.tt-result__total-value {
+	font-size: var(--tt-fs-xl);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-accent-800);
+}
+.tt-result__note {
+	margin: 0;
+	padding: var(--tt-space-3) var(--tt-space-5);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+	border-top: 1px solid var(--tt-border);
+}
+
+/* Tool intro (the short what / how / included block above every tool). Kept compact so
+   the calculator starts within about one phone screen. */
+.tt-tool-intro {
+	display: grid;
+	gap: var(--tt-space-3);
+	margin: 0 0 var(--tt-space-5);
+}
+@media (min-width: 48rem) {
+	.tt-tool-intro {
+		grid-template-columns: 1fr 1fr;
+		gap: var(--tt-space-4);
+	}
+}
+.tt-tool-intro__panel {
+	padding: var(--tt-space-3) var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+	font-size: var(--tt-fs-xs);
+	line-height: var(--tt-lh-snug);
+}
+@media (min-width: 48rem) {
+	.tt-tool-intro__panel {
+		padding: var(--tt-space-4) var(--tt-space-5);
+		font-size: var(--tt-fs-sm);
+	}
+}
+.tt-tool-intro__panel p {
+	margin: 0 0 var(--tt-space-3);
+}
+.tt-tool-intro__panel > :last-child {
+	margin-bottom: 0;
+}
+.tt-tool-intro .tt-tool-intro__heading {
+	margin: 0 0 var(--tt-space-1);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	letter-spacing: 0;
+}
+.tt-tool-intro ol,
+.tt-tool-intro ul {
+	margin: 0;
+	padding-left: 1.25rem;
+	columns: 2 9rem;
+	column-gap: var(--tt-space-4);
+}
+.tt-tool-intro li {
+	margin: 0 0 var(--tt-space-1);
+	break-inside: avoid;
+}
+.tt-checklist {
+	list-style: none;
+	padding-left: 0 !important;
+}
+.tt-checklist li {
+	position: relative;
+	padding-left: 1.25rem;
+}
+.tt-checklist li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.15em;
+	width: 0.95rem;
+	height: 0.95rem;
+	background: var(--tt-accent-600);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Byline / last-updated line */
+.tt-byline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--tt-space-1) var(--tt-space-4);
+	margin: 0 0 var(--tt-space-5);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+
+
+/* Pagination */
+.tt-pagination {
+	margin-top: var(--tt-space-7);
+}
+.tt-pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+}
+.tt-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: var(--tt-control-height);
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-3);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	color: var(--tt-text);
+	text-decoration: none;
+	font-size: var(--tt-fs-sm);
+}
+.tt-pagination a.page-numbers:hover {
+	border-color: var(--tt-border-strong);
+	background: var(--tt-surface-soft);
+}
+.tt-pagination .current {
+	background: var(--tt-accent);
+	border-color: var(--tt-accent);
+	color: var(--tt-on-accent);
+}
+
+/* Monetisation placeholders (brief Part 7): structure only, no ad code.
+   Space is reserved only when ads are switched on (body.tt-ads-on), so empty boxes never
+   show today and turning ads on later causes no layout shift. */
+.tt-ad-slot {
+	display: none;
+}
+.tt-ads-on .tt-ad-slot {
+	display: block;
+	margin: var(--tt-space-6) auto;
+	width: 100%;
+}
+.tt-ads-on .tt-ad-slot--below-tool,
+.tt-ads-on .tt-ad-slot--in-content {
+	min-height: 280px;
+	max-width: 728px;
+}
+.tt-ads-on .tt-ad-slot--sidebar {
+	min-height: 600px;
+	max-width: 300px;
+}
+[data-affiliate-slot]:empty {
+	display: none;
+}
+
+/* Tool panel: the card every calculator/converter renders inside (plugin markup). */
+.tt-tool {
+	background: var(--tt-surface-raised);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	box-shadow: var(--tt-shadow-md);
+	padding: var(--tt-space-4);
+	margin-block: var(--tt-space-6);
+}
+@media (min-width: 40rem) {
+	.tt-tool {
+		padding: var(--tt-space-5);
+	}
+}
+.tt-tool__title {
+	margin: 0 0 var(--tt-space-4);
+	font-size: var(--tt-fs-lg);
+}
+
+/* Converter panels: one or two side-by-side input → result panels inside a .tt-tool
+   (time to decimal, hours from now). Results reserve their height so nothing shifts. */
+.tt-convert {
+	display: grid;
+	gap: var(--tt-space-4);
+}
+@media (min-width: 40rem) {
+	.tt-convert--2 {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+.tt-convert__panel {
+	padding: var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+}
+.tt-convert__fields {
+	display: grid;
+	gap: var(--tt-space-3);
+	margin-bottom: var(--tt-space-3);
+}
+@media (min-width: 30rem) {
+	.tt-convert__fields--row {
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		align-items: start;
+	}
+}
+.tt-convert__fields .tt-field {
+	margin: 0;
+}
+.tt-prose .tt-convert__label,
+.tt-convert__label {
+	margin: 0 0 var(--tt-space-1);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-text-muted);
+}
+.tt-convert__out {
+	display: grid;
+	gap: 2px;
+	min-height: 4.25rem;
+}
+.tt-convert__value {
+	font-size: var(--tt-fs-xl);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-accent-800);
+	font-variant-numeric: tabular-nums;
+	line-height: var(--tt-lh-tight);
+	overflow-wrap: anywhere;
+}
+.tt-convert__sub {
+	font-size: var(--tt-fs-sm);
+	color: var(--tt-text-muted);
+}
+.tt-convert__out.is-error .tt-convert__value {
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-danger);
+}
+.tt-convert__note {
+	margin: var(--tt-space-3) 0 0;
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+
+/* Contact form (plugin shortcode markup). The honeypot field is off-screen for people. */
+.tt-contact__form {
+	max-width: 36rem;
+}
+.tt-contact__hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+.tt-contact .tt-callout {
+	margin-bottom: var(--tt-space-5);
+}
+
+/* Disclosure boxes (FAQ, table of contents, "More options"): open and close with a short
+   height ease where the browser supports it; elsewhere they open instantly. */
+@supports (interpolate-size: allow-keywords) {
+	:root {
+		interpolate-size: allow-keywords;
+	}
+	details::details-content {
+		block-size: 0;
+		overflow-y: clip;
+		transition: block-size var(--tt-duration-page) var(--tt-ease), content-visibility var(--tt-duration-page) allow-discrete;
+	}
+	details[open]::details-content {
+		block-size: auto;
+	}
+}
+
+/* Tool search (20+ tools): a modal dialog with every tool link prebuilt in the HTML. */
+.tt-tool-search {
+	width: min(36rem, calc(100vw - 2 * var(--tt-gutter)));
+	max-height: min(36rem, calc(100dvh - 4rem));
+	margin: clamp(1rem, 10vh, 6rem) auto auto;
+	padding: 0;
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	background: var(--tt-surface-raised);
+	color: var(--tt-text);
+	box-shadow: var(--tt-shadow-lg);
+	overflow: hidden;
+}
+.tt-tool-search[open] {
+	display: flex;
+	flex-direction: column;
+	animation: tt-tool-search-in var(--tt-duration-page) var(--tt-ease-out);
+}
+.tt-tool-search::backdrop {
+	background: var(--tt-overlay);
+}
+.tt-tool-search[open]::backdrop {
+	animation: tt-fade-in var(--tt-duration-page) var(--tt-ease-out);
+}
+@keyframes tt-tool-search-in {
+	from {
+		opacity: 0;
+		transform: translateY(-0.5rem) scale(0.98);
+	}
+}
+@keyframes tt-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+.tt-tool-search__panel {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.tt-tool-search__head {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	padding: var(--tt-space-3);
+	border-bottom: 1px solid var(--tt-border);
+}
+.tt-tool-search__field {
+	position: relative;
+	flex: 1 1 auto;
+	margin: 0;
+}
+.tt-tool-search__icon {
+	position: absolute;
+	top: 50%;
+	left: var(--tt-space-3);
+	width: 1.25rem;
+	height: 1.25rem;
+	transform: translateY(-50%);
+	color: var(--tt-text-muted);
+	pointer-events: none;
+}
+.tt-tool-search__input {
+	width: 100%;
+	min-height: var(--tt-target);
+	padding: 0 var(--tt-space-3) 0 calc(var(--tt-space-3) * 2 + 1.25rem);
+	border: 1px solid var(--tt-border-control);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface);
+	color: var(--tt-ink);
+	font: inherit;
+	font-size: var(--tt-fs-base);
+}
+.tt-tool-search__close {
+	border-color: transparent;
+}
+.tt-tool-search__list {
+	list-style: none;
+	margin: 0;
+	padding: var(--tt-space-2);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+.tt-tool-search__empty {
+	display: grid;
+	justify-items: center;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-6) var(--tt-space-4);
+	color: var(--tt-text-muted);
+	text-align: center;
+}
+.tt-tool-search__empty[hidden] {
+	display: none;
+}
+.tt-tool-search__empty p {
+	margin: 0;
+}
+.tt-tool-search__empty .tt-icon {
+	width: 2rem;
+	height: 2rem;
+}
+.tt-tool-search__input::-webkit-search-cancel-button {
+	-webkit-appearance: none;
+}
+.tt-tool-search__input:focus-visible {
+	outline: none;
+	border-color: var(--tt-accent-600);
+	box-shadow: 0 0 0 3px var(--tt-accent-100);
+}
+
+/* Tool card: icon, group label, name, one-line description, arrow. The name link is
+   stretched over the whole card, so the card is one link (one tab stop). Equal heights. */
+.tt-tool-card {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: var(--tt-space-4);
+	height: 100%;
+	padding: var(--tt-space-4) var(--tt-space-4) var(--tt-space-4) var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-lg);
+	background: var(--tt-surface-raised);
+	-webkit-tap-highlight-color: transparent;
+	transition: border-color var(--tt-duration) var(--tt-ease), box-shadow var(--tt-duration) var(--tt-ease), transform var(--tt-duration) var(--tt-ease);
+}
+.tt-tool-card__icon {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-accent-50);
+	color: var(--tt-accent);
+}
+.tt-tool-card__icon .tt-icon {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+.tt-tool-card__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--tt-space-1);
+	min-width: 0;
+}
+.tt-tool-card__group {
+	color: var(--tt-text-subtle);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.tt-tool-card__title {
+	margin: 0;
+	font-size: var(--tt-fs-base);
+	line-height: var(--tt-lh-snug);
+}
+.tt-tool-card__link {
+	color: var(--tt-ink);
+	text-decoration: none;
+}
+.tt-tool-card__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+.tt-tool-card__link:focus-visible {
+	box-shadow: none;
+	outline: none;
+}
+.tt-tool-card__desc {
+	margin: 0;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+	line-height: var(--tt-lh-snug);
+}
+.tt-tool-card__arrow {
+	flex: 0 0 auto;
+	align-self: center;
+	color: var(--tt-text-subtle);
+	transition: color var(--tt-duration) var(--tt-ease), transform var(--tt-duration) var(--tt-ease);
+}
+.tt-tool-card__arrow .tt-icon {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+@media (hover: hover) {
+	.tt-tool-card:hover {
+		border-color: var(--tt-accent-200);
+		box-shadow: var(--tt-shadow-md);
+	}
+	.tt-tool-card:hover .tt-tool-card__arrow {
+		color: var(--tt-accent);
+		transform: translateX(0.125rem);
+	}
+}
+.tt-tool-card:focus-within {
+	border-color: var(--tt-accent-600);
+	box-shadow: var(--tt-focus);
+}
+.tt-tool-card:active {
+	transform: scale(0.99);
+}
+.tt-tool-card:has([aria-current="page"]) {
+	border-color: var(--tt-accent-200);
+	background: var(--tt-accent-50);
+}
+
+/* Tool grid: 1 column on phones, then 2 / 3 / 4 as its container widens. */
+.tt-tool-grid-wrap,
+.tt-tool-section,
+.tt-tools-group,
+.tt-tools-page {
+	container-type: inline-size;
+}
+.tt-tool-grid {
+	display: grid;
+	gap: var(--tt-space-4);
+	grid-template-columns: 1fr;
+}
+@container (min-width: 36rem) {
+	.tt-tool-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@container (min-width: 54rem) {
+	.tt-tool-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+@container (min-width: 70rem) {
+	.tt-tool-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+/* Tool sections (Popular tools, Related tools, groups on /tools/) */
+.tt-tool-section {
+	margin-top: var(--tt-space-7);
+}
+.tt-tool-section__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--tt-space-2) var(--tt-space-4);
+	margin-bottom: var(--tt-space-4);
+}
+.tt-tool-section__title {
+	margin: 0;
+	font-size: var(--tt-fs-xl);
+}
+.tt-tool-section__more {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tt-space-1);
+	min-height: var(--tt-control-height);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-tool-section__more .tt-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+/* Tools page: search, group chips, live count, groups */
+.tt-tools-filter {
+	display: grid;
+	gap: var(--tt-space-3);
+	margin-bottom: var(--tt-space-6);
+}
+.tt-tools-filter__search {
+	position: relative;
+	max-width: 32rem;
+}
+.tt-tools-filter__icon {
+	position: absolute;
+	top: 50%;
+	left: var(--tt-space-3);
+	width: 1.25rem;
+	height: 1.25rem;
+	transform: translateY(-50%);
+	color: var(--tt-text-muted);
+	pointer-events: none;
+}
+.tt-tools-filter__input.tt-input {
+	padding-left: calc(var(--tt-space-3) * 2 + 1.25rem);
+}
+.tt-tools-filter__count {
+	margin: 0;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
+.tt-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+}
+.tt-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-4);
+	border: 1px solid var(--tt-border-control);
+	border-radius: var(--tt-radius-pill);
+	background: var(--tt-surface);
+	color: var(--tt-text);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color var(--tt-duration) var(--tt-ease), border-color var(--tt-duration) var(--tt-ease), color var(--tt-duration) var(--tt-ease);
+}
+@media (hover: hover) {
+	.tt-chip:hover {
+		background: var(--tt-surface-soft);
+		color: var(--tt-ink);
+	}
+}
+.tt-chip__count {
+	color: var(--tt-text-subtle);
+	font-size: var(--tt-fs-xs);
+}
+.tt-chip[aria-current="true"] {
+	border-color: var(--tt-inverse);
+	background: var(--tt-inverse);
+	color: var(--tt-on-inverse);
+}
+.tt-chip[aria-current="true"] .tt-chip__count {
+	color: inherit;
+}
+.tt-tools-group + .tt-tools-group {
+	margin-top: var(--tt-space-7);
+}
+.tt-tools-group {
+	scroll-margin-top: var(--tt-space-4);
+}
+.tt-tools-group[hidden],
+.tt-tool-card-wrap[hidden],
+[data-tool-card][hidden] {
+	display: none;
+}
+.tt-tools-empty {
+	display: grid;
+	justify-items: center;
+	gap: var(--tt-space-3);
+	padding: var(--tt-space-7) var(--tt-space-4);
+	border: 1px dashed var(--tt-border-strong);
+	border-radius: var(--tt-radius-lg);
+	color: var(--tt-text-muted);
+	text-align: center;
+}
+.tt-tools-empty[hidden] {
+	display: none;
+}
+.tt-tools-empty p {
+	margin: 0;
+}
+.tt-tools-empty .tt-icon {
+	width: 2rem;
+	height: 2rem;
+}
+.tt-tools-page__back {
+	margin-top: var(--tt-space-6);
+}

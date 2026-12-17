@@ -1,0 +1,42 @@
+/* Print: site chrome, ad slots and controls never print. Tools add their own print rules
+   (e.g. the time card prints only the timesheet). */
+@media print {
+	/* Always print in light colours, whatever mode is on screen. */
+	:root,
+	:root[data-theme] {
+		color-scheme: light !important;
+		--tt-shadow-sm: none;
+		--tt-shadow-md: none;
+		--tt-shadow-lg: none;
+	}
+	body {
+		font-size: 11pt;
+		color: var(--tt-print-ink);
+		background: var(--tt-print-paper);
+	}
+	.tt-header,
+	.tt-footer,
+	.tt-breadcrumb,
+	.tt-toc,
+	.tt-layout__aside,
+	.tt-ad-slot,
+	[data-affiliate-slot],
+	.tt-related,
+	.tt-skip-link,
+	.tt-no-print {
+		display: none !important;
+	}
+	.tt-main {
+		padding: 0;
+	}
+	.tt-layout--toc {
+		display: block;
+	}
+	a {
+		color: var(--tt-print-ink);
+		text-decoration: none;
+	}
+	.tt-faq__item {
+		break-inside: avoid;
+	}
+}

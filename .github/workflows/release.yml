@@ -1,0 +1,75 @@
+name: Release
+
+# Runs on every push to main. For each package (theme, plugin) it publishes a GitHub Release
+# only when the package version is new: the version has a dated changelog section (written by
+# bin/bump-version after the owner's approval) and no tag exists for it yet. Then it builds
+# the ZIP (top folder = slug, .distignore applied), creates the tag and the release with the
+# changelog section as notes, and attaches the ZIP. Nothing is published when no version
+# changed. Inconsistent versions, or a version lower than the latest release, fail the run.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Versions agree in every file
+        run: node bin/release.mjs check
+
+      - name: Publish new versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pkg in theme plugin; do
+            info="$(node bin/release.mjs info "$pkg")"
+            version="$(jq -r .version <<<"$info")"
+            tag="$(jq -r .tag <<<"$info")"
+            slug="$(jq -r .slug <<<"$info")"
+            prefix="${tag%"$version"}"
+
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              echo "$slug $version: already released ($tag). Nothing to do."
+              continue
+            fi
+
+            latest="$(git tag -l "${prefix}*" | sed "s/^$prefix//" | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n1 || true)"
+            if [ -n "$latest" ] && [ "$(printf '%s\n%s\n' "$latest" "$version" | sort -V | tail -n1)" != "$version" ]; then
+              echo "::error::$slug version $version is lower than the latest release $latest."
+              exit 1
+            fi
+
+            if [ "$(jq -r .released <<<"$info")" != "true" ]; then
+              echo "$slug $version: no dated changelog section (not bumped with bin/bump-version). Nothing to release."
+              continue
+            fi
+
+            bash bin/build-zip.sh "$pkg" dist
+            top="$(unzip -Z1 "dist/$slug.zip" | head -n1 | cut -d/ -f1)"
+            [ "$top" = "$slug" ] || { echo "::error::$slug.zip top folder is '$top'"; exit 1; }
+
+            jq -r .notes <<<"$info" > "dist/$slug-notes.md"
+            gh release create "$tag" "dist/$slug.zip" \
+              --target "$GITHUB_SHA" \
+              --title "$( [ "$pkg" = theme ] && echo 'ClockMyPay Theme' || echo 'ClockMyPay Core' ) $version" \
+              --notes-file "dist/$slug-notes.md"
+            echo "Released $slug $version: $(gh release view "$tag" --json url -q .url)"
+          done

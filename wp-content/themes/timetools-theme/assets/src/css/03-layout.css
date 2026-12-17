@@ -1,0 +1,627 @@
+/* Layout: container, header, navigation, footer, page structure. */
+.tt-container {
+	width: 100%;
+	max-width: calc(var(--tt-width-content) + 2 * var(--tt-gutter));
+	margin-inline: auto;
+	padding-inline: var(--tt-gutter);
+}
+.tt-container--prose {
+	max-width: calc(var(--tt-width-prose) + 2 * var(--tt-gutter));
+}
+.tt-site {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+.tt-main {
+	flex: 1;
+	padding-block: var(--tt-space-5) var(--tt-space-8);
+}
+
+/* Header: brand, main navigation, actions (tool search at 20+ tools, colour mode, menu).
+   Phones and tablets (< 64rem): the navigation is a drawer from the right. Without
+   JavaScript it is a plain list below the bar. From 64rem: one row. */
+.tt-header {
+	position: relative;
+	z-index: var(--tt-z-dropdown);
+	border-bottom: 1px solid var(--tt-border);
+	background: var(--tt-surface);
+}
+.tt-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--tt-space-4);
+	min-height: var(--tt-header-height);
+}
+/* Brand (logo): the built-in logo is an inline SVG mark (tile = accent, lines = on-accent)
+   plus the site name as text, so it follows light and dark mode. An uploaded logo is shown
+   at --tt-logo-height; an uploaded dark-mode logo swaps in for dark mode. Width and height
+   attributes reserve the space, so nothing shifts while it loads. */
+.tt-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	min-width: 0;
+	margin-right: auto;
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-semibold);
+	font-size: 1.1875rem;
+	line-height: 1;
+	text-decoration: none;
+	letter-spacing: -0.01em;
+	min-height: var(--tt-control-height);
+}
+.tt-brand:hover {
+	color: var(--tt-ink);
+}
+.tt-logo-mark {
+	display: block;
+	flex: 0 0 auto;
+	width: var(--tt-logo-height);
+	height: var(--tt-logo-height);
+}
+.tt-logo-mark__tile {
+	fill: var(--tt-accent);
+}
+.tt-logo-mark__line {
+	fill: none;
+	stroke: var(--tt-on-accent);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.tt-brand__name {
+	white-space: nowrap;
+}
+.tt-brand__name-accent {
+	color: var(--tt-accent);
+}
+.tt-brand__img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: var(--tt-logo-height);
+}
+.tt-brand__img--dark {
+	display: none;
+}
+:root[data-theme="dark"] .tt-brand--has-dark .tt-brand__img--light {
+	display: none;
+}
+:root[data-theme="dark"] .tt-brand--has-dark .tt-brand__img--dark {
+	display: block;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .tt-brand--has-dark .tt-brand__img--light {
+		display: none;
+	}
+	:root:not([data-theme]) .tt-brand--has-dark .tt-brand__img--dark {
+		display: block;
+	}
+}
+.tt-brand--footer {
+	margin: 0 0 var(--tt-space-3);
+}
+.tt-header__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	order: 2;
+}
+
+/* Icon button (header search, colour mode, menu, close): 48×48, one icon, a label for
+   assistive technology. */
+.tt-icon-button {
+	display: inline-grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: var(--tt-target);
+	height: var(--tt-target);
+	padding: 0;
+	border: 1px solid var(--tt-border-control);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface);
+	color: var(--tt-ink);
+	cursor: pointer;
+	transition: background-color var(--tt-duration) var(--tt-ease);
+}
+.tt-icon-button .tt-icon {
+	width: 1.5rem;
+	height: 1.5rem;
+	vertical-align: 0;
+}
+@media (hover: hover) {
+	.tt-icon-button:hover {
+		background: var(--tt-surface-soft);
+	}
+}
+.tt-theme-toggle .tt-icon--to-light,
+:root[data-theme="dark"] .tt-theme-toggle .tt-icon--to-dark {
+	display: none;
+}
+:root[data-theme="dark"] .tt-theme-toggle .tt-icon--to-light {
+	display: block;
+}
+/* No JavaScript, or a browser without light-dark(): the toggle cannot work. Keep its space. */
+html:not(.js) .tt-theme-toggle,
+.tt-theme-fixed .tt-theme-toggle {
+	visibility: hidden;
+}
+html:not(.js) .tt-nav-toggle,
+html:not(.js) .tt-header__search,
+html:not(.js) .tt-nav__item--search {
+	display: none;
+}
+
+/* Navigation list (shared by the drawer and the desktop row) */
+.tt-nav {
+	order: 3;
+	width: 100%;
+	padding-bottom: var(--tt-space-3);
+}
+.tt-nav__head {
+	display: none;
+}
+.tt-nav__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: var(--tt-space-1);
+}
+.tt-nav__list > li > a,
+.tt-nav__menu-btn,
+.tt-nav__search {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	width: 100%;
+	min-height: var(--tt-target);
+	padding: 0 var(--tt-space-3);
+	border: 0;
+	border-radius: var(--tt-radius-md);
+	background: none;
+	color: var(--tt-text);
+	font: inherit;
+	font-weight: var(--tt-fw-medium);
+	font-size: var(--tt-fs-base);
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color var(--tt-duration) var(--tt-ease), color var(--tt-duration) var(--tt-ease);
+}
+@media (hover: hover) {
+	.tt-nav__list > li > a:hover,
+	.tt-nav__menu-btn:hover,
+	.tt-nav__search:hover {
+		background: var(--tt-surface-soft);
+		color: var(--tt-ink);
+	}
+}
+.tt-nav__list > li > a:active,
+.tt-nav__menu-btn:active,
+.tt-nav__search:active {
+	background: var(--tt-surface-soft);
+}
+.tt-nav__list > li > a[aria-current="page"],
+.tt-nav__item.is-current > a,
+.tt-nav__item.is-current > .tt-nav__menu-btn {
+	color: var(--tt-accent);
+	background: var(--tt-accent-50);
+}
+.tt-nav__search {
+	border: 1px solid var(--tt-border-control);
+	color: var(--tt-text-muted);
+}
+.tt-nav__search .tt-icon,
+.tt-nav__chevron {
+	flex: 0 0 auto;
+	width: 1.25rem;
+	height: 1.25rem;
+}
+.tt-nav__chevron {
+	margin-left: auto;
+	transition: transform var(--tt-duration-page) var(--tt-ease);
+}
+.tt-nav__menu-btn[aria-expanded="true"] .tt-nav__chevron {
+	transform: rotate(180deg);
+}
+
+/* Tools menu (2–7 tools): an accordion in the drawer, a dropdown panel from 64rem.
+   Every link is in the HTML; it is only hidden until opened. */
+.tt-tools-menu {
+	padding: var(--tt-space-1) 0 var(--tt-space-2) var(--tt-space-3);
+}
+.js .tt-tools-menu {
+	display: none;
+}
+.js .tt-nav__item--menu.is-open .tt-tools-menu {
+	display: block;
+	animation: tt-menu-in var(--tt-duration-page) var(--tt-ease);
+}
+@keyframes tt-menu-in {
+	from {
+		opacity: 0;
+		transform: translateY(-0.25rem);
+	}
+}
+.tt-tools-menu__heading {
+	margin: var(--tt-space-2) 0 var(--tt-space-1);
+	padding: 0 var(--tt-space-3);
+	color: var(--tt-text-subtle);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-semibold);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.tt-tools-menu__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Tool link (icon + name): tools menu and tool search results. */
+.tt-tool-link {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-3);
+	min-height: var(--tt-target);
+	padding: var(--tt-space-1) var(--tt-space-3);
+	border-radius: var(--tt-radius-md);
+	color: var(--tt-text);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	line-height: var(--tt-lh-snug);
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color var(--tt-duration) var(--tt-ease), color var(--tt-duration) var(--tt-ease);
+}
+.tt-tool-link__icon {
+	flex: 0 0 auto;
+	width: 1.25rem;
+	height: 1.25rem;
+	color: var(--tt-accent);
+}
+@media (hover: hover) {
+	.tt-tool-link:hover {
+		background: var(--tt-surface-soft);
+		color: var(--tt-ink);
+	}
+}
+.tt-tool-link:active,
+.tt-tool-link.is-active {
+	background: var(--tt-surface-soft);
+	color: var(--tt-ink);
+}
+.tt-tool-link[aria-current="page"] {
+	color: var(--tt-accent);
+	background: var(--tt-accent-50);
+}
+
+/* Drawer (< 64rem, JavaScript on). Slides in from the right over a dimmed backdrop. */
+.tt-nav-backdrop {
+	display: none;
+}
+@media (max-width: 63.99rem) {
+	.js .tt-nav {
+		position: fixed;
+		inset: 0 0 0 auto;
+		z-index: var(--tt-z-drawer);
+		display: flex;
+		flex-direction: column;
+		width: min(85vw, 23.75rem);
+		padding: 0;
+		background: var(--tt-surface-raised);
+		box-shadow: var(--tt-shadow-lg);
+		transform: translateX(100%);
+		visibility: hidden;
+		transition: transform var(--tt-duration-drawer) var(--tt-ease-out), visibility 0s linear var(--tt-duration-drawer);
+	}
+	.js .tt-header.is-open .tt-nav {
+		transform: none;
+		visibility: visible;
+		transition: transform var(--tt-duration-drawer) var(--tt-ease-out), visibility 0s;
+	}
+	.js .tt-nav__head {
+		display: flex;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--tt-space-3);
+		min-height: var(--tt-header-height);
+		padding: env(safe-area-inset-top, 0) max(var(--tt-gutter), env(safe-area-inset-right, 0)) 0 var(--tt-space-4);
+		border-bottom: 1px solid var(--tt-border);
+	}
+	.tt-nav__title {
+		color: var(--tt-ink);
+		font-weight: var(--tt-fw-semibold);
+	}
+	.js .tt-nav__list {
+		flex: 1 1 auto;
+		align-content: start;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: var(--tt-space-3) max(var(--tt-space-3), env(safe-area-inset-right, 0)) calc(var(--tt-space-5) + env(safe-area-inset-bottom, 0)) var(--tt-space-3);
+	}
+	.js .tt-nav__item--search {
+		margin-bottom: var(--tt-space-2);
+	}
+	.js .tt-nav-backdrop {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: calc(var(--tt-z-drawer) - 1);
+		background: var(--tt-overlay);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity var(--tt-duration-drawer) var(--tt-ease-out), visibility 0s linear var(--tt-duration-drawer);
+	}
+	.js .tt-nav-backdrop.is-open {
+		opacity: 1;
+		visibility: visible;
+		transition: opacity var(--tt-duration-drawer) var(--tt-ease-out), visibility 0s;
+	}
+	/* Tool search has its own header icon on wider phones; the drawer row is always there. */
+	.tt-header__search {
+		display: none;
+	}
+}
+/* Page scroll is locked while the drawer or tool search is open (navigation.js). */
+.tt-scroll-locked {
+	position: fixed;
+	inset-inline: 0;
+	overflow: hidden;
+}
+
+@media (min-width: 64rem) {
+	.tt-header__inner {
+		flex-wrap: nowrap;
+		gap: var(--tt-space-4);
+	}
+	.tt-brand {
+		margin-right: 0;
+		white-space: nowrap;
+	}
+	.tt-nav {
+		order: 2;
+		width: auto;
+		margin-left: auto;
+		padding: 0;
+	}
+	.tt-header__actions {
+		order: 3;
+	}
+	.tt-nav-toggle,
+	.tt-nav__item--search {
+		display: none;
+	}
+	.tt-nav__list {
+		display: flex;
+		align-items: center;
+		gap: var(--tt-space-1);
+	}
+	.tt-nav__list > li > a,
+	.tt-nav__menu-btn {
+		width: auto;
+		min-height: var(--tt-control-height);
+		font-size: var(--tt-fs-sm);
+		white-space: nowrap;
+	}
+	.tt-nav__menu-btn {
+		gap: var(--tt-space-1);
+	}
+	.tt-nav__item--menu {
+		position: relative;
+	}
+	/* Dropdown panel. The transparent top padding bridges the gap to the button, so the
+	   pointer never falls out of the menu on its way down. */
+	.tt-tools-menu,
+	.js .tt-tools-menu {
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		z-index: var(--tt-z-dropdown);
+		display: block;
+		width: max-content;
+		min-width: 16rem;
+		max-width: min(48rem, calc(100vw - 2 * var(--tt-gutter)));
+		padding: var(--tt-space-2) 0 0;
+		transform: translateX(calc(-50% + var(--tt-menu-shift, 0px)));
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity var(--tt-duration) var(--tt-ease), visibility 0s linear var(--tt-duration);
+	}
+	.js .tt-nav__item--menu.is-open .tt-tools-menu,
+	html:not(.js) .tt-nav__item--menu:hover .tt-tools-menu,
+	html:not(.js) .tt-nav__item--menu:focus-within .tt-tools-menu {
+		opacity: 1;
+		visibility: visible;
+		animation: none;
+		transition: opacity var(--tt-duration) var(--tt-ease), visibility 0s;
+	}
+	.tt-tools-menu::before {
+		content: "";
+		position: absolute;
+		inset: var(--tt-space-2) 0 0;
+		z-index: -1;
+		border: 1px solid var(--tt-border);
+		border-radius: var(--tt-radius-lg);
+		background: var(--tt-surface-raised);
+		box-shadow: var(--tt-shadow-lg);
+	}
+	.tt-tools-menu > .tt-tools-menu__group {
+		padding: var(--tt-space-2);
+	}
+	.tt-tools-menu--grouped {
+		display: grid;
+	}
+	.js .tt-nav__item--menu.is-open .tt-tools-menu--grouped,
+	.tt-tools-menu--grouped {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	}
+	.tt-tools-menu--grouped .tt-tools-menu__group + .tt-tools-menu__group {
+		border-left: 1px solid var(--tt-border);
+	}
+	.tt-tools-menu--grouped {
+		width: min(48rem, calc(100vw - 2 * var(--tt-gutter)));
+	}
+}
+/* 64–80rem: tighter links so the brand, navigation and actions fit on one row. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+	.tt-nav__list {
+		gap: 0;
+	}
+	.tt-nav__list > li > a,
+	.tt-nav__menu-btn {
+		padding: 0 var(--tt-space-2);
+	}
+}
+
+/* Page header (title area) */
+.tt-page-header {
+	margin-bottom: var(--tt-space-5);
+}
+.tt-page-header__title {
+	margin-bottom: var(--tt-space-3);
+}
+.tt-page-header__lead {
+	font-size: var(--tt-fs-md);
+	color: var(--tt-text-muted);
+	max-width: var(--tt-width-prose);
+	margin: 0;
+}
+
+/*
+ * Article layout (pages, posts, tool pages): one centred column. From 64rem, content with a
+ * table of contents gets a second column with a sticky "On this page" list, so wide screens
+ * are used without making lines of text too long.
+ */
+.tt-layout__main {
+	width: 100%;
+	max-width: var(--tt-width-prose);
+	margin-inline: auto;
+}
+.tt-layout__aside {
+	display: none;
+}
+@media (min-width: 64rem) {
+	.tt-layout--toc {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) clamp(14rem, 20vw, var(--tt-width-aside));
+		gap: clamp(var(--tt-space-6), 3vw, var(--tt-space-7));
+		align-items: start;
+	}
+	.tt-layout--toc .tt-layout__main,
+	.tt-tool-page.tt-layout--toc .tt-layout__main {
+		max-width: none;
+		margin-inline: 0;
+	}
+	.tt-layout--toc .tt-page-header,
+	.tt-layout--toc .tt-prose,
+	.tt-tool-page.tt-layout--toc .tt-page-header,
+	.tt-tool-page.tt-layout--toc .tt-prose {
+		max-width: none;
+	}
+	.tt-layout--toc .tt-prose > .tt-toc {
+		display: none;
+	}
+	.tt-layout--toc .tt-layout__aside {
+		display: block;
+		position: sticky;
+		top: var(--tt-space-5);
+		max-height: calc(100vh - 2 * var(--tt-space-5));
+		overflow-y: auto;
+	}
+	/* Line up with the H1, below the breadcrumb when there is one. */
+	.tt-layout--toc:has(.tt-layout__main > .tt-breadcrumb) .tt-layout__aside {
+		margin-top: var(--tt-space-7);
+	}
+}
+
+/* Two-column layout with desktop sidebar (ad slot / related). */
+.tt-with-sidebar {
+	display: grid;
+	gap: var(--tt-space-6);
+}
+@media (min-width: 64rem) {
+	.tt-with-sidebar {
+		grid-template-columns: minmax(0, 1fr) 18.75rem;
+		align-items: start;
+	}
+}
+
+/* Footer */
+.tt-footer {
+	border-top: 1px solid var(--tt-border);
+	background: var(--tt-surface-soft);
+	padding-block: var(--tt-space-7) var(--tt-space-6);
+	font-size: var(--tt-fs-sm);
+	color: var(--tt-text-muted);
+}
+.tt-footer__grid {
+	display: grid;
+	gap: var(--tt-space-6);
+}
+@media (min-width: 40rem) {
+	.tt-footer__grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.tt-footer__grid > :first-child {
+		grid-column: 1 / -1;
+	}
+}
+@media (min-width: 64rem) {
+	.tt-footer__grid {
+		grid-template-columns: 1.4fr 1fr 1fr 1fr;
+	}
+	.tt-footer__grid > :first-child {
+		grid-column: auto;
+	}
+}
+.tt-footer__tagline {
+	margin: 0 0 var(--tt-space-2);
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-medium);
+}
+.tt-footer__title {
+	margin: 0 0 var(--tt-space-3);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	letter-spacing: 0;
+}
+.tt-footer__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.tt-footer__list a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.25rem;
+	color: var(--tt-text-muted);
+	text-decoration: none;
+}
+.tt-footer__list a:hover {
+	color: var(--tt-accent);
+	text-decoration: underline;
+}
+.tt-footer__note {
+	max-width: 32rem;
+	margin: var(--tt-space-3) 0 0;
+}
+.tt-footer__bottom {
+	margin-top: var(--tt-space-6);
+	padding-top: var(--tt-space-4);
+	border-top: 1px solid var(--tt-border);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--tt-space-3);
+}
+.tt-footer__bottom p {
+	margin: 0;
+}

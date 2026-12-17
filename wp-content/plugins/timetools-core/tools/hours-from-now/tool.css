@@ -1,0 +1,30 @@
+/* Hours From Now. Uses the shared .tt-convert panels; only the quick table is specific. */
+.tt-hfn__out {
+	min-height: 5.5rem; /* three lines reserved: no shift when the result appears */
+}
+.tt-hfn__quick {
+	margin-top: var(--tt-space-4);
+}
+.tt-hfn__quick .tt-table-wrap {
+	margin: 0;
+}
+.tt-hfn__quick table {
+	width: 100%;
+	font-size: var(--tt-fs-sm);
+	font-variant-numeric: tabular-nums;
+}
+.tt-hfn__quick caption {
+	text-align: left;
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-text-muted);
+	padding-bottom: var(--tt-space-2);
+}
+@media print {
+	.tt-tool--hfn {
+		display: none;
+	}
+}
+.tt-hfn__quick td {
+	white-space: nowrap; /* filled after load: one line keeps the row height fixed */
+}

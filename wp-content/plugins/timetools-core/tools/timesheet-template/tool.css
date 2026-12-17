@@ -1,0 +1,143 @@
+/* Printable timesheet template: a paper-like preview on screen, the sheet alone on paper. */
+.tt-ts-controls {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 0 var(--tt-space-4);
+	align-items: start; /* Inputs line up even when one field has help text. */
+}
+.tt-ts-controls__action {
+	grid-column: 1 / -1;
+	margin-bottom: var(--tt-space-4);
+}
+.tt-ts-controls__action .tt-button {
+	width: 100%;
+	white-space: nowrap;
+}
+@media (min-width: 40rem) {
+	.tt-ts-controls__action .tt-button {
+		width: auto;
+	}
+}
+.tt-ts-preview {
+	padding: var(--tt-space-3);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-sunken);
+}
+.tt-ts-sheet {
+	padding: var(--tt-space-4);
+	background: var(--tt-print-paper);
+	border: 1px solid var(--tt-border);
+	box-shadow: var(--tt-shadow-sm);
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-xs);
+}
+.tt-prose .tt-ts-sheet__title,
+.tt-ts-sheet__title {
+	margin: 0 0 var(--tt-space-3);
+	font-size: var(--tt-fs-md);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-ts-sheet__fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: var(--tt-space-2) var(--tt-space-4);
+	margin-bottom: var(--tt-space-3);
+}
+.tt-ts-sheet__field {
+	display: flex;
+	align-items: flex-end;
+	gap: var(--tt-space-2);
+	white-space: nowrap;
+}
+.tt-ts-sheet__line {
+	flex: 1;
+	min-height: 1.2em;
+	border-bottom: 1px solid var(--tt-text-subtle);
+	font-weight: var(--tt-fw-medium);
+}
+.tt-prose .tt-ts-preview .tt-table-wrap {
+	margin: 0 0 var(--tt-space-3);
+}
+.tt-ts-sheet__table {
+	width: 100%;
+	min-width: 38rem;
+	border-collapse: collapse;
+}
+.tt-ts-sheet__table th,
+.tt-ts-sheet__table td {
+	height: 1.9rem;
+	padding: 0 var(--tt-space-2);
+	border: 1px solid var(--tt-border-strong);
+	text-align: left;
+	font-weight: var(--tt-fw-regular);
+}
+.tt-ts-sheet__table thead th {
+	background: var(--tt-surface-soft);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-ts-sheet__sub > *,
+.tt-ts-sheet__total > * {
+	background: var(--tt-surface-soft);
+}
+.tt-ts-sheet__table .tt-ts-sheet__sub th,
+.tt-ts-sheet__table .tt-ts-sheet__total th {
+	text-align: right;
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-ts-sheet[data-weeks="1"] [data-week2] {
+	display: none;
+}
+.tt-ts-sheet__signs {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: var(--tt-space-5);
+	margin-top: var(--tt-space-6);
+}
+.tt-ts-sheet__sign {
+	display: flex;
+	justify-content: space-between;
+	padding-top: var(--tt-space-1);
+	border-top: 1px solid var(--tt-ink);
+}
+.tt-ts-sheet__sign span:last-child {
+	min-width: 30%;
+	padding-left: var(--tt-space-2);
+	border-left: 1px solid var(--tt-ink);
+}
+@media print {
+	.tt-tool--template {
+		border: 0;
+		box-shadow: none;
+		padding: 0;
+	}
+	.tt-tool--template .tt-tool__title,
+	.tt-ts-controls {
+		display: none !important;
+	}
+	.tt-ts-preview {
+		padding: 0;
+		background: none;
+	}
+	html.tt-ts-printing body > :not(.tt-ts-sheet) {
+		display: none !important;
+	}
+	.tt-ts-sheet {
+		border: 0;
+		box-shadow: none;
+		padding: 0;
+		color: var(--tt-print-ink);
+		font-size: 10pt;
+	}
+	.tt-ts-sheet__table {
+		min-width: 0;
+	}
+	.tt-ts-sheet__table th,
+	.tt-ts-sheet__table td {
+		height: 26pt;
+		border-color: var(--tt-print-line-strong);
+	}
+	.tt-ts-sheet[data-weeks="2"] .tt-ts-sheet__table th,
+	.tt-ts-sheet[data-weeks="2"] .tt-ts-sheet__table td {
+		height: 20pt;
+	}
+}

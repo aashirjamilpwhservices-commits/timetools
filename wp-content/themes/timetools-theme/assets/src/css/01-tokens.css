@@ -1,0 +1,160 @@
+/* Design tokens — the ONLY place colours, type, spacing, radii, shadows and widths are set.
+   Change a value here and it changes everywhere. Documented in docs/design-system.md.
+   Brand accent: deep teal, approved by the owner at Checkpoint 2 (2026-12-16).
+   Only --tt-accent-* need to change for a different brand colour. */
+:root {
+	/* Colour tokens: every value is light-dark(LIGHT, DARK). The browser picks one from the
+	   element's color-scheme (set on <html> by data-theme, see the bottom of this file), so a
+	   colour is defined once for both modes. bin/build-assets.mjs adds a light-only fallback
+	   for browsers without light-dark(). Dark mode: softly darkened slate surfaces (never
+	   pure black), elevated surfaces slightly lighter instead of heavy shadows, accent
+	   lightened for dark backgrounds. All text pairs pass WCAG AA in both modes (≥4.5:1;
+	   control borders, focus rings and icons ≥3:1) — see docs/design-system.md. */
+
+	/* Neutrals */
+	--tt-ink: light-dark(#0f172a, #f1f5f9);           /* headings, strongest text */
+	--tt-text: light-dark(#1e293b, #dbe3ec);          /* body text */
+	--tt-text-muted: light-dark(#475569, #a9b5c4);    /* secondary text, labels */
+	--tt-text-subtle: light-dark(#5b6b80, #97a5b7);   /* metadata, placeholders (≥4.5:1) */
+	--tt-surface: light-dark(#ffffff, #0f1722);       /* page background */
+	--tt-surface-raised: light-dark(#ffffff, #172130); /* cards, tool panels, result panels */
+	--tt-surface-soft: light-dark(#f8fafc, #1d2838);  /* panels inside raised surfaces, hover */
+	--tt-surface-sunken: light-dark(#f1f5f9, #0b1119); /* code, wells, placeholders */
+	--tt-border: light-dark(#e2e8f0, #2a3748);        /* dividers, card edges (decorative) */
+	--tt-border-strong: light-dark(#cbd5e1, #3d4d63); /* stronger dividers (decorative) */
+	--tt-border-control: light-dark(#7c8799, #6b7a90); /* input/select/button edges: ≥3:1 */
+	--tt-inverse: light-dark(#0f172a, #e2e8f0);       /* inverted chips, skip link */
+	--tt-on-inverse: light-dark(#ffffff, #0f172a);
+	--tt-overlay: light-dark(rgb(15 23 42 / 0.5), rgb(0 0 0 / 0.6));
+
+	/* Accent (deep teal, approved). Text and buttons use 700: 5.5:1 on white (light) and
+	   12:1 on the dark page. 50–200 are tints for backgrounds; 600 is decoration and focus. */
+	--tt-accent-50: light-dark(#f0fdfa, #10302e);
+	--tt-accent-100: light-dark(#ccfbf1, #134e4a);
+	--tt-accent-200: light-dark(#99f6e4, #1f6f68);
+	--tt-accent-500: light-dark(#14b8a6, #2dd4bf);
+	--tt-accent-600: light-dark(#0d9488, #2dd4bf);
+	--tt-accent-700: light-dark(#0f766e, #5eead4);
+	--tt-accent-800: light-dark(#115e59, #99f6e4);
+	--tt-accent: var(--tt-accent-700);
+	--tt-accent-hover: var(--tt-accent-800);
+	--tt-on-accent: light-dark(#ffffff, #042f2e);
+
+	/* Status */
+	--tt-success: light-dark(#15803d, #86efac);
+	--tt-success-soft: light-dark(#f0fdf4, #12291b);
+	--tt-warning: light-dark(#a16207, #fcd34d);
+	--tt-warning-soft: light-dark(#fefce8, #2a2310);
+	--tt-danger: light-dark(#b91c1c, #fca5a5);
+	--tt-danger-soft: light-dark(#fef2f2, #2b1618);
+	--tt-info: light-dark(#1d4ed8, #93c5fd);
+	--tt-info-soft: light-dark(#eff6ff, #142238);
+
+	/* Shadow tints (dark mode leans on lighter surfaces, so its shadows stay soft) */
+	--tt-shadow-tint-1: light-dark(rgb(15 23 42 / 0.04), rgb(0 0 0 / 0.20));
+	--tt-shadow-tint-2: light-dark(rgb(15 23 42 / 0.06), rgb(0 0 0 / 0.25));
+	--tt-shadow-tint-3: light-dark(rgb(15 23 42 / 0.10), rgb(0 0 0 / 0.35));
+
+	/* Print and paper: always light (print-outs and the on-screen timesheet "paper"). */
+	--tt-print-ink: #000000;
+	--tt-print-paper: #ffffff;
+	--tt-print-line: #999999;
+	--tt-print-line-strong: #777777;
+	--tt-print-fill: #eeeeee;
+	--tt-print-fill-soft: #f4f4f4;
+	--tt-print-muted: #333333;
+
+	/* Browser chrome colour (meta theme-color), mirrors --tt-surface. */
+	--tt-chrome-light: #ffffff;
+	--tt-chrome-dark: #0f1722;
+
+	/* Typography */
+	--tt-font: "Poppins", "Poppins Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--tt-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	--tt-fw-regular: 400;
+	--tt-fw-medium: 500;
+	--tt-fw-semibold: 600;
+	--tt-fs-xs: 0.8125rem;   /* 13px helper text, metadata */
+	--tt-fs-sm: 0.875rem;    /* 14px labels, captions */
+	--tt-fs-base: 1rem;      /* 16px body */
+	--tt-fs-md: 1.125rem;    /* 18px lead */
+	--tt-fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* H3 */
+	--tt-fs-xl: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);    /* H2 */
+	--tt-fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);   /* H1 */
+	--tt-lh-tight: 1.25;
+	--tt-lh-snug: 1.4;
+	--tt-lh-body: 1.7;
+
+	/* Spacing scale (4px base) */
+	--tt-space-1: 0.25rem;
+	--tt-space-2: 0.5rem;
+	--tt-space-3: 0.75rem;
+	--tt-space-4: 1rem;
+	--tt-space-5: 1.5rem;
+	--tt-space-6: 2rem;
+	--tt-space-7: 3rem;
+	--tt-space-8: 4rem;
+
+	/* Widths */
+	--tt-width-prose: 44rem;   /* ~70 characters reading width */
+	--tt-width-content: 72rem; /* page container */
+	--tt-width-tool: 56rem;    /* tool pages: calculator column */
+	--tt-width-aside: 17rem;   /* sticky "On this page" sidebar */
+	--tt-gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+
+	/* Radii */
+	--tt-radius-sm: 6px;
+	--tt-radius-md: 10px;
+	--tt-radius-lg: 16px;
+	--tt-radius-pill: 999px;
+
+	/* Borders and shadows */
+	--tt-shadow-sm: 0 1px 2px var(--tt-shadow-tint-2);
+	--tt-shadow-md: 0 1px 2px var(--tt-shadow-tint-1), 0 4px 16px var(--tt-shadow-tint-2);
+	--tt-shadow-lg: 0 2px 4px var(--tt-shadow-tint-1), 0 12px 32px var(--tt-shadow-tint-3);
+
+	/* Focus ring */
+	--tt-focus: 0 0 0 3px var(--tt-surface), 0 0 0 5px var(--tt-accent-600);
+
+	/* Controls */
+	--tt-control-height: 2.75rem; /* 44px minimum touch target */
+	--tt-target: 3rem;            /* 48px: header icon buttons, mobile menu rows */
+	--tt-header-height: 4rem;
+	--tt-logo-height: 2.25rem; /* header and footer logo (36px) */
+
+	/* Motion (disabled entirely under prefers-reduced-motion) */
+	--tt-ease: cubic-bezier(0.2, 0, 0, 1);
+	--tt-duration: 160ms;       /* hover, focus, small state changes */
+	--tt-duration-page: 220ms;  /* page-to-page and light/dark cross-fade, menu, accordions */
+	--tt-duration-drawer: 240ms; /* mobile menu drawer slide */
+	--tt-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* Layers */
+	--tt-z-dropdown: 30;
+	--tt-z-drawer: 50;
+
+	/* Breakpoints (reference only — CSS custom properties cannot be used in media queries):
+	   sm 40rem/640px · md 48rem/768px · lg 64rem/1024px · xl 80rem/1280px */
+}
+
+/* Colour mode. With no data-theme (JavaScript off) the page follows the system setting.
+   The inline script in <head> sets data-theme before first paint: the saved choice, or the
+   system setting. color-scheme also switches native controls and scrollbars. */
+:root {
+	color-scheme: light dark;
+}
+:root[data-theme="light"],
+.tt-paper {
+	color-scheme: light;
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--tt-duration: 0ms;
+		--tt-duration-page: 0ms;
+		--tt-duration-drawer: 0ms;
+	}
+}

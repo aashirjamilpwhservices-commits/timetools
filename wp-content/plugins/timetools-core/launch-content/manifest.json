@@ -1,0 +1,321 @@
+{
+	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type. Tool entries (type timetools_tool) also carry their listing fields: group (a key of toolGroups), icon (Material Symbols name), card (one-line card description), popular and sort. After a plugin update, a tool entry that does not exist yet is created as a draft for review (includes/upgrade.php).",
+	"site": { "tagline": "Count your hours. Know your pay." },
+	"lastReviewed": "2026-12-17",
+	"entries": [
+		{
+			"type": "timetools_tool",
+			"slug": "time-card-calculator",
+			"file": "time-card-calculator.html",
+			"title": "Time Card Calculator",
+			"tool": "time-card-calculator",
+			"front": true,
+			"seo": {
+				"focus": "time card calculator",
+				"title": "Time Card Calculator with Lunch & Overtime",
+				"description": "Free time card calculator with lunch, overtime and split shifts. Add up weekly or biweekly hours, get decimal totals and print a timesheet. No sign-up."
+			},
+			"schema": "software",
+			"app": "Time Card Calculator",
+			"group": "work-hours",
+			"icon": "punch_clock",
+			"card": "Add up daily and weekly hours with lunch breaks, overtime and pay.",
+			"popular": true,
+			"sort": 10
+		},
+		{
+			"type": "timetools_tool",
+			"slug": "military-time-chart",
+			"file": "military-time-chart.html",
+			"title": "Military Time Chart",
+			"seo": {
+				"focus": "military time chart",
+				"title": "Military Time Chart 0000–2359 + Free Converter",
+				"description": "Military time chart for every hour from 0000 to 2359, with standard time, how each time is said, a free converter, and easy rules to convert by hand."
+			},
+			"schema": "software",
+			"app": "Military Time Converter",
+			"tool": "military-time-converter",
+			"group": "time-conversion",
+			"icon": "schedule",
+			"card": "Convert between 24-hour military time and AM/PM time.",
+			"popular": true,
+			"sort": 10
+		},
+		{
+			"type": "page",
+			"slug": "what-is-a-timesheet",
+			"file": "what-is-a-timesheet.html",
+			"title": "What Is a Timesheet?",
+			"excerpt": "A plain-English guide to timesheets: what they include, paper vs spreadsheet vs app, timesheet vs time card, and what US employers must record under the FLSA.",
+			"seo": {
+				"focus": "what is a timesheet",
+				"title": "What Is a Timesheet? Easy Guide to 3 Types",
+				"description": "What is a timesheet? Learn what one includes, the main types, how it differs from a time card, and what US employers must record under the FLSA."
+			},
+			"image": "what-is-a-timesheet",
+			"schema": "article"
+		},
+		{
+			"type": "timetools_tool",
+			"slug": "timesheet-template",
+			"file": "timesheet-template.html",
+			"title": "Timesheet Template",
+			"seo": {
+				"focus": "timesheet template",
+				"title": "Free Timesheet Template: 7-Day & 14-Day Sheets",
+				"description": "Free printable timesheet template in weekly and biweekly versions, with lunch columns and signature lines. Print it or save it as a PDF in seconds."
+			},
+			"schema": "software",
+			"app": "Timesheet Template Maker",
+			"tool": "timesheet-template",
+			"group": "templates",
+			"icon": "table_view",
+			"card": "Print a weekly or biweekly timesheet with signature lines.",
+			"popular": true,
+			"sort": 10
+		},
+		{
+			"type": "timetools_tool",
+			"slug": "time-to-decimal",
+			"file": "time-to-decimal.html",
+			"title": "Time to Decimal Converter",
+			"seo": {
+				"focus": "time to decimal",
+				"title": "Time to Decimal Converter + Minutes Chart",
+				"description": "Convert time to decimal hours for payroll in one step, or decimal hours back to minutes. Free converter with a full 1–60 minute chart and worked examples."
+			},
+			"schema": "software",
+			"app": "Time to Decimal Converter",
+			"tool": "time-to-decimal",
+			"group": "time-conversion",
+			"icon": "swap_horiz",
+			"card": "Turn hours and minutes into decimal hours for payroll, and back.",
+			"popular": true,
+			"sort": 20
+		},
+		{
+			"type": "timetools_tool",
+			"slug": "hours-from-now",
+			"file": "hours-from-now.html",
+			"title": "Hours From Now Calculator",
+			"seo": {
+				"focus": "hours from now",
+				"title": "Hours From Now Calculator: Time & Date",
+				"description": "See the exact time and date any number of hours from now or hours ago. Free calculator that crosses midnight and daylight saving, with a quick 1–72 hour table."
+			},
+			"schema": "software",
+			"app": "Hours From Now Calculator",
+			"tool": "hours-from-now",
+			"group": "time-conversion",
+			"icon": "update",
+			"card": "Find the clock time and date a number of hours from now or ago.",
+			"popular": false,
+			"sort": 30
+		},
+		{
+			"type": "timetools_tool",
+			"slug": "hours-calculator",
+			"file": "hours-calculator.html",
+			"title": "Hours Calculator",
+			"seo": {
+				"focus": "hours calculator",
+				"title": "Hours Calculator: Add & Subtract Time",
+				"description": "Free hours calculator to add and subtract hours and minutes. Get the total in h:mm, decimal hours and days, with step-by-step examples you can check by hand."
+			},
+			"schema": "software",
+			"app": "Hours Calculator",
+			"tool": "hours-calculator",
+			"group": "work-hours",
+			"icon": "more_time",
+			"card": "Add and subtract hours and minutes across up to 20 rows.",
+			"popular": false,
+			"sort": 20
+		},
+		{
+			"type": "page",
+			"slug": "blog",
+			"file": null,
+			"title": "Blog",
+			"excerpt": "Guides to hours, overtime, breaks and timesheets for US workers and small employers.",
+			"role": "posts_page",
+			"seo": {
+				"focus": "timesheet and overtime guides",
+				"title": "Timesheet and Overtime Guides for US Workers",
+				"description": "Plain-English timesheet and overtime guides for US workers and small employers: overtime pay, lunch break rules, decimal hours and how to fill in a time card."
+			}
+		},
+		{
+			"type": "post",
+			"slug": "how-to-calculate-overtime-pay",
+			"file": "how-to-calculate-overtime-pay.html",
+			"title": "How to Calculate Overtime Pay",
+			"category": "overtime-pay-rules",
+			"excerpt": "The federal 40-hour rule, why biweekly pay periods are counted week by week, California daily overtime and double time, and worked examples you can check.",
+			"image": "overtime-pay",
+			"seo": {
+				"focus": "how to calculate overtime pay",
+				"title": "How to Calculate Overtime Pay: 3 Easy Examples",
+				"description": "How to calculate overtime pay step by step: the federal 40-hour rule, biweekly pay periods, California daily overtime and double time, with examples."
+			},
+			"tags": [
+				"overtime",
+				"pay"
+			]
+		},
+		{
+			"type": "post",
+			"slug": "lunch-break-rules",
+			"file": "lunch-break-rules.html",
+			"title": "Lunch Break Rules at Work: What Federal Law Actually Says",
+			"category": "overtime-pay-rules",
+			"excerpt": "Federal law does not require a lunch break, but it does decide which breaks are paid. The 20-minute rule, state differences and how to deduct lunch correctly.",
+			"image": "lunch-break",
+			"seo": {
+				"focus": "lunch break rules",
+				"title": "Lunch Break Rules Made Easy: The 20-Minute Rule",
+				"description": "Lunch break rules explained: what federal law says, which breaks are paid, the 20-minute rule, how state rules differ, and how to deduct lunch correctly."
+			},
+			"tags": [
+				"breaks",
+				"overtime"
+			]
+		},
+		{
+			"type": "post",
+			"slug": "decimal-hours-explained",
+			"file": "decimal-hours-explained.html",
+			"title": "Decimal Hours Explained: Convert Minutes to Decimal Hours",
+			"category": "timesheet-help",
+			"excerpt": "Why payroll uses decimal hours, how to convert any number of minutes, a full 1–60 minute chart, worked pay examples and the 7.45 vs 7.75 mistake to avoid.",
+			"image": "decimal-hours",
+			"seo": {
+				"focus": "decimal hours",
+				"title": "Decimal Hours Made Easy: 1–60 Minute Chart",
+				"description": "Decimal hours explained: how to convert minutes to decimal hours, a full 1–60 minute chart, worked payroll examples, and the 7.45 vs 7.75 mistake."
+			},
+			"tags": [
+				"decimal hours",
+				"pay"
+			]
+		},
+		{
+			"type": "page",
+			"slug": "about-us",
+			"file": "about-us.html",
+			"title": "About Us",
+			"seo": {
+				"focus": "about us",
+				"title": "About Us: How We Keep 3 Free Tools Accurate",
+				"description": "About us: why this free time card calculator exists, the official US Department of Labor sources behind its rules, and how every figure is tested."
+			},
+			"schema": "none"
+		},
+		{
+			"type": "page",
+			"slug": "contact",
+			"file": "contact.html",
+			"title": "Contact",
+			"seo": {
+				"focus": "contact",
+				"title": "Contact Us: Quick, Free Help and Corrections",
+				"description": "Contact us with questions, corrections or suggestions about the time card calculator and guides. A real person reads every message and replies by email."
+			},
+			"schema": "none"
+		},
+		{
+			"type": "page",
+			"slug": "privacy-policy",
+			"file": "privacy-policy.html",
+			"title": "Privacy Policy",
+			"seo": {
+				"focus": "privacy policy",
+				"title": "Privacy Policy: Free Tools With 0 Trackers",
+				"description": "Privacy policy: calculator entries stay in your browser and are never sent to our server. No trackers or ad cookies. How contact messages are handled."
+			},
+			"schema": "none"
+		},
+		{
+			"type": "page",
+			"slug": "terms",
+			"file": "terms.html",
+			"title": "Terms of Use",
+			"seo": {
+				"focus": "terms",
+				"title": "Terms of Use: Free Estimates, Not Legal Advice",
+				"description": "Terms of use for the time card calculator and guides: results are estimates, not payroll or legal advice. Verify your pay with your employer and state."
+			},
+			"schema": "none"
+		}
+	],
+	"images": {
+		"overtime-pay": {
+			"alt": "How to calculate overtime pay: 40 regular hours at $20 plus 10 overtime hours at $30 equals $1,100 gross pay",
+			"title": "Overtime pay example",
+			"caption": "Overtime is paid at 1.5 times the regular rate for hours over 40 in a workweek."
+		},
+		"lunch-break": {
+			"alt": "Lunch break rules on a workday timeline: two short paid breaks and an unpaid 30-minute meal from 12:00 to 12:30",
+			"title": "Paid breaks and an unpaid meal period in a workday",
+			"caption": "Short breaks are paid work time; a bona fide meal period can be unpaid."
+		},
+		"decimal-hours": {
+			"alt": "Decimal hours example: 7 hours 45 minutes equals 7.75 hours, and 15, 30 and 45 minutes equal 0.25, 0.50 and 0.75",
+			"title": "Minutes to decimal hours",
+			"caption": "Divide minutes by 60 to get decimal hours."
+		},
+		"what-is-a-timesheet": {
+			"alt": "What is a timesheet: a weekly timesheet with in, lunch and out times adding up to a 40-hour week",
+			"title": "Example weekly timesheet",
+			"caption": "A simple weekly timesheet: start, lunch and end times with daily and weekly totals."
+		},
+		"military-time-clock": {
+			"alt": "Military time chart on a clock face: 1 to 12 on the inner ring and 13 to 23 and 00 on the outer ring, so 3 PM is 1500",
+			"title": "12-hour and 24-hour clock",
+			"caption": "Each afternoon hour on the outer ring is the inner-ring hour plus 12. Noon is 1200; midnight is 0000."
+		}
+	},
+	"categories": {
+		"guides": {
+			"name": "Guides",
+			"description": "Plain-English guides to time cards, timesheets and working hours for US workers and small employers.",
+			"seo": {
+				"title": "Guides to Time Cards, Hours and Timesheets",
+				"description": "Plain-English guides to time cards, timesheets and working hours for US workers and small employers, based on official US Department of Labor rules."
+			}
+		},
+		"overtime-pay-rules": {
+			"name": "Overtime & Pay Rules",
+			"description": "How overtime, breaks and pay work under federal law, with California rules where they differ.",
+			"seo": {
+				"title": "Overtime & Pay Rules: Guides for US Workers",
+				"description": "Overtime and pay rules explained: the federal 40-hour rule, California daily overtime, paid and unpaid breaks, with worked examples and official sources."
+			}
+		},
+		"timesheet-help": {
+			"name": "Timesheet Help",
+			"description": "Help with filling in, totaling and converting timesheet hours, including decimal hours.",
+			"seo": {
+				"title": "Timesheet Help: Hours, Decimals and Totals",
+				"description": "Timesheet help for US workers and small employers: convert minutes to decimal hours, total a week correctly and avoid the mistakes that change your pay."
+			}
+		}
+	},
+	"toolGroups": {
+		"work-hours": {
+			"name": "Work Hours",
+			"order": 10,
+			"description": "Calculators for the hours you work: daily and weekly totals, lunch breaks, overtime and pay estimates for time cards."
+		},
+		"time-conversion": {
+			"name": "Time Conversion",
+			"order": 20,
+			"description": "Converters for the ways time is written: 24-hour military time, AM/PM time, decimal hours and hours from now."
+		},
+		"templates": {
+			"name": "Templates",
+			"order": 30,
+			"description": "Printable templates for tracking time on paper, ready to fill in and sign."
+		}
+	}
+}

@@ -1,0 +1,15 @@
+/*
+Theme Name:        ClockMyPay Theme
+Description:       Lightweight, accessible theme for the time and hours calculator site. Presentation only: calculator logic lives in the ClockMyPay Core plugin.
+Version:           1.0.0
+Requires at least: 6.5
+Tested up to:      7.2
+Requires PHP:      8.0
+Author:            Site owner
+License:           GPL-2.0-or-later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       timetools-theme
+Update URI:        https://github.com/aashirjamilpwhservices-commits/timetools
+*/
+
+/* Styles live in assets/src/css (built to assets/css/main.min.css by bin/build-assets.mjs). */

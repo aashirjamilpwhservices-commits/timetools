@@ -1,0 +1,46 @@
+// Part 2: when a plugin update ships a tool the site does not have yet, its entry is created
+// automatically as a DRAFT (never published, never overwriting anything), and the admin
+// sees a notice with an edit link. Dev-only simulation: dev/mu-dev.php ?tt_dev_upgrade=…
+const { test, expect } = require('@playwright/test');
+
+test.describe.configure({ mode: 'serial' });
+
+test.afterAll(async ({ request }) => {
+	const r = await request.get('/?tt_dev_upgrade=restore');
+	expect((await r.json()).restored).toBe(true);
+	expect((await request.get('/hours-from-now/')).status()).toBe(200);
+});
+
+test('an update creates the missing tool as a draft and keeps owner edits', async ({ page, request }) => {
+	const res = await (await request.get('/?tt_dev_upgrade=run')).json();
+	expect(res.new_status).toBe('draft');
+	expect(res.new_tool_key).toBe('hours-from-now');
+	expect(res.new_group).toEqual(['time-conversion']);
+	expect(res.drafts).toContain(res.new_id);
+	expect(res.military).toBe('Military Time Chart (owner edit)'); // not overwritten
+	expect(res.tool_count).toBe(5); // the draft is not published
+
+	// Visitors never see the draft, and navigation leaves it out.
+	expect((await request.get('/hours-from-now/')).status()).toBe(404);
+	await page.setViewportSize({ width: 1280, height: 900 });
+	await page.goto('/blog/');
+	await expect(page.locator('#tt-tools-menu a')).toHaveCount(5);
+	await expect(page.locator('#tt-tools-menu a[href$="/hours-from-now/"]')).toHaveCount(0);
+
+	// Running the upgrade again creates nothing new.
+	const again = await (await request.get('/?tt_dev_upgrade=rerun')).json();
+	expect(again.copies).toBe(1);
+
+	// The admin sees a notice linking to the draft.
+	await page.goto('/wp-login.php');
+	if (await page.locator('#user_login').isVisible()) {
+		await page.fill('#user_login', 'admin');
+		await page.fill('#user_pass', 'password');
+		await page.click('#wp-submit');
+		await page.waitForURL(/wp-admin/);
+	}
+	await page.goto('/wp-admin/');
+	const notice = page.locator('.notice', { hasText: 'New tools are ready for review' });
+	await expect(notice).toBeVisible();
+	await expect(notice.locator('a')).toHaveAttribute('href', new RegExp(`post=${res.new_id}&action=edit`));
+});

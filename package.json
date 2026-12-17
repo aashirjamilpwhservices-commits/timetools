@@ -1,0 +1,26 @@
+{
+	"name": "timetools",
+	"private": true,
+	"description": "Development tooling for the timetools WordPress theme and plugin. Dev-only: never shipped in release ZIPs.",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=22.21"
+	},
+	"scripts": {
+		"test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
+		"lint:php": "bash bin/php-lint.sh",
+		"playground": "bash bin/playground.sh",
+		"test:e2e": "playwright test --trace off",
+		"test": "npm run test:unit && npm run lint:php && npm run lint:phpcs",
+		"lint:phpcs": "vendor/bin/phpcs",
+		"build": "node bin/build-assets.mjs",
+		"test:update": "playwright test -c playwright.update.config.js"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.10.2",
+		"@fontsource/poppins": "^5.3.1",
+		"@material-symbols/svg-400": "^0.51.0",
+		"@playwright/test": "1.63.0",
+		"@wp-playground/cli": "3.1.71"
+	}
+}

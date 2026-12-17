@@ -1,0 +1,33 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "timetools dev site",
+		"description": "Development-only WordPress for the timetools theme and plugin. Never shipped in release ZIPs.",
+		"author": "timetools"
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "seo-by-rank-math"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; require '/wordpress/wp-content/timetools-dev/setup-site.php';"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; /* Second request: Rank Math modules (sitemap) are now loaded, so their rewrite rules are included. */ flush_rewrite_rules( false );"
+		}
+	]
+}
