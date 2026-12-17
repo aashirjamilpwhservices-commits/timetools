@@ -19,6 +19,22 @@ function copy() {
 			filter: (s) => !['launch-content', 'assets', 'tools'].includes(path.relative(path.join(ROOT, d), s).split(path.sep)[0]),
 		});
 	}
+	// A fixed starting point, whatever the real versions are: both packages at 0.1.0 with one
+	// unreleased changelog entry (as before a release).
+	const fix = (rel, re, to) => {
+		const f = path.join(dir, rel);
+		writeFileSync(f, readFileSync(f, 'utf8').replace(re, to));
+	};
+	const theme = 'wp-content/themes/timetools-theme/';
+	const plugin = 'wp-content/plugins/timetools-core/';
+	fix(theme + 'style.css', /^(Version:\s*)\S+$/m, '$10.1.0');
+	fix(theme + 'functions.php', /(define\( 'TIMETOOLS_THEME_VERSION', ')[^']+/, '$10.1.0');
+	fix(plugin + 'timetools-core.php', /^( \* Version:\s*)\S+$/m, '$10.1.0');
+	fix(plugin + 'timetools-core.php', /(define\( 'TIMETOOLS_CORE_VERSION', ')[^']+/, '$10.1.0');
+	fix(plugin + 'readme.txt', /^(Stable tag:\s*)\S+$/m, '$10.1.0');
+	for (const log of [theme + 'CHANGELOG.md', plugin + 'CHANGELOG.md']) {
+		fix(log, /^## \[Unreleased\]\s*$/m, '## [Unreleased]\n\n### Added\n- Fixture entry.\n');
+	}
 	return dir;
 }
 const run = (dir, ...args) => spawnSync('node', [SCRIPT, ...args], { env: { ...process.env, TIMETOOLS_ROOT: dir }, encoding: 'utf8' });
@@ -81,9 +97,14 @@ test('check fails when a version spot disagrees', () => {
 });
 
 test('an unbumped version is not treated as released', () => {
-	const info = JSON.parse(run(ROOT, 'info', 'theme').stdout);
-	assert.equal(info.tag, `theme-v${info.version}`);
-	assert.equal(info.released, false);
+	const dir = copy();
+	try {
+		const info = JSON.parse(run(dir, 'info', 'theme').stdout);
+		assert.equal(info.tag, `theme-v${info.version}`);
+		assert.equal(info.released, false);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
 });
 
 test('release ZIP has the slug as its top folder and no dev files', () => {
