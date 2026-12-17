@@ -104,3 +104,55 @@ add_action(
 	},
 	20
 );
+
+/*
+ * Dev only: simulates a plugin update that ships a new tool (Part 2 test).
+ * ?tt_dev_upgrade=run   deletes the Hours From Now entry (so the manifest has a tool the
+ *                       site lacks), edits the Military Time Chart title (an owner edit that
+ *                       must survive), sets the stored plugin version back, then runs the
+ *                       upgrade routine. Prints JSON.
+ * ?tt_dev_upgrade=restore reinstalls the launch content (update mode), as on dev start.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( ! isset( $_GET['tt_dev_upgrade'] ) || ! function_exists( 'timetools_core_maybe_upgrade' ) ) { // phpcs:ignore
+			return;
+		}
+		$mode = sanitize_key( wp_unslash( $_GET['tt_dev_upgrade'] ) ); // phpcs:ignore
+		if ( 'restore' === $mode ) {
+			timetools_core_install_launch_content( 'update' );
+			delete_option( 'timetools_core_new_tool_drafts' );
+			wp_send_json( array( 'restored' => true ) );
+		}
+		$old = get_page_by_path( 'hours-from-now', OBJECT, 'timetools_tool' );
+		if ( 'rerun' === $mode ) {
+			update_option( 'timetools_core_version', '0.0.1', false );
+			timetools_core_maybe_upgrade();
+			global $wpdb;
+			$copies = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'timetools_tool' AND post_status <> 'trash' AND post_name LIKE 'hours-from-now%'" ); // phpcs:ignore
+			wp_send_json( array( 'copies' => $copies ) );
+		}
+		if ( $old ) {
+			wp_delete_post( $old->ID, true );
+		}
+		$mil = get_page_by_path( 'military-time-chart', OBJECT, 'timetools_tool' );
+		wp_update_post( array( 'ID' => $mil->ID, 'post_title' => 'Military Time Chart (owner edit)' ) );
+		update_option( 'timetools_core_version', '0.0.1', false );
+		timetools_core_maybe_upgrade();
+		$new = get_page_by_path( 'hours-from-now', OBJECT, 'timetools_tool' );
+		wp_send_json(
+			array(
+				'version'      => get_option( 'timetools_core_version' ),
+				'drafts'       => array_map( 'intval', (array) get_option( 'timetools_core_new_tool_drafts', array() ) ),
+				'new_id'       => $new ? (int) $new->ID : 0,
+				'new_status'   => $new ? $new->post_status : '',
+				'new_tool_key' => $new ? get_post_meta( $new->ID, '_timetools_tool_key', true ) : '',
+				'new_group'    => $new ? wp_list_pluck( (array) get_the_terms( $new, 'timetools_tool_group' ), 'slug' ) : array(),
+				'military'     => get_the_title( $mil->ID ),
+				'tool_count'   => (int) wp_count_posts( 'timetools_tool' )->publish,
+			)
+		);
+	},
+	20
+);
