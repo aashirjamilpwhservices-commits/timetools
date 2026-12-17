@@ -122,7 +122,8 @@
 
 	/* Motion (disabled entirely under prefers-reduced-motion) */
 	--tt-ease: cubic-bezier(0.2, 0, 0, 1);
-	--tt-duration: 160ms;
+	--tt-duration: 160ms;       /* hover, focus, small state changes */
+	--tt-duration-page: 220ms;  /* page-to-page and light/dark cross-fade, menu, accordions */
 
 	/* Breakpoints (reference only — CSS custom properties cannot be used in media queries):
 	   sm 40rem/640px · md 48rem/768px · lg 64rem/1024px · xl 80rem/1280px */
@@ -145,5 +146,6 @@
 @media (prefers-reduced-motion: reduce) {
 	:root {
 		--tt-duration: 0ms;
+		--tt-duration-page: 0ms;
 	}
 }

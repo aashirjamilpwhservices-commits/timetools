@@ -101,3 +101,26 @@ colours, font sizes and spacing so content stays consistent with the design syst
 | `navigation.min.js` (all pages, deferred) | ~1 KB |
 | Poppins 400 + 600 (preloaded) | 8 KB each; 500 loads only when used |
 | Core block CSS, global styles, emoji script | removed |
+
+## Motion and smooth navigation
+
+Every movement is a short fade or ease and **none runs under `prefers-reduced-motion: reduce`**
+(both duration tokens become `0ms`, and the page and scroll effects are switched off).
+
+| Token | Value | Used for |
+|---|---|---|
+| `--tt-duration` | 160ms | Hover, focus, small state changes (buttons, fields, links, chevrons) |
+| `--tt-duration-page` | 220ms | Page-to-page cross-fade, light/dark switch, mobile menu, accordions |
+
+- **Light/dark switch:** one cross-fade of the whole page (`document.startViewTransition` in
+  `navigation.js`). While it runs, `html.tt-theme-switching` pauses element transitions so no
+  button or field lags behind the page. Without the API, or with reduced motion: instant.
+- **Between pages:** cross-document View Transitions (`@view-transition { navigation: auto; }`,
+  same-origin links only). The header has its own layer (`view-transition-name: tt-header`), so
+  it stays steady while the content fades. Browsers without support load normally.
+- **In-page links** ("On this page", FAQ links, error links): `scroll-behavior: smooth`.
+- **Mobile menu:** fades and drops 6px into place (`tt-menu-in`).
+- **Disclosure boxes** (FAQ, TOC, "More options"): height eases open and closed where
+  `interpolate-size` is supported; elsewhere they open instantly.
+- **No skeleton or shimmer loaders:** all content is in the HTML on arrival, so there is no
+  loading state to cover. Card images keep their 16:9 space on a soft background while loading.

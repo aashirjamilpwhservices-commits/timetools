@@ -260,3 +260,11 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
   columns so clock-in and clock-out stay on one row. The TOC exists twice in the HTML; CSS shows only one, so screen
   readers meet one. Also fixed: the header wrapped onto two rows at 1024–1100px after the
   theme toggle was added.
+
+## 2026-12-17 — Smooth transitions (owner)
+- Owner: smoothness matters for every kind of navigation, above all switching modes.
+- Used the browser's View Transitions for the light/dark switch (one 220ms cross-fade, hover
+  fades paused meanwhile) and for page-to-page links (CSS only, no script, no router). Smooth
+  in-page scrolling, menu fade, accordion height ease. All off under reduced motion; browsers
+  without support behave as before. No shimmer/skeleton loaders: content is server-rendered,
+  so a fake loading state would only make pages feel slower.

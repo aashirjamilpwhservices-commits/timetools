@@ -802,3 +802,19 @@
 .tt-contact .tt-callout {
 	margin-bottom: var(--tt-space-5);
 }
+
+/* Disclosure boxes (FAQ, table of contents, "More options"): open and close with a short
+   height ease where the browser supports it; elsewhere they open instantly. */
+@supports (interpolate-size: allow-keywords) {
+	:root {
+		interpolate-size: allow-keywords;
+	}
+	details::details-content {
+		block-size: 0;
+		overflow-y: clip;
+		transition: block-size var(--tt-duration-page) var(--tt-ease), content-visibility var(--tt-duration-page) allow-discrete;
+	}
+	details[open]::details-content {
+		block-size: auto;
+	}
+}

@@ -156,3 +156,78 @@ test('the on-screen timesheet "paper" stays light in dark mode', async ({ page }
 	});
 	expect(sheet).toEqual(['rgb(255, 255, 255)', 'rgb(15, 23, 42)']);
 });
+
+// Smoothness: one cross-fade for the whole page when switching mode and between pages,
+// hover fades paused during the switch, and no motion at all under reduced motion.
+test.describe('smooth transitions', () => {
+	test('mode switch runs one view transition and pauses element fades', async ({ page }) => {
+		await page.goto('/military-time-chart/');
+		const result = await page.evaluate(async () => {
+			const root = document.documentElement;
+			let used = false;
+			let pausedDuring = false;
+			const orig = document.startViewTransition.bind(document);
+			document.startViewTransition = (cb) => {
+				used = true;
+				pausedDuring = root.classList.contains('tt-theme-switching');
+				return orig(cb);
+			};
+			const before = root.dataset.theme;
+			document.querySelector('[data-theme-toggle]').click();
+			await new Promise((r) => setTimeout(r, 600));
+			return { used, pausedDuring, before, after: root.dataset.theme, stillPaused: root.classList.contains('tt-theme-switching') };
+		});
+		expect(result.used).toBe(true);
+		expect(result.pausedDuring).toBe(true);
+		expect(result.after).not.toBe(result.before);
+		expect(result.stillPaused).toBe(false);
+	});
+
+	test('pages cross-fade and anchors scroll smoothly; reduced motion turns both off', async ({ page }) => {
+		await page.goto('/military-time-chart/');
+		const css = () => page.evaluate(() => ({
+			scroll: getComputedStyle(document.documentElement).scrollBehavior,
+			rule: [...document.styleSheets].some((sh) => { try { return [...sh.cssRules].some((r) => r.cssText.includes('@view-transition') || (r.cssRules && [...r.cssRules].some((c) => c.cssText.includes('@view-transition')))); } catch (e) { return false; } }),
+			mq: matchMedia('(prefers-reduced-motion: no-preference)').matches,
+		}));
+		const normal = await css();
+		expect(normal.rule).toBe(true);
+		expect(normal.scroll).toBe('smooth');
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		const reduced = await css();
+		expect(reduced.mq).toBe(false);
+		expect(reduced.scroll).toBe('auto');
+	});
+
+	test('reduced motion: mode switch is instant, with no view transition', async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.goto('/');
+		const used = await page.evaluate(() => {
+			let u = false;
+			document.startViewTransition = () => { u = true; };
+			document.querySelector('[data-theme-toggle]').click();
+			return u;
+		});
+		expect(used).toBe(false);
+	});
+
+	test('switching mode and navigating cause no layout shift or console errors', async ({ page }) => {
+		const errors = [];
+		page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+		page.on('pageerror', (e) => errors.push(String(e)));
+		await page.goto('/');
+		await page.evaluate(() => {
+			window.__cls = 0;
+			new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+		});
+		await page.locator('[data-theme-toggle]').click();
+		await page.waitForTimeout(500);
+		await page.locator('[data-theme-toggle]').click();
+		await page.waitForTimeout(500);
+		expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.01);
+		await page.locator('.tt-header a[href*="military-time-chart"]').first().click();
+		await expect(page).toHaveURL(/military-time-chart/);
+		await page.waitForTimeout(400);
+		expect(errors).toEqual([]);
+	});
+});

@@ -179,10 +179,11 @@ test('table of contents links land on their headings', async ({ page }) => {
 	for (const i of [0, n - 1]) {
 		const href = await links.nth(i).getAttribute('href');
 		await links.nth(i).click();
+		// In-page links scroll smoothly: wait for the heading to settle near the top.
+		await expect.poll(async () => (await page.locator(href).boundingBox()).y, { message: href }).toBeLessThan(200);
 		const box = await page.locator(href).boundingBox();
 		expect(box.y, href).toBeGreaterThanOrEqual(0);
-		expect(box.y, href).toBeLessThan(200);
-		await page.evaluate(() => scrollTo(0, 0));
+		await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
 		await page.locator('.tt-toc summary, .tt-toc__toggle').first().isVisible().catch(() => false);
 	}
 });

@@ -75,6 +75,30 @@
 		}
 		label();
 	}
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+	/* Switch with one soft cross-fade of the whole page (View Transitions), so every colour
+	   changes together. Element hover fades are paused meanwhile so nothing lags behind.
+	   Reduced motion, or a browser without the API: an instant switch. */
+	function switchTo(mode) {
+		if (reduce.matches || typeof document.startViewTransition !== 'function') {
+			root.classList.add('tt-theme-switching');
+			apply(mode, true);
+			window.requestAnimationFrame(function () {
+				window.requestAnimationFrame(function () {
+					root.classList.remove('tt-theme-switching');
+				});
+			});
+			return;
+		}
+		root.classList.add('tt-theme-switching');
+		var t = document.startViewTransition(function () {
+			apply(mode, true);
+		});
+		t.finished.then(done, done);
+		function done() {
+			root.classList.remove('tt-theme-switching');
+		}
+	}
 	Array.prototype.forEach.call(buttons, function (b) {
 		b.addEventListener('click', function () {
 			var next = current() === 'dark' ? 'light' : 'dark';
@@ -83,7 +107,7 @@
 			} catch (e) {
 				// Storage blocked: the choice lasts for this page only.
 			}
-			apply(next, true);
+			switchTo(next);
 		});
 	});
 	media.addEventListener('change', function (e) {

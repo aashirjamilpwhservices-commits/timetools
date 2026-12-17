@@ -9,6 +9,40 @@ html {
 	text-size-adjust: 100%;
 	scroll-padding-top: var(--tt-space-5);
 }
+
+/*
+ * Motion. All of it is a short fade or ease, and none of it runs under reduced motion.
+ * - Links to other pages cross-fade (cross-document View Transitions; browsers without
+ *   support load the page normally). The header keeps its own layer so it stays steady.
+ * - The light/dark toggle uses the same cross-fade (navigation.js), with hover fades paused
+ *   meanwhile so every colour changes together.
+ * - "On this page" and other in-page links scroll smoothly.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: var(--tt-duration-page);
+	animation-timing-function: var(--tt-ease);
+}
+::view-transition-group(root),
+::view-transition-group(tt-header) {
+	animation-duration: var(--tt-duration-page);
+}
+.tt-header {
+	view-transition-name: tt-header;
+}
+.tt-theme-switching *,
+.tt-theme-switching *::before,
+.tt-theme-switching *::after {
+	transition: none !important;
+}
 body {
 	margin: 0;
 	font-family: var(--tt-font);
