@@ -2,8 +2,8 @@
 /**
  * Standard page (guides, template page, About, Contact, legal pages).
  *
- * Layout: a centred reading column; on wide screens, pages with a table of contents get a
- * sticky "On this page" sidebar next to the content.
+ * Layout: one centred reading column (no sidebar). Headings keep their anchor IDs
+ * (inc/anchors.php), so links such as /page/#section keep working.
  *
  * @package timetools-theme
  */
@@ -19,9 +19,8 @@ while ( have_posts() ) :
 	?>
 	<?php
 	$timetools_content = timetools_get_rendered_content();
-	$timetools_aside   = timetools_toc_aside();
 	?>
-	<div class="tt-container tt-layout<?php echo $timetools_aside ? ' tt-layout--toc' : ''; ?>">
+	<div class="tt-container tt-layout">
 		<div class="tt-layout__main">
 			<?php timetools_breadcrumbs(); ?>
 			<article <?php post_class(); ?>>
@@ -34,7 +33,6 @@ while ( have_posts() ) :
 				</div>
 			</article>
 		</div>
-		<?php echo $timetools_aside; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_* in timetools_toc_list(). ?>
 	</div>
 	<?php
 endwhile;

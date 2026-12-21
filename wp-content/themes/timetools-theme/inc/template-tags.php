@@ -193,7 +193,7 @@ function timetools_related_posts() {
 	if ( ! $related->have_posts() ) {
 		return;
 	}
-	echo '<section class="tt-related" aria-labelledby="tt-related-title"><h2 class="tt-related__title tt-no-toc" id="tt-related-title">' . esc_html__( 'Related articles', 'timetools-theme' ) . '</h2><div class="tt-grid">';
+	echo '<section class="tt-related" aria-labelledby="tt-related-title"><h2 class="tt-related__title tt-no-anchor" id="tt-related-title">' . esc_html__( 'Related articles', 'timetools-theme' ) . '</h2><div class="tt-grid">';
 	foreach ( $related->posts as $r ) {
 		timetools_card( $r, '', 'h3' );
 	}

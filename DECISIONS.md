@@ -59,7 +59,7 @@ decision that can be revisited.
 - **FAQs**: Rank Math's free FAQ block is the single source (visible content + FAQPage
   schema). The theme re-renders its markup as the shared `<details>` accordion via
   `render_block`; if Rank Math's markup ever changes, the block is left as-is.
-- **TOC**: automatic, server-side, on singular pages/posts/tools with ≥3 H2s.
+- **TOC**: removed 2026-12-17 (see below). Headings keep automatic anchor IDs.
 - **Ad slots** reserve space only when the `timetools_ads_enabled` filter is on (switched
   on in the same release as ad code). Empty boxes never show before then; no shift after.
 - **Mobile nav**: in-flow panel below the header (not an overlay), so no focus trap or
@@ -181,8 +181,9 @@ decision that can be revisited.
   the theme's one-line script and WordPress's speculation rules are allowed by hash. Styles
   allow inline (WordPress core prints inline styles). No CSP for logged-in users. Analytics
   added later need their hosts added via the `timetools_csp_directives` filter.
-- **Rank Math TOC check**: the theme's automatic TOC is declared to Rank Math. The homepage
-  tool entry gets the same test exclusions Rank Math applies to a static homepage.
+- **Rank Math TOC check**: no longer declared (the site has no TOC since 2026-12-17), so Rank
+  Math may suggest one; it is only a suggestion. The homepage tool entry keeps the same test
+  exclusions Rank Math applies to a static homepage.
 - **Dev site name** is "ClockMyPay" with the tagline "Count your hours. Know your pay." (the brand, 2026-12-17).
 
 ### Rank Math score target removed (owner decision, 2026-12-16)
@@ -308,3 +309,25 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
 - WordPress blocks SVG uploads, so docs recommend transparent PNG ≥ 600 px for owner logos.
 - No author name was given: bylines never show a login name ("admin"); until the owner sets a
   public display name, the Site Title is shown. Owner asked for the name.
+
+## 2026-12-17 — No table of contents; tool first (owner)
+- "On this page" is removed everywhere with its sidebar column, script-free markup, styles,
+  icon and the Rank Math TOC hook. Every page is one centred column; text stays at 44rem,
+  the tool (and tool sections, Related tools) may be 56rem from 1024px. The earlier
+  wide-screen sidebar decision is replaced.
+- Heading IDs come from `inc/anchors.php` with the same algorithm as before, so every
+  existing `#anchor` (e.g. `/#minutes-to-decimal-hours`) still works; tested.
+- Tool pages: breadcrumbs → H1 → byline → tool, through the shared template
+  (`timetools_core_the_tool_first()` in the plugin). The summary boxes above the tools were
+  removed. Kept points moved into the content below: a "How to use the …" H2 on Hours
+  Calculator, Hours From Now and Time to Decimal; on the Time Card Calculator the summary
+  opens the how-to section and the h:mm/decimal and copy-to-spreadsheet points join "Why
+  use this time card calculator". Repeated points (works offline, nothing saved, printing)
+  were dropped where the page already says them. FAQs unchanged, so FAQ schema still
+  matches the visible FAQs.
+- Live sites: the plugin update replaces the content of tool pages the owner never edited
+  (content hash, or for 1.0.0 installs, never modified since import). Edited tool pages are
+  left exactly as they are and listed once in an admin notice.
+- Class `tt-no-toc` is now `tt-no-anchor` (headings without an anchor); the old name is still
+  honoured in existing content.
+

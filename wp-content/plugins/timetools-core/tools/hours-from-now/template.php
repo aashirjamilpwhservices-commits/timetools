@@ -30,7 +30,7 @@ $timetools_hfn_i18n = array(
 );
 ?>
 <section class="tt-tool tt-tool--hfn" id="calculator" aria-labelledby="tt-hfn-title" data-tt-hfn data-i18n="<?php echo esc_attr( wp_json_encode( $timetools_hfn_i18n ) ); ?>">
-	<h2 class="tt-tool__title tt-no-toc" id="tt-hfn-title"><?php esc_html_e( 'Hours from now calculator', 'timetools-core' ); ?></h2>
+	<h2 class="tt-tool__title tt-no-anchor" id="tt-hfn-title"><?php esc_html_e( 'Hours from now calculator', 'timetools-core' ); ?></h2>
 	<form class="tt-convert" novalidate>
 		<div class="tt-convert__panel">
 			<div class="tt-convert__fields tt-convert__fields--row">

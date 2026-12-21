@@ -2,11 +2,11 @@
 /**
  * Shared single-tool template (used by every tool entry, including the homepage tool).
  *
- * Layout: breadcrumb (not on the homepage) → H1 → byline → content. The content holds the
- * short what/how/included block, the tool's shortcode, then the guide, examples and FAQs.
- * The calculator itself is rendered by the timetools-core plugin. On wide screens a sticky
- * "On this page" sidebar sits next to the content. Below the tool: Popular tools (homepage
- * tool) or Related tools and Related guides (every other tool).
+ * Tool first, on every tool: breadcrumb (not on the homepage) → H1 → byline → the tool →
+ * the guide, examples and FAQs (reading width) → Popular tools (homepage tool) or Related
+ * tools and Related guides (every other tool). Nothing goes between the byline and the
+ * tool: the content starts with the tool's shortcode (if it does not, the tool is put
+ * first anyway). The calculator itself is rendered by the timetools-core plugin.
  *
  * @package timetools-theme
  */
@@ -22,9 +22,8 @@ while ( have_posts() ) :
 	?>
 	<?php
 	$timetools_content = timetools_get_rendered_content();
-	$timetools_aside   = timetools_toc_aside();
 	?>
-	<div class="tt-container tt-tool-page tt-layout<?php echo $timetools_aside ? ' tt-layout--toc' : ''; ?>">
+	<div class="tt-container tt-tool-page tt-layout">
 		<div class="tt-layout__main">
 			<?php timetools_breadcrumbs(); ?>
 			<article <?php post_class(); ?>>
@@ -38,7 +37,6 @@ while ( have_posts() ) :
 			</article>
 			<?php timetools_tool_page_extras(); ?>
 		</div>
-		<?php echo $timetools_aside; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_* in timetools_toc_list(). ?>
 	</div>
 	<?php
 endwhile;

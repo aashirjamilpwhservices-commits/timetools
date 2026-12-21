@@ -284,19 +284,6 @@
 	}
 }
 
-/* 64–80rem: the page shows the "On this page" sidebar, so the tool column is narrower.
-   Slimmer day and break columns keep clock-in and clock-out on one row. */
-@media (min-width: 64rem) and (max-width: 79.99rem) {
-	.tt-tc-day {
-		grid-template-columns: 6rem minmax(0, 1fr) 8.25rem;
-		column-gap: var(--tt-space-3);
-	}
-	.tt-tc--punches .tt-tc-day,
-	.tt-tc-day:has(.tt-tc-day__lunch:not([hidden])) {
-		grid-template-columns: 6rem minmax(0, 1fr);
-	}
-}
-
 /* Results */
 .tt-tc-result {
 	margin-bottom: var(--tt-space-4);

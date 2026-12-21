@@ -20,7 +20,7 @@ require_once TIMETOOLS_THEME_DIR . '/inc/template-tags.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/brand.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/navigation.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/tools.php';
-require_once TIMETOOLS_THEME_DIR . '/inc/toc.php';
+require_once TIMETOOLS_THEME_DIR . '/inc/anchors.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/faq.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/tables.php';
 require_once TIMETOOLS_THEME_DIR . '/inc/class-timetools-theme-updater.php';

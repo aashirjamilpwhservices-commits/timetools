@@ -2,9 +2,10 @@
 /**
  * Tool rendering: shortcodes and the helper the theme's single-tool template calls.
  *
- * Editors place a tool's shortcode where the calculator should appear in the entry's
- * content (the short "what / how / included" block goes above it, the guide, examples and
- * FAQs below it). If the shortcode is missing, the theme prints the tool before the content.
+ * Tool first: on a tool entry the theme prints the tool straight after the H1 and byline,
+ * before the content (the guide, examples and FAQs). The tool's shortcode may still be in the
+ * content (launch content starts with it); it then prints nothing, because a tool renders once
+ * per page. The shortcodes also work in ordinary posts and pages.
  *
  * @package timetools-core
  */
@@ -83,15 +84,23 @@ function timetools_core_register_shortcodes() {
 add_action( 'init', 'timetools_core_register_shortcodes', 20 );
 
 /**
- * Prints the linked tool for a tool entry when its content has no shortcode.
- * Called by the theme's single-tool template.
+ * Prints the linked tool for a tool entry, first, before its content. Called by the theme's
+ * single-tool template, so every tool follows the "tool first" rule whatever the content says.
+ *
+ * @param int|WP_Post|null $post Post.
+ */
+function timetools_core_the_tool_first( $post = null ) {
+	$key = timetools_core_get_post_tool_key( get_post( $post ) );
+	if ( $key ) {
+		echo timetools_core_render_tool( $key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped inside the tool template.
+	}
+}
+
+/**
+ * Former name, kept for themes that still call it (1.0.0): now also prints the tool first.
  *
  * @param int|WP_Post|null $post Post.
  */
 function timetools_core_the_tool_if_missing( $post = null ) {
-	$post = get_post( $post );
-	$key  = timetools_core_get_post_tool_key( $post );
-	if ( $key && ! timetools_core_content_has_tool( $post->post_content, $key ) ) {
-		echo timetools_core_render_tool( $key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Template output is escaped inside the tool template.
-	}
+	timetools_core_the_tool_first( $post );
 }

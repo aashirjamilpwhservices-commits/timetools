@@ -4,6 +4,12 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- Tool pages show the tool straight after the title and byline (breadcrumbs → H1 → byline → tool); it is on the first screen on laptops and desktops and right below the byline on phones.
+- Every page is one centred column; text keeps a comfortable reading width, the tool may be wider from 1024px.
+### Removed
+- The "On this page" table of contents and its sidebar on every page, with their styles and icon. Headings keep the same anchor IDs, so existing links such as `/#minutes-to-decimal-hours` still work.
+- Styles for the old summary boxes above tools.
 
 ## [1.0.0] - 2026-12-17
 ### Added

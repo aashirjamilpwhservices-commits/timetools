@@ -54,19 +54,6 @@ function timetools_core_sitemap_blog_url( $output, $url ) {
 add_filter( 'rank_math/sitemap/url', 'timetools_core_sitemap_blog_url', 10, 2 );
 
 /**
- * Content pages get an automatic table of contents from the theme (shared TOC component), so
- * tell Rank Math's "Table of Contents" check that one is in use.
- *
- * @param array $plugins Plugin file => name.
- * @return array
- */
-function timetools_core_rank_math_toc( $plugins ) {
-	$plugins[ plugin_basename( TIMETOOLS_CORE_FILE ) ] = __( 'ClockMyPay (automatic table of contents)', 'timetools-core' );
-	return $plugins;
-}
-add_filter( 'rank_math/researches/toc_plugins', 'timetools_core_rank_math_toc' );
-
-/**
  * The homepage tool entry is the site's homepage, but it is a tool entry rather than a
  * WordPress "front page" page, so Rank Math does not know. Apply the same test exclusions Rank
  * Math uses for a static homepage (URL tests, external links, title extras).

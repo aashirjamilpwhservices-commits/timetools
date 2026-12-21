@@ -349,93 +349,6 @@
 	color: var(--tt-text);
 }
 
-/* Table of contents */
-.tt-toc {
-	margin: var(--tt-space-5) 0 var(--tt-space-6);
-	border: 1px solid var(--tt-border);
-	border-radius: var(--tt-radius-md);
-	background: var(--tt-surface-soft);
-}
-.tt-toc > summary {
-	display: flex;
-	align-items: center;
-	gap: var(--tt-space-2);
-	min-height: var(--tt-control-height);
-	padding: var(--tt-space-2) var(--tt-space-4);
-	font-size: var(--tt-fs-sm);
-	font-weight: var(--tt-fw-semibold);
-	color: var(--tt-ink);
-	cursor: pointer;
-	list-style: none;
-}
-.tt-toc > summary::-webkit-details-marker {
-	display: none;
-}
-.tt-toc > summary .tt-icon--chevron {
-	margin-left: auto;
-	transition: transform var(--tt-duration) var(--tt-ease);
-}
-.tt-toc[open] > summary .tt-icon--chevron {
-	transform: rotate(180deg);
-}
-.tt-toc ol {
-	margin: 0;
-	padding: 0 var(--tt-space-4) var(--tt-space-4) calc(var(--tt-space-4) + 1.25rem);
-	font-size: var(--tt-fs-sm);
-	line-height: var(--tt-lh-snug);
-}
-.tt-toc li {
-	margin: var(--tt-space-2) 0;
-}
-.tt-toc li ol {
-	padding: 0 0 0 var(--tt-space-4);
-	list-style: disc;
-}
-.tt-toc a {
-	color: var(--tt-text);
-	text-decoration: none;
-}
-.tt-toc a:hover {
-	color: var(--tt-accent);
-	text-decoration: underline;
-}
-
-/* TOC, sidebar variant (wide screens): same list, no box toggle. */
-.tt-toc-aside {
-	padding: var(--tt-space-4);
-	border: 1px solid var(--tt-border);
-	border-radius: var(--tt-radius-md);
-	background: var(--tt-surface-raised);
-	font-size: var(--tt-fs-sm);
-}
-.tt-toc-aside__title {
-	display: flex;
-	align-items: center;
-	gap: var(--tt-space-2);
-	margin: 0 0 var(--tt-space-3);
-	font-weight: var(--tt-fw-semibold);
-	color: var(--tt-ink);
-}
-.tt-toc-aside ol {
-	margin: 0;
-	padding: 0 0 0 1.25rem;
-}
-.tt-toc-aside li {
-	margin: var(--tt-space-2) 0;
-}
-.tt-toc-aside li ol {
-	padding-left: var(--tt-space-4);
-	list-style: disc;
-}
-.tt-toc-aside a {
-	color: var(--tt-text);
-	text-decoration: none;
-}
-.tt-toc-aside a:hover {
-	color: var(--tt-accent);
-	text-decoration: underline;
-}
-
 /* FAQ accordion (native details/summary). Used for Rank Math FAQ blocks, core details
    blocks and any FAQ section — one look everywhere. */
 .tt-faq {
@@ -564,57 +477,6 @@
 	border-top: 1px solid var(--tt-border);
 }
 
-/* Tool intro (the short what / how / included block above every tool). Kept compact so
-   the calculator starts within about one phone screen. */
-.tt-tool-intro {
-	display: grid;
-	gap: var(--tt-space-3);
-	margin: 0 0 var(--tt-space-5);
-}
-@media (min-width: 48rem) {
-	.tt-tool-intro {
-		grid-template-columns: 1fr 1fr;
-		gap: var(--tt-space-4);
-	}
-}
-.tt-tool-intro__panel {
-	padding: var(--tt-space-3) var(--tt-space-4);
-	border: 1px solid var(--tt-border);
-	border-radius: var(--tt-radius-md);
-	background: var(--tt-surface-soft);
-	font-size: var(--tt-fs-xs);
-	line-height: var(--tt-lh-snug);
-}
-@media (min-width: 48rem) {
-	.tt-tool-intro__panel {
-		padding: var(--tt-space-4) var(--tt-space-5);
-		font-size: var(--tt-fs-sm);
-	}
-}
-.tt-tool-intro__panel p {
-	margin: 0 0 var(--tt-space-3);
-}
-.tt-tool-intro__panel > :last-child {
-	margin-bottom: 0;
-}
-.tt-tool-intro .tt-tool-intro__heading {
-	margin: 0 0 var(--tt-space-1);
-	font-size: var(--tt-fs-sm);
-	font-weight: var(--tt-fw-semibold);
-	color: var(--tt-ink);
-	letter-spacing: 0;
-}
-.tt-tool-intro ol,
-.tt-tool-intro ul {
-	margin: 0;
-	padding-left: 1.25rem;
-	columns: 2 9rem;
-	column-gap: var(--tt-space-4);
-}
-.tt-tool-intro li {
-	margin: 0 0 var(--tt-space-1);
-	break-inside: avoid;
-}
 .tt-checklist {
 	list-style: none;
 	padding-left: 0 !important;
@@ -803,7 +665,7 @@
 	margin-bottom: var(--tt-space-5);
 }
 
-/* Disclosure boxes (FAQ, table of contents, "More options"): open and close with a short
+/* Disclosure boxes (FAQ, "More options"): open and close with a short
    height ease where the browser supports it; elsewhere they open instantly. */
 @supports (interpolate-size: allow-keywords) {
 	:root {

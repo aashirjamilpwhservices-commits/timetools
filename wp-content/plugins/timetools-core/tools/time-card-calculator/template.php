@@ -201,7 +201,7 @@ $timetools_tc_config = array(
 ?>
 <section class="tt-tool tt-tool--time-card" id="calculator" aria-labelledby="tt-tool-title" data-tt-time-card data-config="<?php echo esc_attr( wp_json_encode( $timetools_tc_config ) ); ?>">
 	<span class="screen-reader-text" id="tt-tc-ampm"><?php esc_html_e( 'AM or PM', 'timetools-core' ); ?></span>
-	<h2 class="tt-tool__title tt-no-toc" id="tt-tool-title"><?php esc_html_e( 'Time card calculator', 'timetools-core' ); ?></h2>
+	<h2 class="tt-tool__title tt-no-anchor" id="tt-tool-title"><?php esc_html_e( 'Time card calculator', 'timetools-core' ); ?></h2>
 
 	<form class="tt-tc" novalidate aria-describedby="tt-tc-privacy">
 		<div class="tt-tc-settings">
@@ -302,7 +302,7 @@ $timetools_tc_config = array(
 			<?php
 			for ( $timetools_d = 0; $timetools_d < 7; $timetools_d++ ) {
 				if ( 0 === $timetools_d ) {
-					echo '<h3 class="tt-tc-week tt-no-toc" data-week-heading hidden>' . esc_html( sprintf( $timetools_tc_config['i18n']['week'], 1 ) ) . '</h3>';
+					echo '<h3 class="tt-tc-week tt-no-anchor" data-week-heading hidden>' . esc_html( sprintf( $timetools_tc_config['i18n']['week'], 1 ) ) . '</h3>';
 				}
 				timetools_core_tc_day( $timetools_d );
 			}
@@ -313,7 +313,7 @@ $timetools_tc_config = array(
 
 		<div class="tt-result tt-tc-result" data-result>
 			<div class="tt-result__header">
-				<h3 class="tt-result__title tt-no-toc"><?php esc_html_e( 'Pay period totals', 'timetools-core' ); ?></h3>
+				<h3 class="tt-result__title tt-no-anchor"><?php esc_html_e( 'Pay period totals', 'timetools-core' ); ?></h3>
 				<span class="tt-tc-result__rule" data-result-rule></span>
 			</div>
 			<div class="tt-result__total">

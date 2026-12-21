@@ -12,10 +12,10 @@ Source CSS (`assets/src/css/`, concatenated in file-name order by `npm run build
 | `00-fonts.css` | Self-hosted Poppins 400/500/600 (WOFF2, Latin, `font-display: swap`) + metric-adjusted "Poppins Fallback" so the font swap causes no layout shift |
 | `01-tokens.css` | Design tokens (below) |
 | `02-base.css` | Reset, typography, links, focus ring, skip link, icon size |
-| `03-layout.css` | Container, header, navigation, page header, sidebar grid, footer |
+| `03-layout.css` | Container, header, navigation, page header, centred article column, footer |
 | `04-components.css` | Shared components (see `components.md`) |
 | `05-content.css` | Prose, tool page widths, single post, archives, 404 |
-| `09-print.css` | Print: site chrome, ads, TOC never print |
+| `09-print.css` | Print: site chrome and ads never print |
 
 ## Tokens
 
@@ -26,7 +26,7 @@ Source CSS (`assets/src/css/`, concatenated in file-name order by `npm run build
 | Status | `--tt-success`, `--tt-warning`, `--tt-danger`, `--tt-info` (+ `-soft` backgrounds) | Validation and callouts |
 | Type | `--tt-font`, `--tt-fw-regular/medium/semibold`, `--tt-fs-xs … 2xl`, `--tt-lh-tight/snug/body` | H1–H3 sizes are fluid (`clamp`) |
 | Spacing | `--tt-space-1 … 8` | 4px base: 4, 8, 12, 16, 24, 32, 48, 64 |
-| Widths | `--tt-width-prose` (44rem), `--tt-width-tool` (56rem), `--tt-width-content` (72rem), `--tt-width-aside` (17rem), `--tt-gutter` | ~70-character reading width; wide screens (64rem+) add the 14–17rem TOC sidebar so the 72rem page is filled without long lines |
+| Widths | `--tt-width-prose` (44rem), `--tt-width-tool` (56rem), `--tt-width-content` (72rem), `--tt-gutter` | ~70-character reading width for text in one centred column (no sidebar, no table of contents); on tool pages the tool may use `--tt-width-tool` from 64rem |
 | Radii | `--tt-radius-sm/md/lg/pill` | 6 / 10 / 16 px |
 | Shadows | `--tt-shadow-sm/md/lg` (built from `--tt-shadow-tint-1…3`) | Subtle; softer role in dark mode; removed in print |
 | Print / paper | `--tt-print-ink`, `--tt-print-paper`, `--tt-print-line(-strong)`, `--tt-print-fill(-soft)`, `--tt-print-muted` | Fixed light values for print-outs and the on-screen timesheet "paper" |
@@ -35,7 +35,7 @@ Source CSS (`assets/src/css/`, concatenated in file-name order by `npm run build
 | Motion | `--tt-ease`, `--tt-duration` | Set to 0 under `prefers-reduced-motion` |
 
 Breakpoints (mobile first): 40rem (640px), 48rem (768px), 64rem (1024px), 80rem (1280px).
-The desktop navigation and sidebar start at 64rem.
+The desktop navigation and the wider tool start at 64rem.
 
 ## Light and dark mode
 
@@ -118,9 +118,9 @@ Every movement is a short fade or ease and **none runs under `prefers-reduced-mo
 - **Between pages:** cross-document View Transitions (`@view-transition { navigation: auto; }`,
   same-origin links only). The header has its own layer (`view-transition-name: tt-header`), so
   it stays steady while the content fades. Browsers without support load normally.
-- **In-page links** ("On this page", FAQ links, error links): `scroll-behavior: smooth`.
+- **In-page links** (anchor links, FAQ links, error links): `scroll-behavior: smooth`.
 - **Mobile menu:** fades and drops 6px into place (`tt-menu-in`).
-- **Disclosure boxes** (FAQ, TOC, "More options"): height eases open and closed where
+- **Disclosure boxes** (FAQ, "More options"): height eases open and closed where
   `interpolate-size` is supported; elsewhere they open instantly.
 - **No skeleton or shimmer loaders:** all content is in the HTML on arrival, so there is no
   loading state to cover. Card images keep their 16:9 space on a soft background while loading.

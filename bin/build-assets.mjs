@@ -22,7 +22,7 @@ export const ICONS = [
 	'menu', 'close', 'schedule', 'calculate', 'print', 'download', 'delete', 'add', 'remove',
 	'keyboard_arrow_down', 'check_circle', 'error', 'info', 'arrow_forward', 'chevron_right', 'search',
 	'lunch_dining', 'bedtime', 'event', 'payments', 'table_view', 'mail', 'article',
-	'format_list_bulleted', 'help', 'description', 'history', 'lock', 'content_copy',
+	'help', 'description', 'history', 'lock', 'content_copy',
 	'dark_mode', 'light_mode',
 	// Tool icons (the choices in the plugin's Tool listing box: timetools_core_tool_icon_choices()).
 	'punch_clock', 'timer', 'avg_time', 'more_time', 'update', 'alarm', 'hourglass_top', 'timelapse',

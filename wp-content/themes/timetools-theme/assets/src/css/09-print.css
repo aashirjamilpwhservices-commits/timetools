@@ -17,8 +17,6 @@
 	.tt-header,
 	.tt-footer,
 	.tt-breadcrumb,
-	.tt-toc,
-	.tt-layout__aside,
 	.tt-ad-slot,
 	[data-affiliate-slot],
 	.tt-related,
@@ -28,9 +26,6 @@
 	}
 	.tt-main {
 		padding: 0;
-	}
-	.tt-layout--toc {
-		display: block;
 	}
 	a {
 		color: var(--tt-print-ink);

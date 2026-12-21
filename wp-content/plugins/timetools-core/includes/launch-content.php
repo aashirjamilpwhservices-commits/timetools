@@ -305,6 +305,41 @@ function timetools_core_launch_schema( $id, array $entry ) {
 }
 
 /**
+ * The block content of one manifest entry, built from its launch-content file.
+ *
+ * @param array $entry    Manifest entry.
+ * @param array $manifest Whole manifest (images).
+ * @return string
+ */
+function timetools_core_launch_body( array $entry, array $manifest ) {
+	if ( empty( $entry['file'] ) ) {
+		return '';
+	}
+	$dir  = TIMETOOLS_CORE_DIR . 'launch-content';
+	$html = (string) file_get_contents( $dir . '/' . basename( $entry['file'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+	// Internal links are written root-relative in the files; WordPress decides the real URL.
+	$html   = preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html );
+	$images = isset( $manifest['images'] ) ? $manifest['images'] : array();
+	return timetools_core_launch_to_blocks(
+		$html,
+		$entry['slug'],
+		function ( $name ) use ( $dir, $images ) {
+			return isset( $images[ $name ] ) ? timetools_core_launch_image( $dir, $name, $images[ $name ], 0 ) : 0;
+		}
+	);
+}
+
+/**
+ * Fingerprint of a post's content as the launch installer wrote it. A later plugin version
+ * may refresh the content only while it still matches (nobody has edited it).
+ *
+ * @param int $id Post ID.
+ */
+function timetools_core_launch_remember( $id ) {
+	update_post_meta( $id, '_timetools_launch_hash', md5( (string) get_post_field( 'post_content', $id, 'raw' ) ) );
+}
+
+/**
  * Creates or rewrites one manifest entry with its content, SEO fields, schema, terms, image and
  * tool settings.
  *
@@ -318,20 +353,7 @@ function timetools_core_launch_schema( $id, array $entry ) {
  */
 function timetools_core_launch_write_entry( array $entry, $order, $existing, array $manifest, $status = 'publish', $update = false ) {
 	$dir  = TIMETOOLS_CORE_DIR . 'launch-content';
-	$body = '';
-	if ( ! empty( $entry['file'] ) ) {
-		$html = (string) file_get_contents( $dir . '/' . basename( $entry['file'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
-		// Internal links are written root-relative in the files; WordPress decides the real URL.
-		$html   = preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html );
-		$images = isset( $manifest['images'] ) ? $manifest['images'] : array();
-		$body   = timetools_core_launch_to_blocks(
-			$html,
-			$entry['slug'],
-			function ( $name ) use ( $dir, $images ) {
-				return isset( $images[ $name ] ) ? timetools_core_launch_image( $dir, $name, $images[ $name ], 0 ) : 0;
-			}
-		);
-	}
+	$body = timetools_core_launch_body( $entry, $manifest );
 	$args = array(
 		'post_type'    => $entry['type'],
 		'post_name'    => $entry['slug'],
@@ -352,6 +374,7 @@ function timetools_core_launch_write_entry( array $entry, $order, $existing, arr
 	if ( is_wp_error( $id ) ) {
 		return $id;
 	}
+	timetools_core_launch_remember( $id );
 
 	if ( ! empty( $entry['seo'] ) ) {
 		update_post_meta( $id, 'rank_math_title', $entry['seo']['title'] . ' %sep% %sitename%' );

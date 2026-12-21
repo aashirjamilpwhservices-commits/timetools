@@ -4,6 +4,13 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- Tool first: the linked tool is always printed first on tool pages (`timetools_core_the_tool_first()`), for the theme's shared template.
+- Launch content: the summary boxes above the six tools ("What this tool does", "How to use it", "What's included") are gone. Useful points moved into the sections below (new "How to use" sections on Hours Calculator, Hours From Now and Time to Decimal); repeats removed. FAQs unchanged.
+- Updating the plugin refreshes tool pages that were never edited on the site. Edited tool pages are kept exactly as they are and listed once in an admin notice.
+- Time Card Calculator: the narrow-layout rule for the old sidebar (1024–1280px) is removed; clock-in and clock-out still stay on one row.
+### Removed
+- The Rank Math table-of-contents declaration (the theme no longer has a TOC).
 
 ## [1.0.0] - 2026-12-17
 ### Added

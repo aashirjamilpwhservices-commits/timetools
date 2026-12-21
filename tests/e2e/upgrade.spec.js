@@ -1,6 +1,7 @@
 // Part 2: when a plugin update ships a tool the site does not have yet, its entry is created
 // automatically as a DRAFT (never published, never overwriting anything), and the admin
-// sees a notice with an edit link. Dev-only simulation: dev/mu-dev.php ?tt_dev_upgrade=…
+// sees a notice with an edit link. Tool pages the owner never edited get the new content;
+// edited ones are left alone and listed in a one-time notice. Dev-only simulation: dev/mu-dev.php ?tt_dev_upgrade=…
 const { test, expect } = require('@playwright/test');
 
 test.describe.configure({ mode: 'serial' });
@@ -43,4 +44,26 @@ test('an update creates the missing tool as a draft and keeps owner edits', asyn
 	const notice = page.locator('.notice', { hasText: 'New tools are ready for review' });
 	await expect(notice).toBeVisible();
 	await expect(notice.locator('a')).toHaveAttribute('href', new RegExp(`post=${res.new_id}&action=edit`));
+});
+
+test('an update refreshes tool pages nobody edited and keeps edited ones, with a notice', async ({ page, request }) => {
+	// Log in first: the login redirect opens the dashboard, which would show the one-time notice.
+	await page.goto('/wp-login.php');
+	if (await page.locator('#user_login').isVisible()) {
+		await page.fill('#user_login', 'admin');
+		await page.fill('#user_pass', 'password');
+		await page.click('#wp-submit');
+		await page.waitForURL(/wp-admin/);
+	}
+	const res = await (await request.get('/?tt_dev_upgrade=refresh')).json();
+	expect(res.refreshed, 'unedited v1.0.0 tool page refreshed').toBe(true);
+	expect(res.kept, 'owner-edited tool page kept').toBe(true);
+	expect(res.edited).toEqual([res.owner_id]);
+	await page.goto('/wp-admin/');
+	const notice = page.locator('.notice', { hasText: 'Some tool pages were not updated' });
+	await expect(notice).toBeVisible();
+	await expect(notice.locator('a')).toHaveAttribute('href', new RegExp(`post=${res.owner_id}&action=edit`));
+	// Shown once.
+	await page.goto('/wp-admin/');
+	await expect(page.locator('.notice', { hasText: 'Some tool pages were not updated' })).toHaveCount(0);
 });

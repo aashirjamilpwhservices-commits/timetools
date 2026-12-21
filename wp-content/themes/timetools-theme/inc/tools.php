@@ -38,7 +38,7 @@ function timetools_tool_card( array $tool, array $args = array() ) {
 			<?php if ( $group ) : ?>
 				<span class="tt-tool-card__group"><?php echo esc_html( $group ); ?></span>
 			<?php endif; ?>
-			<<?php echo esc_html( $heading ); ?> class="tt-tool-card__title tt-no-toc">
+			<<?php echo esc_html( $heading ); ?> class="tt-tool-card__title tt-no-anchor">
 				<a class="tt-tool-card__link" href="<?php echo esc_url( $tool['url'] ); ?>"<?php echo $tool['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tool['title'] ); ?></a>
 			</<?php echo esc_html( $heading ); ?>>
 			<?php if ( '' !== $tool['description'] ) : ?>
@@ -85,7 +85,7 @@ function timetools_tool_page_extras() {
 			return;
 		}
 		echo '<section class="tt-tool-section" aria-labelledby="tt-popular-title">';
-		echo '<div class="tt-tool-section__head"><h2 class="tt-tool-section__title tt-no-toc" id="tt-popular-title">' . esc_html__( 'Popular tools', 'timetools-theme' ) . '</h2>';
+		echo '<div class="tt-tool-section__head"><h2 class="tt-tool-section__title tt-no-anchor" id="tt-popular-title">' . esc_html__( 'Popular tools', 'timetools-theme' ) . '</h2>';
 		if ( timetools_core_archive_live() ) {
 			printf( '<a class="tt-tool-section__more" href="%1$s">%2$s%3$s</a>', esc_url( timetools_core_archive_url() ), esc_html__( 'View all tools', 'timetools-theme' ), timetools_icon( 'arrow_forward' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
 		}
@@ -98,7 +98,7 @@ function timetools_tool_page_extras() {
 	$related = timetools_core_related_tools( $id );
 	if ( $related ) {
 		echo '<section class="tt-tool-section" aria-labelledby="tt-related-tools-title">';
-		echo '<div class="tt-tool-section__head"><h2 class="tt-tool-section__title tt-no-toc" id="tt-related-tools-title">' . esc_html__( 'Related tools', 'timetools-theme' ) . '</h2>';
+		echo '<div class="tt-tool-section__head"><h2 class="tt-tool-section__title tt-no-anchor" id="tt-related-tools-title">' . esc_html__( 'Related tools', 'timetools-theme' ) . '</h2>';
 		if ( timetools_core_archive_live() ) {
 			printf( '<a class="tt-tool-section__more" href="%1$s">%2$s%3$s</a>', esc_url( timetools_core_archive_url() ), esc_html__( 'All tools', 'timetools-theme' ), timetools_icon( 'arrow_forward' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
 		}
@@ -109,7 +109,7 @@ function timetools_tool_page_extras() {
 
 	$guides = timetools_core_related_guides( $id, 3 );
 	if ( $guides ) {
-		echo '<section class="tt-related" aria-labelledby="tt-related-guides-title"><h2 class="tt-related__title tt-no-toc" id="tt-related-guides-title">' . esc_html__( 'Related guides', 'timetools-theme' ) . '</h2><div class="tt-grid">';
+		echo '<section class="tt-related" aria-labelledby="tt-related-guides-title"><h2 class="tt-related__title tt-no-anchor" id="tt-related-guides-title">' . esc_html__( 'Related guides', 'timetools-theme' ) . '</h2><div class="tt-grid">';
 		foreach ( $guides as $guide ) {
 			timetools_card( $guide, '', 'h3' );
 		}

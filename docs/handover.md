@@ -58,8 +58,7 @@ All page text, apart from the calculators themselves, is ordinary WordPress cont
 | Everything else | **Pages** or **Posts** |
 
 In the editor you'll see a few kinds of content:
-- **Normal blocks:** intro text, the "What this tool does / What's included" block, guides,
-  tables and images. Edit them freely.
+- **Normal blocks:** the how-to steps, guides, tables and images (below the tool). Edit them freely.
 - **One shortcode line** shows the tool where it appears on the page:
   - `[time_card_calculator]`
   - `[military_time_converter]`

@@ -3,6 +3,9 @@
 **Current phase:** Phase 6 — Handover. Checkpoint 4 approved 2026-12-17.
 
 ## Done
+- 2026-12-17 layout: no table of contents anywhere, one centred column, tool first on every
+  tool page (summary boxes removed, points merged below), anchors unchanged. Theme and
+  plugin changed; release awaits the owner's yes.
 - Phase 0: cloud environment, WordPress Playground dev site with Rank Math (free),
   project rules, test tooling, PR workflow.
 - Checkpoint 1 approved (public repo, slugs as proposed).

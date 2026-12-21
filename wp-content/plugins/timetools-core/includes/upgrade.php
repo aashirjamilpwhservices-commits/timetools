@@ -32,6 +32,10 @@ function timetools_core_maybe_upgrade() {
 	timetools_core_migrate_tool_pages();
 	timetools_core_enable_tool_sitemap();
 	if ( '' !== $stored ) {
+		$kept = timetools_core_refresh_unedited_tools();
+		if ( $kept ) {
+			update_option( 'timetools_core_edited_tools', $kept, false );
+		}
 		$created = timetools_core_create_missing_tool_drafts();
 		if ( $created ) {
 			$ids = array_unique( array_merge( (array) get_option( 'timetools_core_new_tool_drafts', array() ), $created ) );
@@ -156,3 +160,79 @@ function timetools_core_new_tool_notice() {
 	echo wp_kses( implode( ', ', $links ), array( 'a' => array( 'href' => array() ) ) ) . '</p></div>';
 }
 add_action( 'admin_notices', 'timetools_core_new_tool_notice' );
+
+/**
+ * Refreshes the content of tool entries nobody has edited to the current launch version
+ * (step 3), so layout and content improvements reach existing sites. "Not edited" means the
+ * content still matches the fingerprint the installer stored or, for entries installed before
+ * fingerprints existed (1.0.0), that the entry was never saved after it was created. Edited
+ * entries are never changed.
+ *
+ * @return int[] IDs of edited entries whose launch content changed (left as they are).
+ */
+function timetools_core_refresh_unedited_tools() {
+	$manifest = timetools_core_launch_manifest();
+	$kept     = array();
+	if ( ! $manifest || ! post_type_exists( 'timetools_tool' ) ) {
+		return $kept;
+	}
+	foreach ( timetools_core_manifest_tools() as $entry ) {
+		$post = get_page_by_path( $entry['slug'], OBJECT, 'timetools_tool' );
+		if ( ! $post || 'trash' === $post->post_status ) {
+			continue;
+		}
+		$body = timetools_core_launch_body( $entry, $manifest );
+		if ( $body === $post->post_content ) {
+			timetools_core_launch_remember( $post->ID );
+			continue;
+		}
+		$hash = (string) get_post_meta( $post->ID, '_timetools_launch_hash', true );
+		if ( '' !== $hash ) {
+			$unedited = md5( $post->post_content ) === $hash;
+		} else {
+			$unedited = abs( strtotime( $post->post_modified_gmt ) - strtotime( $post->post_date_gmt ) ) <= 120;
+		}
+		if ( ! $unedited ) {
+			$kept[] = (int) $post->ID;
+			continue;
+		}
+		$id = wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post->ID,
+					'post_content' => $body,
+				)
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			timetools_core_launch_remember( $id );
+		}
+	}
+	return $kept;
+}
+
+/**
+ * Notice for tool entries the update left alone because they were edited. Shown once.
+ */
+function timetools_core_edited_tools_notice() {
+	$ids = (array) get_option( 'timetools_core_edited_tools', array() );
+	if ( ! $ids || ! current_user_can( 'edit_pages' ) ) {
+		return;
+	}
+	delete_option( 'timetools_core_edited_tools' );
+	$links = array();
+	foreach ( $ids as $id ) {
+		$post = get_post( (int) $id );
+		if ( $post ) {
+			$links[] = '<a href="' . esc_url( get_edit_post_link( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a>';
+		}
+	}
+	if ( ! $links ) {
+		return;
+	}
+	echo '<div class="notice notice-info is-dismissible"><p><strong>' . esc_html__( 'Some tool pages were not updated.', 'timetools-core' ) . '</strong> ';
+	echo esc_html__( 'This plugin update improves the tool pages, but these were edited on this site, so they were left exactly as they are. Compare them with the latest version if you like:', 'timetools-core' ) . ' ';
+	echo wp_kses( implode( ', ', $links ), array( 'a' => array( 'href' => array() ) ) ) . '</p></div>';
+}
+add_action( 'admin_notices', 'timetools_core_edited_tools_notice' );
