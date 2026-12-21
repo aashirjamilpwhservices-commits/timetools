@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-21
 ### Added
 - Time Card Calculator: a sticky totals bar (total, regular, overtime and gross pay) stays in view while you fill in the days on phones and tablets; on wide screens (1280px+) the results panel stays beside the days instead.
 - Time Card Calculator: Clear all asks on the page (Yes, clear all / Cancel / Escape) instead of a browser pop-up, and clears every entry, setting and the copy saved in the browser.

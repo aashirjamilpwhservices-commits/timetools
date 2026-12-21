@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-21
 ### Added
 - Tool pages: one intro sentence and a row of trust badges (Free · No sign-up · Entries stay in your browser) under the H1; a "More tools" row of links right below the tool; author and full last-updated date after the content.
 - Footer: the Guides column lists every guide (the guide page, every guide post and the Blog).
