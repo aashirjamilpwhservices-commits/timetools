@@ -29,8 +29,11 @@ owner edits everything else (title, instructions, FAQs, SEO) in WordPress.
    ```
    Assets load only on pages that show the tool (linked entry or shortcode in content).
 3. **Create the WordPress entry**: Tools → Add new tool. Choose the calculator in the
-   "Calculator" box. The shared template shows the tool first, right after the H1 and
-   byline: put **no** summary or intro box above it. Start the content with the tool's
+   "Calculator" box. The shared template shows H1 → one intro sentence → trust badges →
+   the tool → a "More tools" row; author and full last-updated date come after the content.
+   Write the intro sentence in the **Excerpt** box (one sentence; falls back to the card
+   description). Put **no** summary or intro box above the tool, and give the tool's H2 a
+   descriptive name that does not repeat the H1. Start the content with the tool's
    shortcode, then an H2 "How to use the …" section, the guide, worked examples and a Rank
    Math FAQ block. (Without the shortcode the template still prints the linked tool first.) The entry's URL is flat: `/<slug>/`
    (the slug must not clash with a page or post; WordPress adds `-2` if it does).

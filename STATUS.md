@@ -3,6 +3,14 @@
 **Current phase:** Phase 6 — Handover. Checkpoint 4 approved 2026-12-17.
 
 ## Done
+- 2026-12-21 owner fixes list: tool pages show intro sentence, trust badges, the tool, a
+  "More tools" row, content, then author + full date; Time Card Calculator has a sticky totals
+  bar (two columns with sticky results from 1280px), More options for overtime and rate, an
+  in-page Clear all confirmation that also empties browser storage, and a screen-reader summary
+  that matches the totals; homepage lists all tools; footer lists all guides; About lists the six
+  tools plus a corrections policy; thin archives noindex; AdSense prepared and off (Settings →
+  Ads, ads.txt, slots, Cookie settings). Privacy policy draft awaits the owner's approval.
+  Released as theme v1.1.0 and plugin v1.1.0 on the owner's yes.
 - 2026-12-17 layout: no table of contents anywhere, one centred column, tool first on every
   tool page (summary boxes removed, points merged below), anchors unchanged. Theme and
   plugin changed; release awaits the owner's yes.

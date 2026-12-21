@@ -331,3 +331,29 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
 - Class `tt-no-toc` is now `tt-no-anchor` (headings without an anchor); the old name is still
   honoured in existing content.
 
+## 2026-12-21 — Owner fixes list (tool first, calculator, AdSense prep)
+- **Table of contents stays removed.** The fixes list asked for a sticky right-hand TOC rail on
+  desktop and a collapsed one on mobile. Four days earlier the owner removed the TOC site-wide;
+  the list's actual concern (a TOC taking a screen between the tool and the content) is solved
+  by that removal, so no TOC was added back. Easy to revisit if wanted.
+- **Byline after the content on tool pages**, as the fixes list's template order says (…FAQ,
+  related tools, sources, author and full last-updated date). Guides keep it under the H1.
+- **Intro sentence** = the tool entry's excerpt (editable in WordPress), else its card description.
+- **Overtime rule and hourly rate under More options**, as asked; the More options summary
+  shows the current rule and rate so nothing is hidden.
+- **Two-column time card from 80rem (1280px)**: days left, results and actions sticky right.
+  Below that, a sticky totals bar. Other tools are short enough for one column.
+- **Weekend/empty day rows are not collapsed**: hiding days a person may need to fill in is
+  more confusing than the space it saves; day cards were made more compact instead.
+- **Breadcrumbs stay Home › Page.** "Home › Tools › Page" would link to /tools/, which is not
+  live until 8 tools (navigation stages) and the fixes list allows no new pages.
+- **Thin archives**: category and tag archives with fewer than 5 posts are noindex, follow and
+  out of the sitemap (all of them today).
+- **AdSense**: built and off. Consent via Google's own certified consent message (AdSense →
+  Privacy & messaging), which AdSense requires for EEA/UK traffic; a self-built banner would not
+  be certified. While ads are live the CSP keeps only frame/form/base/object rules, because
+  AdSense loads from changing Google hosts that a host list cannot cover. Privacy policy:
+  draft only (`docs/privacy-policy-adsense-draft.md`), never published automatically.
+- **Author**: no real author or editor profile exists in the site data, so none was invented;
+  bylines show the site name until the owner sets a public display name and bio.
+

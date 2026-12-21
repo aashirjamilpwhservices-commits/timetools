@@ -113,6 +113,12 @@
 	padding: var(--tt-space-3);
 	resize: vertical;
 }
+.tt-input::placeholder {
+	/* Example values read as examples, never as typed values. */
+	color: var(--tt-text-subtle);
+	font-style: italic;
+	opacity: 1;
+}
 .tt-input:hover,
 .tt-select:hover,
 .tt-textarea:hover {
@@ -541,25 +547,45 @@
 	color: var(--tt-on-accent);
 }
 
-/* Monetisation placeholders (brief Part 7): structure only, no ad code.
-   Space is reserved only when ads are switched on (body.tt-ads-on), so empty boxes never
-   show today and turning ads on later causes no layout shift. */
+/* Ad slots: printed only while ads are on (Settings → Ads in the tools plugin). Each keeps a
+   fixed height so nothing shifts when the ad loads, and collapses if no ad fills it. */
 .tt-ad-slot {
+	display: block;
+	width: 100%;
+	max-width: 728px;
+	margin: var(--tt-space-7) auto;
+	text-align: center;
+}
+.tt-ad-slot--below-tool,
+.tt-ad-slot--in-content {
+	min-height: 280px;
+}
+.tt-ad-slot--footer {
+	min-height: 100px;
+	padding-inline: var(--tt-gutter);
+}
+.tt-ad-slot__label {
+	display: block;
+	margin-bottom: var(--tt-space-1);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+.tt-ad-slot:has(ins[data-ad-status="unfilled"]) {
 	display: none;
 }
-.tt-ads-on .tt-ad-slot {
-	display: block;
-	margin: var(--tt-space-6) auto;
-	width: 100%;
+.tt-footer__button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
 }
-.tt-ads-on .tt-ad-slot--below-tool,
-.tt-ads-on .tt-ad-slot--in-content {
-	min-height: 280px;
-	max-width: 728px;
-}
-.tt-ads-on .tt-ad-slot--sidebar {
-	min-height: 600px;
-	max-width: 300px;
+.tt-footer__button:focus-visible {
+	outline: none;
+	box-shadow: var(--tt-focus);
+	border-radius: var(--tt-radius-sm);
 }
 [data-affiliate-slot]:empty {
 	display: none;
@@ -1048,4 +1074,82 @@
 }
 .tt-tools-page__back {
 	margin-top: var(--tt-space-6);
+}
+
+/* Trust badges (tool pages, under the intro sentence). */
+.tt-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-1) var(--tt-space-4);
+	margin: var(--tt-space-3) 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-ink);
+}
+.tt-badges__item {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tt-space-1);
+}
+.tt-badges__item .tt-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+	color: var(--tt-accent);
+}
+
+/* More tools: compact row of links right below a tool. */
+.tt-more-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--tt-space-2);
+	margin: calc(-1 * var(--tt-space-3)) 0 var(--tt-space-6);
+	font-size: var(--tt-fs-sm);
+}
+.tt-more-tools__label {
+	color: var(--tt-text-muted);
+	font-weight: var(--tt-fw-medium);
+}
+.tt-prose .tt-more-tools__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.tt-prose .tt-more-tools__list li {
+	margin: 0;
+}
+.tt-prose .tt-more-tools__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.25rem;
+	padding: var(--tt-space-1) var(--tt-space-3);
+	border: 1px solid var(--tt-border-strong);
+	border-radius: var(--tt-radius-pill);
+	color: var(--tt-accent-800);
+	font-weight: var(--tt-fw-medium);
+	text-decoration: none;
+	background: var(--tt-surface-raised);
+}
+.tt-prose .tt-more-tools__link:hover {
+	border-color: var(--tt-accent);
+	background: var(--tt-accent-50);
+}
+.tt-prose .tt-more-tools__link:focus-visible {
+	outline: none;
+	box-shadow: var(--tt-focus);
+}
+
+/* Article footer (tool pages): author and last-updated date after the content. */
+.tt-article-footer {
+	margin-top: var(--tt-space-6);
+	padding-top: var(--tt-space-4);
+	border-top: 1px solid var(--tt-border);
+}
+.tt-article-footer .tt-byline {
+	margin: 0;
 }

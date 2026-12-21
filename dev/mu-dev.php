@@ -238,3 +238,33 @@ add_action(
 	},
 	20
 );
+
+/**
+ * Ads checks (dev only).
+ * ?tt_dev_ads=id    saves a test publisher ID only (ads stay off).
+ * ?tt_dev_ads=live  saves the ID, ad units for all three positions and switches ads on.
+ * ?tt_dev_ads=off   removes every ads setting.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( ! isset( $_GET['tt_dev_ads'] ) ) { // phpcs:ignore
+			return;
+		}
+		$mode = sanitize_key( wp_unslash( $_GET['tt_dev_ads'] ) ); // phpcs:ignore
+		foreach ( array( 'timetools_ad_publisher', 'timetools_ads_live', 'timetools_ad_unit_below_tool', 'timetools_ad_unit_in_content', 'timetools_ad_unit_footer' ) as $option ) {
+			delete_option( $option );
+		}
+		if ( 'id' === $mode || 'live' === $mode ) {
+			update_option( 'timetools_ad_publisher', 'pub-1234567890123456' );
+		}
+		if ( 'live' === $mode ) {
+			update_option( 'timetools_ads_live', true );
+			update_option( 'timetools_ad_unit_below_tool', '1111111111' );
+			update_option( 'timetools_ad_unit_in_content', '2222222222' );
+			update_option( 'timetools_ad_unit_footer', '3333333333' );
+		}
+		wp_send_json( array( 'ads' => $mode ) );
+	},
+	1
+);

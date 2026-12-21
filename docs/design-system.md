@@ -37,6 +37,14 @@ Source CSS (`assets/src/css/`, concatenated in file-name order by `npm run build
 Breakpoints (mobile first): 40rem (640px), 48rem (768px), 64rem (1024px), 80rem (1280px).
 The desktop navigation and the wider tool start at 64rem.
 
+## Form placeholders
+Placeholders are examples, never values: `--tt-color-text-subtle`, italic, written as
+"e.g. 30" where a bare number could look typed in (`.tt-input::placeholder`).
+
+## Trust badges
+`ul.tt-badges` under a tool page's intro sentence (`timetools_trust_badges()`): short facts with
+a check or lock icon, text colour tokens only. Filter `timetools_trust_badges` to change them.
+
 ## Light and dark mode
 
 Every colour token is written once as `light-dark(LIGHT, DARK)`. The browser picks the value

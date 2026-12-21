@@ -4,7 +4,22 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Time Card Calculator: a sticky totals bar (total, regular, overtime and gross pay) stays in view while you fill in the days on phones and tablets; on wide screens (1280px+) the results panel stays beside the days instead.
+- Time Card Calculator: Clear all asks on the page (Yes, clear all / Cancel / Escape) instead of a browser pop-up, and clears every entry, setting and the copy saved in the browser.
+- Settings → Ads (prepared, off): AdSense publisher ID serves `/ads.txt` and the AdSense verification tag; an "Ads are live" switch (only after approval) loads AdSense, fills fixed-height ad slots below the tool, between content sections and above the footer, and adds a Cookie settings button for Google's consent message. A warning shows while the privacy policy does not mention AdSense.
+- Thin category and tag archives (fewer than 5 posts) are noindex and left out of the sitemap (filter `timetools_core_term_archive_min`).
+- One-sentence intros (excerpts) for the six tool pages; filled in on existing sites where the excerpt is empty.
+### Fixed
+- Time Card Calculator: the screen-reader summary now always matches the visible totals (also when totals drop to zero or after Clear all), and includes the gross pay estimate.
+- Time Card Calculator: a cleared, untouched time card is no longer saved in the browser.
 ### Changed
+- Time Card Calculator: only Pay period and First day of the workweek are shown up front; Overtime rule and Hourly rate moved under More options, whose summary shows the current rule and rate. "Same as previous day" comes first and stands out; day cards are more compact; example times are shown in grey italics with a hint, and the break example reads "e.g. 30".
+- Tool headings no longer repeat the page title: "Weekly or biweekly time card", "Find the time and date", "Convert hours and minutes", "Fill in and print your timesheet".
+- Homepage content: the full 60-minute decimal table, overtime and lunch sections are shortened and link to the Time to Decimal page and the guides instead of repeating them. How-to steps match the new calculator layout.
+- About page lists all six tools and the guides, with a separate corrections policy; its SEO title no longer says "3 tools".
+- Guides link to their tools (Decimal Hours Explained → Time to Decimal Converter and Hours Calculator; Hours Calculator → Decimal Hours Explained).
+- Plugin updates now also refresh unedited pages and posts (not only tool pages), with their Rank Math title and description. The privacy policy is never refreshed automatically.
 - Tool first: the linked tool is always printed first on tool pages (`timetools_core_the_tool_first()`), for the theme's shared template.
 - Launch content: the summary boxes above the six tools ("What this tool does", "How to use it", "What's included") are gone. Useful points moved into the sections below (new "How to use" sections on Hours Calculator, Hours From Now and Time to Decimal); repeats removed. FAQs unchanged.
 - Updating the plugin refreshes tool pages that were never edited on the site. Edited tool pages are kept exactly as they are and listed once in an admin notice.

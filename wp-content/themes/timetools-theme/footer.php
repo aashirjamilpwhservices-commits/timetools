@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 	</main>
+	<?php timetools_ad_slot( 'footer' ); ?>
 	<footer class="tt-footer">
 		<div class="tt-container">
 			<div class="tt-footer__grid">
@@ -24,15 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<nav aria-label="<?php esc_attr_e( 'Guides', 'timetools-theme' ); ?>">
 					<p class="tt-footer__title"><?php esc_html_e( 'Guides', 'timetools-theme' ); ?></p>
 					<?php
-					timetools_print_link_list(
-						timetools_fallback_items(
-							array(
-								'what-is-a-timesheet' => __( 'What Is a Timesheet?', 'timetools-theme' ),
-								'blog'                => __( 'Blog', 'timetools-theme' ),
-							)
-						),
-						'tt-footer__list'
-					);
+					timetools_print_link_list( timetools_footer_guide_items(), 'tt-footer__list' );
 					?>
 				</nav>
 				<nav aria-label="<?php esc_attr_e( 'Site', 'timetools-theme' ); ?>">
@@ -53,6 +46,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="tt-footer__bottom">
 				<p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></p>
 				<p><?php echo timetools_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper. ?> <?php esc_html_e( 'Calculator entries stay in your browser and are never sent to our server.', 'timetools-theme' ); ?></p>
+				<?php
+				/**
+				 * Extra footer controls (the tools plugin adds "Cookie settings" while ads are live).
+				 */
+				do_action( 'timetools_footer_bottom' );
+				?>
 			</div>
 		</div>
 	</footer>

@@ -60,10 +60,10 @@ test('an update refreshes tool pages nobody edited and keeps edited ones, with a
 	expect(res.kept, 'owner-edited tool page kept').toBe(true);
 	expect(res.edited).toEqual([res.owner_id]);
 	await page.goto('/wp-admin/');
-	const notice = page.locator('.notice', { hasText: 'Some tool pages were not updated' });
+	const notice = page.locator('.notice', { hasText: 'Some pages were not updated' });
 	await expect(notice).toBeVisible();
 	await expect(notice.locator('a')).toHaveAttribute('href', new RegExp(`post=${res.owner_id}&action=edit`));
 	// Shown once.
 	await page.goto('/wp-admin/');
-	await expect(page.locator('.notice', { hasText: 'Some tool pages were not updated' })).toHaveCount(0);
+	await expect(page.locator('.notice', { hasText: 'Some pages were not updated' })).toHaveCount(0);
 });

@@ -24,4 +24,9 @@ if ( defined( 'TIMETOOLS_CORE_REMOVE_SETTINGS' ) && TIMETOOLS_CORE_REMOVE_SETTIN
 	delete_option( 'timetools_front_tool' );
 	delete_option( 'timetools_tools_title' );
 	delete_option( 'timetools_tools_intro' );
+	delete_option( 'timetools_ad_publisher' );
+	delete_option( 'timetools_ads_live' );
+	delete_option( 'timetools_ad_unit_below_tool' );
+	delete_option( 'timetools_ad_unit_in_content' );
+	delete_option( 'timetools_ad_unit_footer' );
 }

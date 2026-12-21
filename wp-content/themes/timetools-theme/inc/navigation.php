@@ -266,3 +266,30 @@ function timetools_menu_aria_current( $atts, $item ) {
 	return $atts;
 }
 add_filter( 'nav_menu_link_attributes', 'timetools_menu_aria_current', 10, 2 );
+
+/**
+ * Footer "Guides" list: the guide page, every published guide post (newest first, up to 8;
+ * the title before any colon, so links stay short) and the Blog.
+ *
+ * @return array Items as from timetools_fallback_items().
+ */
+function timetools_footer_guide_items() {
+	$items = timetools_fallback_items( array( 'what-is-a-timesheet' => __( 'What Is a Timesheet?', 'timetools-theme' ) ) );
+	$posts = get_posts(
+		array(
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'posts_per_page'   => 8,
+			'has_password'     => false,
+			'no_found_rows'    => true,
+			'suppress_filters' => false,
+		)
+	);
+	foreach ( $posts as $guide ) {
+		$title   = get_the_title( $guide );
+		$short   = trim( strtok( $title, ':' ) );
+		$items[] = array( get_permalink( $guide ), '' !== $short ? $short : $title, is_single( $guide->ID ) );
+	}
+	return array_merge( $items, timetools_fallback_items( array( 'blog' => __( 'All guides (Blog)', 'timetools-theme' ) ) ) );
+}
+

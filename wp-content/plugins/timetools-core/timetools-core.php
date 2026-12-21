@@ -37,6 +37,7 @@ require_once TIMETOOLS_CORE_DIR . 'includes/upgrade.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/rank-math.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/llms-txt.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/security-headers.php';
+require_once TIMETOOLS_CORE_DIR . 'includes/ads.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/time-card-calculator/register.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/military-time-converter/register.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/timesheet-template/register.php';

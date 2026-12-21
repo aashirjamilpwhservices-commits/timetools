@@ -4,7 +4,15 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Tool pages: one intro sentence and a row of trust badges (Free · No sign-up · Entries stay in your browser) under the H1; a "More tools" row of links right below the tool; author and full last-updated date after the content.
+- Footer: the Guides column lists every guide (the guide page, every guide post and the Blog).
+- Ad slots ready for AdSense: below the tool, between content sections (before the third H2) and above the footer, each with a fixed height, printed only while ads are live in the tools plugin, hidden when no ad fills them. Footer hook for the Cookie settings button.
 ### Changed
+- Homepage "Popular tools" lists every other tool while there is no /tools/ page.
+- Bylines show the full date ("Last updated December 21, 2026").
+- On wide screens the tool page header lines up with the tool; the Time Card Calculator uses the full page width from 1280px.
+- Placeholders in every form field are grey italics, so examples never look like typed values.
 - Tool pages show the tool straight after the title and byline (breadcrumbs → H1 → byline → tool); it is on the first screen on laptops and desktops and right below the byline on phones.
 - Every page is one centred column; text keeps a comfortable reading width, the tool may be wider from 1024px.
 ### Removed

@@ -1,6 +1,8 @@
 {
 	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type. Tool entries (type timetools_tool) also carry their listing fields: group (a key of toolGroups), icon (Material Symbols name), card (one-line card description), popular and sort. After a plugin update, a tool entry that does not exist yet is created as a draft for review (includes/upgrade.php).",
-	"site": { "tagline": "Count your hours. Know your pay." },
+	"site": {
+		"tagline": "Count your hours. Know your pay."
+	},
 	"lastReviewed": "2026-12-17",
 	"entries": [
 		{
@@ -8,6 +10,7 @@
 			"slug": "time-card-calculator",
 			"file": "time-card-calculator.html",
 			"title": "Time Card Calculator",
+			"excerpt": "Enter your clock-in and clock-out times for each day to add up your hours, unpaid breaks, overtime and gross pay for a week or a whole pay period.",
 			"tool": "time-card-calculator",
 			"front": true,
 			"seo": {
@@ -28,6 +31,7 @@
 			"slug": "military-time-chart",
 			"file": "military-time-chart.html",
 			"title": "Military Time Chart",
+			"excerpt": "Convert any time between 24-hour military time and standard AM/PM time, or look it up in the full chart below.",
 			"seo": {
 				"focus": "military time chart",
 				"title": "Military Time Chart 0000–2359 + Free Converter",
@@ -61,6 +65,7 @@
 			"slug": "timesheet-template",
 			"file": "timesheet-template.html",
 			"title": "Timesheet Template",
+			"excerpt": "Fill in a weekly or biweekly timesheet and print it or save it as a PDF, with lunch columns and signature lines.",
 			"seo": {
 				"focus": "timesheet template",
 				"title": "Free Timesheet Template: 7-Day & 14-Day Sheets",
@@ -80,6 +85,7 @@
 			"slug": "time-to-decimal",
 			"file": "time-to-decimal.html",
 			"title": "Time to Decimal Converter",
+			"excerpt": "Turn hours and minutes into the decimal hours payroll uses, or decimal hours back into hours and minutes.",
 			"seo": {
 				"focus": "time to decimal",
 				"title": "Time to Decimal Converter + Minutes Chart",
@@ -99,6 +105,7 @@
 			"slug": "hours-from-now",
 			"file": "hours-from-now.html",
 			"title": "Hours From Now Calculator",
+			"excerpt": "Find the exact clock time and date a number of hours from now, or a number of hours ago.",
 			"seo": {
 				"focus": "hours from now",
 				"title": "Hours From Now Calculator: Time & Date",
@@ -118,6 +125,7 @@
 			"slug": "hours-calculator",
 			"file": "hours-calculator.html",
 			"title": "Hours Calculator",
+			"excerpt": "Add and subtract hours and minutes across several rows and get the total in h:mm and in decimal hours.",
 			"seo": {
 				"focus": "hours calculator",
 				"title": "Hours Calculator: Add & Subtract Time",
@@ -206,8 +214,8 @@
 			"title": "About Us",
 			"seo": {
 				"focus": "about us",
-				"title": "About Us: How We Keep 3 Free Tools Accurate",
-				"description": "About us: why this free time card calculator exists, the official US Department of Labor sources behind its rules, and how every figure is tested."
+				"title": "About Us: How We Keep Our Free Tools Accurate",
+				"description": "About us: why these free time card and hours tools exist, the official US Department of Labor sources behind their rules, how figures are tested and corrected."
 			},
 			"schema": "none"
 		},

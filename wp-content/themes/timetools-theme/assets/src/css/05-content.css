@@ -65,18 +65,34 @@
 	text-align: right;
 }
 
-/* Tool page: the H1, byline and text keep the reading width of the column; the tool and the
-   tool-card sections below it widen evenly on both sides to --tt-width-tool from 64rem. */
+/* Tool page: text keeps the reading width of the column; from 64rem the tool, the
+   breadcrumb and page header above it (so they line up with the tool's left edge; the intro
+   line keeps its reading width) and the tool-card sections below widen evenly on both sides
+   to --tt-width-tool. A tool that widens further (the time card, 80rem+) takes its header
+   along with it. */
 .tt-prose .tt-tool .tt-tool__title {
 	margin-top: 0;
 }
 @media (min-width: 64rem) {
 	.tt-tool-page .tt-prose > .tt-tool,
+	.tt-tool-page .tt-breadcrumb,
+	.tt-tool-page .tt-page-header,
 	.tt-tool-page .tt-tool-section,
 	.tt-tool-page .tt-related {
 		width: var(--tt-width-tool);
 		max-width: none;
 		margin-inline: calc((100% - var(--tt-width-tool)) / 2);
+	}
+	.tt-tool-page .tt-breadcrumb,
+	.tt-tool-page .tt-page-header {
+		padding-inline: var(--tt-space-5);
+	}
+}
+@media (min-width: 80rem) {
+	.tt-tool-page:has(.tt-tool--time-card) .tt-breadcrumb,
+	.tt-tool-page:has(.tt-tool--time-card) .tt-page-header {
+		width: var(--tt-width-content);
+		margin-inline: calc((100% - var(--tt-width-content)) / 2);
 	}
 }
 

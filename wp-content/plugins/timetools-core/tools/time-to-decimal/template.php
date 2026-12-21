@@ -21,7 +21,7 @@ $timetools_td_i18n = array(
 );
 ?>
 <section class="tt-tool tt-tool--decimal" id="converter" aria-labelledby="tt-td-title" data-tt-decimal data-i18n="<?php echo esc_attr( wp_json_encode( $timetools_td_i18n ) ); ?>">
-	<h2 class="tt-tool__title tt-no-anchor" id="tt-td-title"><?php esc_html_e( 'Time to decimal converter', 'timetools-core' ); ?></h2>
+	<h2 class="tt-tool__title tt-no-anchor" id="tt-td-title"><?php esc_html_e( 'Convert hours and minutes', 'timetools-core' ); ?></h2>
 	<div class="tt-convert tt-convert--2">
 		<form class="tt-convert__panel" novalidate data-td="to-decimal">
 			<div class="tt-convert__fields tt-convert__fields--row">
