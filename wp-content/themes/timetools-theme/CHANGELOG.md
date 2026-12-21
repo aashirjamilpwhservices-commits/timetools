@@ -5,6 +5,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-21
+### Added
+- Tool pages: one intro sentence and a row of trust badges (Free · No sign-up · Entries stay in your browser) under the H1; a "More tools" row of links right below the tool; author and full last-updated date after the content.
+- Footer: the Guides column lists every guide (the guide page, every guide post and the Blog).
+- Ad slots ready for AdSense: below the tool, between content sections (before the third H2) and above the footer, each with a fixed height, printed only while ads are live in the tools plugin, hidden when no ad fills them. Footer hook for the Cookie settings button.
+### Changed
+- Homepage "Popular tools" lists every other tool while there is no /tools/ page.
+- Bylines show the full date ("Last updated December 21, 2026").
+- On wide screens the tool page header lines up with the tool; the Time Card Calculator uses the full page width from 1280px.
+- Placeholders in every form field are grey italics, so examples never look like typed values.
+- Tool pages show the tool straight after the title and byline (breadcrumbs → H1 → byline → tool); it is on the first screen on laptops and desktops and right below the byline on phones.
+- Every page is one centred column; text keeps a comfortable reading width, the tool may be wider from 1024px.
+### Removed
+- The "On this page" table of contents and its sidebar on every page, with their styles and icon. Headings keep the same anchor IDs, so existing links such as `/#minutes-to-decimal-hours` still work.
+- Styles for the old summary boxes above tools.
+
 ## [1.0.0] - 2026-12-17
 ### Added
 - Brand: ClockMyPay. Built-in logo (teal clock-and-check mark + two-tone wordmark) as inline SVG that follows light and dark mode, in the header and footer at a fixed height (no layout shift); the footer shows the tagline.

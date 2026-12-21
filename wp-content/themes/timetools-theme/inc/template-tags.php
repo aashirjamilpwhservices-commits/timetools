@@ -89,9 +89,9 @@ function timetools_byline( $show_published = false ) {
 		);
 	}
 	$parts[] = sprintf(
-		/* translators: %s: month and year. */
+		/* translators: %s: full date. */
 		esc_html__( 'Last updated %s', 'timetools-theme' ),
-		'<time datetime="' . esc_attr( get_the_modified_date( 'c', $post ) ) . '">' . esc_html( get_the_modified_date( 'F Y', $post ) ) . '</time>'
+		'<time datetime="' . esc_attr( get_the_modified_date( 'c', $post ) ) . '">' . esc_html( get_the_modified_date( 'F j, Y', $post ) ) . '</time>'
 	);
 	echo '<p class="tt-byline"><span>' . implode( '</span><span>', $parts ) . '</span></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Parts escaped above.
 }
@@ -155,15 +155,64 @@ function timetools_card( $post = null, $modifier = '', $heading = 'h2' ) {
 }
 
 /**
- * Prints an ad placeholder (structure only; no ad code). Reserves space only when
- * `timetools_ads_enabled` is on, so nothing shows or shifts today.
+ * Prints an ad slot. Nothing is printed while `timetools_ads_enabled` is off (the default:
+ * no ads until the owner switches them on in Settings → Ads, in the tools plugin). When on,
+ * the slot reserves a fixed height so nothing shifts, and the plugin fills it through the
+ * `timetools_ad_slot_content` action. Slots are only ever placed below a tool, between
+ * content sections and above the footer: never above or inside a tool's form.
  *
- * @param string $position below-tool | in-content | sidebar.
+ * @param string $position below-tool | in-content | footer.
  */
 function timetools_ad_slot( $position ) {
+	/** This filter is documented in inc/setup.php */
+	if ( ! apply_filters( 'timetools_ads_enabled', false ) ) {
+		return;
+	}
 	$position = sanitize_key( $position );
-	printf( '<div class="tt-ad-slot tt-ad-slot--%1$s" data-ad-slot="%1$s" aria-hidden="true"></div>', esc_attr( $position ) );
+	ob_start();
+	/**
+	 * Fills an ad slot (the tools plugin prints the ad unit for this position, if one is set).
+	 *
+	 * @param string $position Slot position.
+	 */
+	do_action( 'timetools_ad_slot_content', $position );
+	$content = trim( (string) ob_get_clean() );
+	if ( '' === $content ) {
+		return; // No unit for this position: no empty box.
+	}
+	printf(
+		'<aside class="tt-ad-slot tt-ad-slot--%1$s" data-ad-slot="%1$s" aria-label="%2$s"><span class="tt-ad-slot__label" aria-hidden="true">%3$s</span>%4$s</aside>',
+		esc_attr( $position ),
+		esc_attr__( 'Advertisement', 'timetools-theme' ),
+		esc_html__( 'Advertisement', 'timetools-theme' ),
+		$content // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Ad unit markup from the tools plugin, built with esc_attr().
+	);
 }
+
+/**
+ * When ads are on: one in-content ad slot before the third H2 of a post or tool page, so it
+ * sits between sections and far from the tool's buttons.
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function timetools_in_content_ad( $content ) {
+	if ( ! apply_filters( 'timetools_ads_enabled', false ) || ! is_singular( array( 'post', 'timetools_tool' ) ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	if ( ! preg_match_all( '/<h2[\s>]/i', $content, $m, PREG_OFFSET_CAPTURE ) || count( $m[0] ) < 3 ) {
+		return $content;
+	}
+	ob_start();
+	timetools_ad_slot( 'in-content' );
+	$slot = (string) ob_get_clean();
+	if ( '' === $slot ) {
+		return $content;
+	}
+	$at = $m[0][2][1];
+	return substr( $content, 0, $at ) . $slot . substr( $content, $at );
+}
+add_filter( 'the_content', 'timetools_in_content_ad', 25 );
 
 /**
  * Prints the affiliate placeholder: an empty container for a future payroll/time-tracking
@@ -193,7 +242,7 @@ function timetools_related_posts() {
 	if ( ! $related->have_posts() ) {
 		return;
 	}
-	echo '<section class="tt-related" aria-labelledby="tt-related-title"><h2 class="tt-related__title tt-no-toc" id="tt-related-title">' . esc_html__( 'Related articles', 'timetools-theme' ) . '</h2><div class="tt-grid">';
+	echo '<section class="tt-related" aria-labelledby="tt-related-title"><h2 class="tt-related__title tt-no-anchor" id="tt-related-title">' . esc_html__( 'Related articles', 'timetools-theme' ) . '</h2><div class="tt-grid">';
 	foreach ( $related->posts as $r ) {
 		timetools_card( $r, '', 'h3' );
 	}
@@ -204,6 +253,7 @@ function timetools_related_posts() {
  * Below-tool area (hooked from the plugin's tool templates): ad slot + affiliate slot.
  */
 function timetools_after_tool() {
+	timetools_more_tools_row();
 	timetools_ad_slot( 'below-tool' );
 	timetools_affiliate_slot();
 }

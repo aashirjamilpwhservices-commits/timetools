@@ -54,19 +54,6 @@ function timetools_core_sitemap_blog_url( $output, $url ) {
 add_filter( 'rank_math/sitemap/url', 'timetools_core_sitemap_blog_url', 10, 2 );
 
 /**
- * Content pages get an automatic table of contents from the theme (shared TOC component), so
- * tell Rank Math's "Table of Contents" check that one is in use.
- *
- * @param array $plugins Plugin file => name.
- * @return array
- */
-function timetools_core_rank_math_toc( $plugins ) {
-	$plugins[ plugin_basename( TIMETOOLS_CORE_FILE ) ] = __( 'ClockMyPay (automatic table of contents)', 'timetools-core' );
-	return $plugins;
-}
-add_filter( 'rank_math/researches/toc_plugins', 'timetools_core_rank_math_toc' );
-
-/**
  * The homepage tool entry is the site's homepage, but it is a tool entry rather than a
  * WordPress "front page" page, so Rank Math does not know. Apply the same test exclusions Rank
  * Math uses for a static homepage (URL tests, external links, title extras).
@@ -88,3 +75,108 @@ function timetools_core_rank_math_front_tool_tests( $tests, $type ) {
 	);
 }
 add_filter( 'rank_math/researches/tests', 'timetools_core_rank_math_front_tool_tests', 20, 2 );
+
+/**
+ * Thin category and tag archives: an archive with fewer published posts than this is
+ * noindex (links still followed) and left out of the sitemap, so search engines and ad
+ * reviewers only see archives with real content. Raise or lower with the filter; 0 indexes
+ * every archive again.
+ *
+ * @return int
+ */
+function timetools_core_term_archive_min() {
+	/**
+	 * Filters the number of posts a category or tag archive needs to be indexed.
+	 *
+	 * @param int $min Default 5.
+	 */
+	return max( 0, (int) apply_filters( 'timetools_core_term_archive_min', 5 ) );
+}
+
+/**
+ * Whether a category or tag is a thin archive (see timetools_core_term_archive_min()).
+ *
+ * @param WP_Term|mixed $term Term.
+ * @return bool
+ */
+function timetools_core_is_thin_term( $term ) {
+	return $term instanceof WP_Term
+		&& in_array( $term->taxonomy, array( 'category', 'post_tag' ), true )
+		&& (int) $term->count < timetools_core_term_archive_min();
+}
+
+/**
+ * Robots meta: thin category and tag archives are noindex, follow.
+ *
+ * @param array $robots Rank Math robots directives.
+ * @return array
+ */
+function timetools_core_thin_term_robots( $robots ) {
+	if ( ( is_category() || is_tag() ) && timetools_core_is_thin_term( get_queried_object() ) ) {
+		$robots['index']  = 'noindex';
+		$robots['follow'] = 'follow';
+	}
+	return $robots;
+}
+add_filter( 'rank_math/frontend/robots', 'timetools_core_thin_term_robots', 20 );
+
+/**
+ * Without Rank Math: the same noindex through WordPress's robots meta.
+ *
+ * @param array $robots Directives.
+ * @return array
+ */
+function timetools_core_thin_term_wp_robots( $robots ) {
+	if ( ! defined( 'RANK_MATH_VERSION' ) && ( is_category() || is_tag() ) && timetools_core_is_thin_term( get_queried_object() ) ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+}
+add_filter( 'wp_robots', 'timetools_core_thin_term_wp_robots' );
+
+/**
+ * Sitemap: a category or tag sitemap is left out while every one of its terms is thin, and
+ * thin terms are left out of a sitemap that remains.
+ *
+ * @param bool   $exclude  Whether to exclude.
+ * @param string $taxonomy Taxonomy.
+ * @return bool
+ */
+function timetools_core_sitemap_exclude_thin_taxonomy( $exclude, $taxonomy ) {
+	if ( $exclude || ! in_array( $taxonomy, array( 'category', 'post_tag' ), true ) ) {
+		return $exclude;
+	}
+	$terms = get_terms(
+		array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => true,
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		return $exclude;
+	}
+	foreach ( $terms as $term ) {
+		if ( ! timetools_core_is_thin_term( $term ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+add_filter( 'rank_math/sitemap/exclude_taxonomy', 'timetools_core_sitemap_exclude_thin_taxonomy', 20, 2 );
+
+/**
+ * Sitemap entry: thin category and tag archives are left out.
+ *
+ * @param array|false $url   Entry.
+ * @param string      $type  Entry type.
+ * @param object      $entry Term or post row.
+ * @return array|false
+ */
+function timetools_core_sitemap_thin_term_entry( $url, $type, $entry ) {
+	if ( 'term' === $type && timetools_core_is_thin_term( $entry ) ) {
+		return false;
+	}
+	return $url;
+}
+add_filter( 'rank_math/sitemap/entry', 'timetools_core_sitemap_thin_term_entry', 20, 3 );

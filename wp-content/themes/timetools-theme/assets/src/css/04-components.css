@@ -113,6 +113,12 @@
 	padding: var(--tt-space-3);
 	resize: vertical;
 }
+.tt-input::placeholder {
+	/* Example values read as examples, never as typed values. */
+	color: var(--tt-text-subtle);
+	font-style: italic;
+	opacity: 1;
+}
 .tt-input:hover,
 .tt-select:hover,
 .tt-textarea:hover {
@@ -349,93 +355,6 @@
 	color: var(--tt-text);
 }
 
-/* Table of contents */
-.tt-toc {
-	margin: var(--tt-space-5) 0 var(--tt-space-6);
-	border: 1px solid var(--tt-border);
-	border-radius: var(--tt-radius-md);
-	background: var(--tt-surface-soft);
-}
-.tt-toc > summary {
-	display: flex;
-	align-items: center;
-	gap: var(--tt-space-2);
-	min-height: var(--tt-control-height);
-	padding: var(--tt-space-2) var(--tt-space-4);
-	font-size: var(--tt-fs-sm);
-	font-weight: var(--tt-fw-semibold);
-	color: var(--tt-ink);
-	cursor: pointer;
-	list-style: none;
-}
-.tt-toc > summary::-webkit-details-marker {
-	display: none;
-}
-.tt-toc > summary .tt-icon--chevron {
-	margin-left: auto;
-	transition: transform var(--tt-duration) var(--tt-ease);
-}
-.tt-toc[open] > summary .tt-icon--chevron {
-	transform: rotate(180deg);
-}
-.tt-toc ol {
-	margin: 0;
-	padding: 0 var(--tt-space-4) var(--tt-space-4) calc(var(--tt-space-4) + 1.25rem);
-	font-size: var(--tt-fs-sm);
-	line-height: var(--tt-lh-snug);
-}
-.tt-toc li {
-	margin: var(--tt-space-2) 0;
-}
-.tt-toc li ol {
-	padding: 0 0 0 var(--tt-space-4);
-	list-style: disc;
-}
-.tt-toc a {
-	color: var(--tt-text);
-	text-decoration: none;
-}
-.tt-toc a:hover {
-	color: var(--tt-accent);
-	text-decoration: underline;
-}
-
-/* TOC, sidebar variant (wide screens): same list, no box toggle. */
-.tt-toc-aside {
-	padding: var(--tt-space-4);
-	border: 1px solid var(--tt-border);
-	border-radius: var(--tt-radius-md);
-	background: var(--tt-surface-raised);
-	font-size: var(--tt-fs-sm);
-}
-.tt-toc-aside__title {
-	display: flex;
-	align-items: center;
-	gap: var(--tt-space-2);
-	margin: 0 0 var(--tt-space-3);
-	font-weight: var(--tt-fw-semibold);
-	color: var(--tt-ink);
-}
-.tt-toc-aside ol {
-	margin: 0;
-	padding: 0 0 0 1.25rem;
-}
-.tt-toc-aside li {
-	margin: var(--tt-space-2) 0;
-}
-.tt-toc-aside li ol {
-	padding-left: var(--tt-space-4);
-	list-style: disc;
-}
-.tt-toc-aside a {
-	color: var(--tt-text);
-	text-decoration: none;
-}
-.tt-toc-aside a:hover {
-	color: var(--tt-accent);
-	text-decoration: underline;
-}
-
 /* FAQ accordion (native details/summary). Used for Rank Math FAQ blocks, core details
    blocks and any FAQ section — one look everywhere. */
 .tt-faq {
@@ -564,57 +483,6 @@
 	border-top: 1px solid var(--tt-border);
 }
 
-/* Tool intro (the short what / how / included block above every tool). Kept compact so
-   the calculator starts within about one phone screen. */
-.tt-tool-intro {
-	display: grid;
-	gap: var(--tt-space-3);
-	margin: 0 0 var(--tt-space-5);
-}
-@media (min-width: 48rem) {
-	.tt-tool-intro {
-		grid-template-columns: 1fr 1fr;
-		gap: var(--tt-space-4);
-	}
-}
-.tt-tool-intro__panel {
-	padding: var(--tt-space-3) var(--tt-space-4);
-	border: 1px solid var(--tt-border);
-	border-radius: var(--tt-radius-md);
-	background: var(--tt-surface-soft);
-	font-size: var(--tt-fs-xs);
-	line-height: var(--tt-lh-snug);
-}
-@media (min-width: 48rem) {
-	.tt-tool-intro__panel {
-		padding: var(--tt-space-4) var(--tt-space-5);
-		font-size: var(--tt-fs-sm);
-	}
-}
-.tt-tool-intro__panel p {
-	margin: 0 0 var(--tt-space-3);
-}
-.tt-tool-intro__panel > :last-child {
-	margin-bottom: 0;
-}
-.tt-tool-intro .tt-tool-intro__heading {
-	margin: 0 0 var(--tt-space-1);
-	font-size: var(--tt-fs-sm);
-	font-weight: var(--tt-fw-semibold);
-	color: var(--tt-ink);
-	letter-spacing: 0;
-}
-.tt-tool-intro ol,
-.tt-tool-intro ul {
-	margin: 0;
-	padding-left: 1.25rem;
-	columns: 2 9rem;
-	column-gap: var(--tt-space-4);
-}
-.tt-tool-intro li {
-	margin: 0 0 var(--tt-space-1);
-	break-inside: avoid;
-}
 .tt-checklist {
 	list-style: none;
 	padding-left: 0 !important;
@@ -679,25 +547,45 @@
 	color: var(--tt-on-accent);
 }
 
-/* Monetisation placeholders (brief Part 7): structure only, no ad code.
-   Space is reserved only when ads are switched on (body.tt-ads-on), so empty boxes never
-   show today and turning ads on later causes no layout shift. */
+/* Ad slots: printed only while ads are on (Settings → Ads in the tools plugin). Each keeps a
+   fixed height so nothing shifts when the ad loads, and collapses if no ad fills it. */
 .tt-ad-slot {
+	display: block;
+	width: 100%;
+	max-width: 728px;
+	margin: var(--tt-space-7) auto;
+	text-align: center;
+}
+.tt-ad-slot--below-tool,
+.tt-ad-slot--in-content {
+	min-height: 280px;
+}
+.tt-ad-slot--footer {
+	min-height: 100px;
+	padding-inline: var(--tt-gutter);
+}
+.tt-ad-slot__label {
+	display: block;
+	margin-bottom: var(--tt-space-1);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+.tt-ad-slot:has(ins[data-ad-status="unfilled"]) {
 	display: none;
 }
-.tt-ads-on .tt-ad-slot {
-	display: block;
-	margin: var(--tt-space-6) auto;
-	width: 100%;
+.tt-footer__button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
 }
-.tt-ads-on .tt-ad-slot--below-tool,
-.tt-ads-on .tt-ad-slot--in-content {
-	min-height: 280px;
-	max-width: 728px;
-}
-.tt-ads-on .tt-ad-slot--sidebar {
-	min-height: 600px;
-	max-width: 300px;
+.tt-footer__button:focus-visible {
+	outline: none;
+	box-shadow: var(--tt-focus);
+	border-radius: var(--tt-radius-sm);
 }
 [data-affiliate-slot]:empty {
 	display: none;
@@ -803,7 +691,7 @@
 	margin-bottom: var(--tt-space-5);
 }
 
-/* Disclosure boxes (FAQ, table of contents, "More options"): open and close with a short
+/* Disclosure boxes (FAQ, "More options"): open and close with a short
    height ease where the browser supports it; elsewhere they open instantly. */
 @supports (interpolate-size: allow-keywords) {
 	:root {
@@ -1186,4 +1074,82 @@
 }
 .tt-tools-page__back {
 	margin-top: var(--tt-space-6);
+}
+
+/* Trust badges (tool pages, under the intro sentence). */
+.tt-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-1) var(--tt-space-4);
+	margin: var(--tt-space-3) 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-medium);
+	color: var(--tt-ink);
+}
+.tt-badges__item {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--tt-space-1);
+}
+.tt-badges__item .tt-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+	color: var(--tt-accent);
+}
+
+/* More tools: compact row of links right below a tool. */
+.tt-more-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--tt-space-2);
+	margin: calc(-1 * var(--tt-space-3)) 0 var(--tt-space-6);
+	font-size: var(--tt-fs-sm);
+}
+.tt-more-tools__label {
+	color: var(--tt-text-muted);
+	font-weight: var(--tt-fw-medium);
+}
+.tt-prose .tt-more-tools__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.tt-prose .tt-more-tools__list li {
+	margin: 0;
+}
+.tt-prose .tt-more-tools__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.25rem;
+	padding: var(--tt-space-1) var(--tt-space-3);
+	border: 1px solid var(--tt-border-strong);
+	border-radius: var(--tt-radius-pill);
+	color: var(--tt-accent-800);
+	font-weight: var(--tt-fw-medium);
+	text-decoration: none;
+	background: var(--tt-surface-raised);
+}
+.tt-prose .tt-more-tools__link:hover {
+	border-color: var(--tt-accent);
+	background: var(--tt-accent-50);
+}
+.tt-prose .tt-more-tools__link:focus-visible {
+	outline: none;
+	box-shadow: var(--tt-focus);
+}
+
+/* Article footer (tool pages): author and last-updated date after the content. */
+.tt-article-footer {
+	margin-top: var(--tt-space-6);
+	padding-top: var(--tt-space-4);
+	border-top: 1px solid var(--tt-border);
+}
+.tt-article-footer .tt-byline {
+	margin: 0;
 }

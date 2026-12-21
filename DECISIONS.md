@@ -59,7 +59,7 @@ decision that can be revisited.
 - **FAQs**: Rank Math's free FAQ block is the single source (visible content + FAQPage
   schema). The theme re-renders its markup as the shared `<details>` accordion via
   `render_block`; if Rank Math's markup ever changes, the block is left as-is.
-- **TOC**: automatic, server-side, on singular pages/posts/tools with ≥3 H2s.
+- **TOC**: removed 2026-12-17 (see below). Headings keep automatic anchor IDs.
 - **Ad slots** reserve space only when the `timetools_ads_enabled` filter is on (switched
   on in the same release as ad code). Empty boxes never show before then; no shift after.
 - **Mobile nav**: in-flow panel below the header (not an overlay), so no focus trap or
@@ -181,8 +181,9 @@ decision that can be revisited.
   the theme's one-line script and WordPress's speculation rules are allowed by hash. Styles
   allow inline (WordPress core prints inline styles). No CSP for logged-in users. Analytics
   added later need their hosts added via the `timetools_csp_directives` filter.
-- **Rank Math TOC check**: the theme's automatic TOC is declared to Rank Math. The homepage
-  tool entry gets the same test exclusions Rank Math applies to a static homepage.
+- **Rank Math TOC check**: no longer declared (the site has no TOC since 2026-12-17), so Rank
+  Math may suggest one; it is only a suggestion. The homepage tool entry keeps the same test
+  exclusions Rank Math applies to a static homepage.
 - **Dev site name** is "ClockMyPay" with the tagline "Count your hours. Know your pay." (the brand, 2026-12-17).
 
 ### Rank Math score target removed (owner decision, 2026-12-16)
@@ -308,3 +309,51 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
 - WordPress blocks SVG uploads, so docs recommend transparent PNG ≥ 600 px for owner logos.
 - No author name was given: bylines never show a login name ("admin"); until the owner sets a
   public display name, the Site Title is shown. Owner asked for the name.
+
+## 2026-12-17 — No table of contents; tool first (owner)
+- "On this page" is removed everywhere with its sidebar column, script-free markup, styles,
+  icon and the Rank Math TOC hook. Every page is one centred column; text stays at 44rem,
+  the tool (and tool sections, Related tools) may be 56rem from 1024px. The earlier
+  wide-screen sidebar decision is replaced.
+- Heading IDs come from `inc/anchors.php` with the same algorithm as before, so every
+  existing `#anchor` (e.g. `/#minutes-to-decimal-hours`) still works; tested.
+- Tool pages: breadcrumbs → H1 → byline → tool, through the shared template
+  (`timetools_core_the_tool_first()` in the plugin). The summary boxes above the tools were
+  removed. Kept points moved into the content below: a "How to use the …" H2 on Hours
+  Calculator, Hours From Now and Time to Decimal; on the Time Card Calculator the summary
+  opens the how-to section and the h:mm/decimal and copy-to-spreadsheet points join "Why
+  use this time card calculator". Repeated points (works offline, nothing saved, printing)
+  were dropped where the page already says them. FAQs unchanged, so FAQ schema still
+  matches the visible FAQs.
+- Live sites: the plugin update replaces the content of tool pages the owner never edited
+  (content hash, or for 1.0.0 installs, never modified since import). Edited tool pages are
+  left exactly as they are and listed once in an admin notice.
+- Class `tt-no-toc` is now `tt-no-anchor` (headings without an anchor); the old name is still
+  honoured in existing content.
+
+## 2026-12-21 — Owner fixes list (tool first, calculator, AdSense prep)
+- **Table of contents stays removed.** The fixes list asked for a sticky right-hand TOC rail on
+  desktop and a collapsed one on mobile. Four days earlier the owner removed the TOC site-wide;
+  the list's actual concern (a TOC taking a screen between the tool and the content) is solved
+  by that removal, so no TOC was added back. Easy to revisit if wanted.
+- **Byline after the content on tool pages**, as the fixes list's template order says (…FAQ,
+  related tools, sources, author and full last-updated date). Guides keep it under the H1.
+- **Intro sentence** = the tool entry's excerpt (editable in WordPress), else its card description.
+- **Overtime rule and hourly rate under More options**, as asked; the More options summary
+  shows the current rule and rate so nothing is hidden.
+- **Two-column time card from 80rem (1280px)**: days left, results and actions sticky right.
+  Below that, a sticky totals bar. Other tools are short enough for one column.
+- **Weekend/empty day rows are not collapsed**: hiding days a person may need to fill in is
+  more confusing than the space it saves; day cards were made more compact instead.
+- **Breadcrumbs stay Home › Page.** "Home › Tools › Page" would link to /tools/, which is not
+  live until 8 tools (navigation stages) and the fixes list allows no new pages.
+- **Thin archives**: category and tag archives with fewer than 5 posts are noindex, follow and
+  out of the sitemap (all of them today).
+- **AdSense**: built and off. Consent via Google's own certified consent message (AdSense →
+  Privacy & messaging), which AdSense requires for EEA/UK traffic; a self-built banner would not
+  be certified. While ads are live the CSP keeps only frame/form/base/object rules, because
+  AdSense loads from changing Google hosts that a host list cannot cover. Privacy policy:
+  draft only (`docs/privacy-policy-adsense-draft.md`), never published automatically.
+- **Author**: no real author or editor profile exists in the site data, so none was invented;
+  bylines show the site name until the owner sets a public display name and bio.
+

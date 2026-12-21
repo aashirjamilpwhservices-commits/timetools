@@ -170,22 +170,20 @@ test('reduced motion turns transitions off', async ({ page }) => {
 	expect(Math.max(...durations)).toBeLessThanOrEqual(0.01);
 });
 
-test('table of contents links land on their headings', async ({ page }) => {
+test('heading anchors still land on their headings', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto('/how-to-calculate-overtime-pay/');
-	const links = page.locator('.tt-toc a');
-	const n = await links.count();
-	expect(n).toBeGreaterThan(2);
-	for (const i of [0, n - 1]) {
-		const href = await links.nth(i).getAttribute('href');
-		await links.nth(i).click();
-		// In-page links scroll smoothly: wait for the heading to settle near the top.
-		await expect.poll(async () => (await page.locator(href).boundingBox()).y, { message: href }).toBeLessThan(200);
-		const box = await page.locator(href).boundingBox();
+	for (const href of ['/#minutes-to-decimal-hours', '/#time-card-calculator-faqs']) {
+		await page.goto(href);
+		const id = href.split('#')[1];
+		await expect.poll(async () => (await page.locator(`#${id}`).boundingBox()).y, { message: href }).toBeLessThan(200);
+		const box = await page.locator(`#${id}`).boundingBox();
 		expect(box.y, href).toBeGreaterThanOrEqual(0);
-		await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-		await page.locator('.tt-toc summary, .tt-toc__toggle').first().isVisible().catch(() => false);
 	}
+	// Headings in an article get IDs, unchanged from earlier releases.
+	await page.goto('/how-to-calculate-overtime-pay/');
+	const ids = await page.locator('.tt-prose h2').evaluateAll((hs) => hs.map((h) => h.id));
+	expect(ids.length).toBeGreaterThan(2);
+	expect(ids.every(Boolean)).toBe(true);
 });
 
 test('an article prints cleanly: content only, no navigation or footer', async ({ page }) => {

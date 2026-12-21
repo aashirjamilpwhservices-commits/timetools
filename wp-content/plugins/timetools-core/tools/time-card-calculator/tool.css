@@ -95,11 +95,80 @@
 	opacity: 0.7;
 }
 
+.tt-tc-hint {
+	margin: 0 0 var(--tt-space-2);
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+}
+
 /* Days */
+.tt-tc-entry {
+	margin-bottom: var(--tt-space-5);
+}
 .tt-tc-days {
 	display: grid;
-	gap: var(--tt-space-3);
-	margin-bottom: var(--tt-space-5);
+	gap: var(--tt-space-2);
+}
+
+/* Sticky totals bar: stays at the bottom of the screen while the days are scrolled,
+   and settles under the last day. Hidden where the results panel is sticky beside the days. */
+.tt-tc-bar {
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: var(--tt-space-2);
+	margin-top: var(--tt-space-3);
+	padding: var(--tt-space-2) var(--tt-space-3);
+	border: 1px solid var(--tt-accent-200);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-accent-50);
+	box-shadow: var(--tt-shadow-md);
+	font-variant-numeric: tabular-nums;
+}
+.tt-tc-bar__item {
+	display: grid;
+	min-width: 0;
+}
+.tt-tc-bar__label {
+	font-size: var(--tt-fs-xs);
+	color: var(--tt-text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.tt-tc-bar__value {
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	color: var(--tt-ink);
+	white-space: nowrap;
+}
+
+/* Focused fields scroll clear of the sticky totals bar. */
+.tt-tool--time-card .tt-input,
+.tt-tool--time-card .tt-select {
+	scroll-margin-bottom: 5rem;
+}
+
+/* Clear all: in-page confirmation. */
+.tt-tc-confirm {
+	margin-top: var(--tt-space-3);
+	padding: var(--tt-space-3) var(--tt-space-4);
+	border: 1px solid var(--tt-danger);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-danger-soft);
+}
+.tt-tc-confirm__text {
+	margin: 0 0 var(--tt-space-2);
+	font-size: var(--tt-fs-sm);
+	color: var(--tt-ink);
+}
+.tt-tc-confirm__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
 }
 .tt-tc-week {
 	margin: var(--tt-space-3) 0 0;
@@ -112,7 +181,7 @@
 .tt-tc-day {
 	min-width: 0;
 	margin: 0;
-	padding: var(--tt-space-3);
+	padding: var(--tt-space-2) var(--tt-space-3);
 	border: 1px solid var(--tt-border);
 	border-radius: var(--tt-radius-md);
 	background: var(--tt-surface-raised);
@@ -284,16 +353,42 @@
 	}
 }
 
-/* 64–80rem: the page shows the "On this page" sidebar, so the tool column is narrower.
-   Slimmer day and break columns keep clock-in and clock-out on one row. */
-@media (min-width: 64rem) and (max-width: 79.99rem) {
-	.tt-tc-day {
-		grid-template-columns: 6rem minmax(0, 1fr) 8.25rem;
-		column-gap: var(--tt-space-3);
+/* Wide screens (80rem+): the time card uses the page width: days on the left, the results
+   panel and actions sticky on the right, so totals stay in view while typing. */
+@media (min-width: 80rem) {
+	.tt-tool-page .tt-prose > .tt-tool--time-card {
+		width: var(--tt-width-content);
+		margin-inline: calc((100% - var(--tt-width-content)) / 2);
 	}
-	.tt-tc--punches .tt-tc-day,
-	.tt-tc-day:has(.tt-tc-day__lunch:not([hidden])) {
-		grid-template-columns: 6rem minmax(0, 1fr);
+	.tt-tc {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 20rem;
+		column-gap: var(--tt-space-6);
+		align-items: start;
+	}
+	.tt-tc > * {
+		grid-column: 1;
+	}
+	.tt-tc > .tt-tc-side {
+		grid-column: 2;
+		grid-row: 1 / span 5;
+		position: sticky;
+		top: var(--tt-space-4);
+	}
+	.tt-tc-bar {
+		display: none;
+	}
+	.tt-tc-side .tt-tc-actions {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.tt-tc-side .tt-tc-actions .tt-button {
+		min-width: 0;
+		padding-inline: var(--tt-space-2);
+		font-size: var(--tt-fs-xs);
+	}
+	.tt-tc-side .tt-tc-actions .tt-button:first-child {
+		grid-column: 1 / -1;
 	}
 }
 

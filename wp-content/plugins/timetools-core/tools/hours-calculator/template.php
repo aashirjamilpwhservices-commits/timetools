@@ -68,7 +68,7 @@ $timetools_hc_i18n = array(
 );
 ?>
 <section class="tt-tool tt-tool--hc" id="calculator" aria-labelledby="tt-hc-title" data-tt-hc data-i18n="<?php echo esc_attr( wp_json_encode( $timetools_hc_i18n ) ); ?>">
-	<h2 class="tt-tool__title tt-no-toc" id="tt-hc-title"><?php esc_html_e( 'Add and subtract hours', 'timetools-core' ); ?></h2>
+	<h2 class="tt-tool__title tt-no-anchor" id="tt-hc-title"><?php esc_html_e( 'Add and subtract hours', 'timetools-core' ); ?></h2>
 	<form class="tt-hc" novalidate>
 		<ol class="tt-hc__rows" data-rows>
 			<?php

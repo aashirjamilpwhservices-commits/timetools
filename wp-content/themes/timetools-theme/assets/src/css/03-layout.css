@@ -495,50 +495,14 @@ html:not(.js) .tt-nav__item--search {
 }
 
 /*
- * Article layout (pages, posts, tool pages): one centred column. From 64rem, content with a
- * table of contents gets a second column with a sticky "On this page" list, so wide screens
- * are used without making lines of text too long.
+ * Article layout (pages, posts, tool pages): one centred column at reading width, so lines of
+ * text stay comfortable (about 70 characters) at every screen width. On tool pages the tool
+ * itself, and the tool cards below it, widen to --tt-width-tool (05-content.css).
  */
 .tt-layout__main {
 	width: 100%;
 	max-width: var(--tt-width-prose);
 	margin-inline: auto;
-}
-.tt-layout__aside {
-	display: none;
-}
-@media (min-width: 64rem) {
-	.tt-layout--toc {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) clamp(14rem, 20vw, var(--tt-width-aside));
-		gap: clamp(var(--tt-space-6), 3vw, var(--tt-space-7));
-		align-items: start;
-	}
-	.tt-layout--toc .tt-layout__main,
-	.tt-tool-page.tt-layout--toc .tt-layout__main {
-		max-width: none;
-		margin-inline: 0;
-	}
-	.tt-layout--toc .tt-page-header,
-	.tt-layout--toc .tt-prose,
-	.tt-tool-page.tt-layout--toc .tt-page-header,
-	.tt-tool-page.tt-layout--toc .tt-prose {
-		max-width: none;
-	}
-	.tt-layout--toc .tt-prose > .tt-toc {
-		display: none;
-	}
-	.tt-layout--toc .tt-layout__aside {
-		display: block;
-		position: sticky;
-		top: var(--tt-space-5);
-		max-height: calc(100vh - 2 * var(--tt-space-5));
-		overflow-y: auto;
-	}
-	/* Line up with the H1, below the breadcrumb when there is one. */
-	.tt-layout--toc:has(.tt-layout__main > .tt-breadcrumb) .tt-layout__aside {
-		margin-top: var(--tt-space-7);
-	}
 }
 
 /* Two-column layout with desktop sidebar (ad slot / related). */

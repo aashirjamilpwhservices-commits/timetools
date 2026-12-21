@@ -19,7 +19,7 @@ $timetools_mt_i18n = array(
 );
 ?>
 <section class="tt-tool tt-tool--military" id="converter" aria-labelledby="tt-mt-title" data-tt-military data-i18n="<?php echo esc_attr( wp_json_encode( $timetools_mt_i18n ) ); ?>">
-	<h2 class="tt-tool__title tt-no-toc" id="tt-mt-title"><?php esc_html_e( 'Military time converter', 'timetools-core' ); ?></h2>
+	<h2 class="tt-tool__title tt-no-anchor" id="tt-mt-title"><?php esc_html_e( 'Military time converter', 'timetools-core' ); ?></h2>
 	<div class="tt-mt">
 		<form class="tt-mt__panel" novalidate data-mt="standard">
 			<div class="tt-field">

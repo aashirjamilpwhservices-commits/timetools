@@ -84,6 +84,8 @@ test('built-in logo: header and footer at six widths, accessible name, colours, 
 });
 
 test('default favicons are served', async ({ page, request }) => {
+	// Without a Site Icon (the launch content sets one, e.g. after upgrade.spec restores it).
+	await request.get('/?tt_dev_brand=reset');
 	await page.goto('/');
 	const hrefs = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((ls) => ls.map((l) => l.href));
 	expect(hrefs.some((h) => h.endsWith('/brand/favicon.svg'))).toBeTruthy();

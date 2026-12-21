@@ -58,7 +58,7 @@ function timetools_faq_block_markup( $html, $block ) {
 		}
 		$id   = $item->getAttribute( 'id' );
 		$out .= sprintf(
-			'<details class="tt-faq__item"%1$s><summary class="tt-faq__question"><h3 class="tt-no-toc">%2$s</h3></summary><div class="tt-faq__answer">%3$s</div></details>',
+			'<details class="tt-faq__item"%1$s><summary class="tt-faq__question"><h3 class="tt-no-anchor">%2$s</h3></summary><div class="tt-faq__answer">%3$s</div></details>',
 			$id ? ' id="' . esc_attr( $id ) . '"' : '',
 			wp_kses_post( $question ),
 			wp_kses_post( wpautop( $answer ) )

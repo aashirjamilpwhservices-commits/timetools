@@ -38,7 +38,7 @@ function timetools_tool_card( array $tool, array $args = array() ) {
 			<?php if ( $group ) : ?>
 				<span class="tt-tool-card__group"><?php echo esc_html( $group ); ?></span>
 			<?php endif; ?>
-			<<?php echo esc_html( $heading ); ?> class="tt-tool-card__title tt-no-toc">
+			<<?php echo esc_html( $heading ); ?> class="tt-tool-card__title tt-no-anchor">
 				<a class="tt-tool-card__link" href="<?php echo esc_url( $tool['url'] ); ?>"<?php echo $tool['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tool['title'] ); ?></a>
 			</<?php echo esc_html( $heading ); ?>>
 			<?php if ( '' !== $tool['description'] ) : ?>
@@ -80,12 +80,25 @@ function timetools_tool_page_extras() {
 	$front  = function_exists( 'timetools_core_is_front_tool' ) && timetools_core_is_front_tool();
 
 	if ( $front ) {
-		$tools = timetools_core_popular_tools( $config['home_popular_max'], $id );
+		// While there is no /tools/ page (fewer than archive_min tools) the homepage lists every
+		// other tool; from then on, the Popular ones and a link to all tools.
+		if ( timetools_core_archive_live() ) {
+			$tools = timetools_core_popular_tools( $config['home_popular_max'], $id );
+		} else {
+			$tools = array_values(
+				array_filter(
+					timetools_core_tools(),
+					static function ( $tool ) use ( $id ) {
+						return $tool['id'] !== (int) $id;
+					}
+				)
+			);
+		}
 		if ( ! $tools ) {
 			return;
 		}
 		echo '<section class="tt-tool-section" aria-labelledby="tt-popular-title">';
-		echo '<div class="tt-tool-section__head"><h2 class="tt-tool-section__title tt-no-toc" id="tt-popular-title">' . esc_html__( 'Popular tools', 'timetools-theme' ) . '</h2>';
+		echo '<div class="tt-tool-section__head"><h2 class="tt-tool-section__title tt-no-anchor" id="tt-popular-title">' . esc_html__( 'Popular tools', 'timetools-theme' ) . '</h2>';
 		if ( timetools_core_archive_live() ) {
 			printf( '<a class="tt-tool-section__more" href="%1$s">%2$s%3$s</a>', esc_url( timetools_core_archive_url() ), esc_html__( 'View all tools', 'timetools-theme' ), timetools_icon( 'arrow_forward' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
 		}
@@ -98,7 +111,7 @@ function timetools_tool_page_extras() {
 	$related = timetools_core_related_tools( $id );
 	if ( $related ) {
 		echo '<section class="tt-tool-section" aria-labelledby="tt-related-tools-title">';
-		echo '<div class="tt-tool-section__head"><h2 class="tt-tool-section__title tt-no-toc" id="tt-related-tools-title">' . esc_html__( 'Related tools', 'timetools-theme' ) . '</h2>';
+		echo '<div class="tt-tool-section__head"><h2 class="tt-tool-section__title tt-no-anchor" id="tt-related-tools-title">' . esc_html__( 'Related tools', 'timetools-theme' ) . '</h2>';
 		if ( timetools_core_archive_live() ) {
 			printf( '<a class="tt-tool-section__more" href="%1$s">%2$s%3$s</a>', esc_url( timetools_core_archive_url() ), esc_html__( 'All tools', 'timetools-theme' ), timetools_icon( 'arrow_forward' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
 		}
@@ -109,7 +122,7 @@ function timetools_tool_page_extras() {
 
 	$guides = timetools_core_related_guides( $id, 3 );
 	if ( $guides ) {
-		echo '<section class="tt-related" aria-labelledby="tt-related-guides-title"><h2 class="tt-related__title tt-no-toc" id="tt-related-guides-title">' . esc_html__( 'Related guides', 'timetools-theme' ) . '</h2><div class="tt-grid">';
+		echo '<section class="tt-related" aria-labelledby="tt-related-guides-title"><h2 class="tt-related__title tt-no-anchor" id="tt-related-guides-title">' . esc_html__( 'Related guides', 'timetools-theme' ) . '</h2><div class="tt-grid">';
 		foreach ( $guides as $guide ) {
 			timetools_card( $guide, '', 'h3' );
 		}
@@ -166,4 +179,76 @@ function timetools_tools_page_text() {
 		'title' => __( 'Tools', 'timetools-theme' ),
 		'intro' => '',
 	);
+}
+
+/**
+ * Tool pages: one short intro sentence under the H1. The tool entry's excerpt, or else its
+ * one-line card description (Tool listing box).
+ */
+function timetools_tool_lead() {
+	$post = get_post();
+	if ( ! $post ) {
+		return;
+	}
+	$text = has_excerpt( $post ) ? get_the_excerpt( $post ) : (string) get_post_meta( $post->ID, '_timetools_card_desc', true );
+	$text = trim( wp_strip_all_tags( $text ) );
+	if ( '' !== $text ) {
+		echo '<p class="tt-page-header__lead">' . esc_html( $text ) . '</p>';
+	}
+}
+
+/**
+ * Tool pages: one row of small trust badges under the intro. Every statement is true for
+ * every tool (all calculators run in the browser and send nothing to a server).
+ */
+function timetools_trust_badges() {
+	/**
+	 * Filters the trust badges on tool pages.
+	 *
+	 * @param array[] $badges Each: icon (Material Symbols name), text.
+	 */
+	$badges = (array) apply_filters(
+		'timetools_trust_badges',
+		array(
+			array(
+				'icon' => 'check_circle',
+				'text' => __( 'Free', 'timetools-theme' ),
+			),
+			array(
+				'icon' => 'check_circle',
+				'text' => __( 'No sign-up', 'timetools-theme' ),
+			),
+			array(
+				'icon' => 'lock',
+				'text' => __( 'Entries stay in your browser', 'timetools-theme' ),
+			),
+		)
+	);
+	if ( ! $badges ) {
+		return;
+	}
+	echo '<ul class="tt-badges">';
+	foreach ( $badges as $badge ) {
+		printf( '<li class="tt-badges__item">%1$s%2$s</li>', timetools_icon( isset( $badge['icon'] ) ? $badge['icon'] : 'check_circle' ), esc_html( isset( $badge['text'] ) ? $badge['text'] : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup is static SVG.
+	}
+	echo '</ul>';
+}
+
+/**
+ * Directly below the tool on a tool page: a compact row of links to the other tools (the
+ * same order as Related tools), so visitors reach them without scrolling past the guide.
+ */
+function timetools_more_tools_row() {
+	if ( ! function_exists( 'timetools_core_related_tools' ) || ! is_singular( 'timetools_tool' ) || ! in_the_loop() ) {
+		return;
+	}
+	$tools = timetools_core_related_tools( get_queried_object_id() );
+	if ( ! $tools ) {
+		return;
+	}
+	echo '<nav class="tt-more-tools" aria-label="' . esc_attr__( 'More tools', 'timetools-theme' ) . '"><span class="tt-more-tools__label">' . esc_html__( 'More tools:', 'timetools-theme' ) . '</span><ul class="tt-more-tools__list">';
+	foreach ( $tools as $tool ) {
+		printf( '<li><a class="tt-more-tools__link" href="%1$s">%2$s</a></li>', esc_url( $tool['url'] ), esc_html( $tool['title'] ) );
+	}
+	echo '</ul></nav>';
 }

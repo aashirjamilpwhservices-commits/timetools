@@ -103,11 +103,11 @@ test('timesheet template switches weekly/biweekly, fills dates, prints only the 
 	await page.screenshot({ path: shot('timesheet-template-print.png'), fullPage: true });
 });
 
-test('every content page has one H1, a TOC, one FAQ section matching the FAQ schema', async ({ page }) => {
+test('every content page has one H1, no TOC, one FAQ section matching the FAQ schema', async ({ page }) => {
 	for (const url of ['/', '/military-time-chart/', '/what-is-a-timesheet/', '/timesheet-template/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/']) {
 		await page.goto(url);
 		await expect(page.locator('h1'), url).toHaveCount(1);
-		await expect(page.locator('.tt-toc'), url).toHaveCount(1);
+		await expect(page.locator('.tt-toc'), url).toHaveCount(0);
 		const visible = await page.locator('.tt-faq__item .tt-faq__question').allTextContents();
 		expect(visible.length, url).toBeGreaterThanOrEqual(5);
 		const schema = await page.evaluate(() => {

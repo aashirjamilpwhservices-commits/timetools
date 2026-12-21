@@ -40,7 +40,7 @@ if ( ! function_exists( 'timetools_core_tc_icon' ) ) {
 	function timetools_core_tc_time_field( $id, $label_id, $context, $mer, $name ) {
 		?>
 		<span class="tt-tc-time">
-			<input class="tt-input tt-tc-time__input" type="text" id="<?php echo esc_attr( $id ); ?>" data-field="<?php echo esc_attr( $name ); ?>" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" placeholder="<?php echo esc_attr( 'in' === $name || 'lunchOut' === $name ? '9:00' : '5:00' ); ?>" aria-labelledby="<?php echo esc_attr( $context . ' ' . $label_id ); ?>">
+			<input class="tt-input tt-tc-time__input" type="text" id="<?php echo esc_attr( $id ); ?>" data-field="<?php echo esc_attr( $name ); ?>" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" placeholder="<?php echo esc_attr( 'in' === $name || 'lunchOut' === $name ? '9:00' : '5:00' ); ?>"" aria-labelledby="<?php echo esc_attr( $context . ' ' . $label_id ); ?>">
 			<select class="tt-select tt-tc-time__mer" data-field="<?php echo esc_attr( $name ); ?>Mer" aria-labelledby="<?php echo esc_attr( $context . ' ' . $label_id . ' tt-tc-ampm' ); ?>">
 				<option value="am"<?php selected( $mer, 'am' ); ?>><?php esc_html_e( 'AM', 'timetools-core' ); ?></option>
 				<option value="pm"<?php selected( $mer, 'pm' ); ?>><?php esc_html_e( 'PM', 'timetools-core' ); ?></option>
@@ -100,7 +100,7 @@ if ( ! function_exists( 'timetools_core_tc_icon' ) ) {
 			</div>
 			<div class="tt-tc-day__break" data-break-minutes>
 				<label class="tt-tc-cell__label" id="<?php echo esc_attr( $base . '-break-label' ); ?>" for="<?php echo esc_attr( $base . '-break' ); ?>"><?php esc_html_e( 'Unpaid break (min)', 'timetools-core' ); ?></label>
-				<input class="tt-input tt-tc-break" type="text" id="<?php echo esc_attr( $base . '-break' ); ?>" data-field="breakMinutes" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="0" aria-labelledby="<?php echo esc_attr( $base . '-name ' . $base . '-break-label' ); ?>">
+				<input class="tt-input tt-tc-break" type="text" id="<?php echo esc_attr( $base . '-break' ); ?>" data-field="breakMinutes" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="<?php esc_attr_e( 'e.g. 30', 'timetools-core' ); ?>" aria-labelledby="<?php echo esc_attr( $base . '-name ' . $base . '-break-label' ); ?>">
 			</div>
 			<div class="tt-tc-day__lunch" data-break-punches hidden>
 				<div class="tt-tc-cell">
@@ -113,8 +113,8 @@ if ( ! function_exists( 'timetools_core_tc_icon' ) ) {
 				</div>
 			</div>
 			<div class="tt-tc-day__actions">
+				<button type="button" class="tt-button tt-button--secondary tt-button--small tt-tc-copy" data-action="copy-previous" aria-describedby="<?php echo esc_attr( $base . '-name' ); ?>"><?php timetools_core_tc_icon( 'content_copy' ); ?><?php esc_html_e( 'Same as previous day', 'timetools-core' ); ?></button>
 				<button type="button" class="tt-button tt-button--ghost tt-button--small" data-action="add-shift" aria-describedby="<?php echo esc_attr( $base . '-name' ); ?>"><?php timetools_core_tc_icon( 'add' ); ?><?php esc_html_e( 'Add shift', 'timetools-core' ); ?></button>
-				<button type="button" class="tt-button tt-button--ghost tt-button--small" data-action="copy-previous" aria-describedby="<?php echo esc_attr( $base . '-name' ); ?>"><?php timetools_core_tc_icon( 'content_copy' ); ?><?php esc_html_e( 'Same as previous day', 'timetools-core' ); ?></button>
 			</div>
 			<p class="tt-tc-day__msg" id="<?php echo esc_attr( $base . '-msg' ); ?>" data-day-msg></p>
 		</fieldset>
@@ -130,10 +130,16 @@ $timetools_tc_config = array(
 		'day'             => __( 'Day %d', 'timetools-core' ),
 		/* translators: %d: week number in the pay period. */
 		'week'            => __( 'Week %d', 'timetools-core' ),
-		'confirmClear'    => __( 'Clear every entry and setting on this time card? This cannot be undone.', 'timetools-core' ),
+		'noEntries'       => __( 'No hours entered yet.', 'timetools-core' ),
 		'cleared'         => __( 'Time card cleared.', 'timetools-core' ),
 		/* translators: 1: total hours h:mm, 2: decimal hours, 3: regular decimal hours, 4: overtime decimal hours. */
 		'summary'         => __( 'Total %1$s hours (%2$s), %3$s regular, %4$s overtime.', 'timetools-core' ),
+		/* translators: %s: gross pay amount. */
+		'summaryPay'      => __( 'Gross pay estimate %s.', 'timetools-core' ),
+		/* translators: %s: hourly rate. */
+		'hintRate'        => __( '%s an hour', 'timetools-core' ),
+		'hintNoRate'      => __( 'add an hourly rate for pay', 'timetools-core' ),
+		'hintMore'        => __( 'breaks, rounding, format', 'timetools-core' ),
 		'csvDone'         => __( 'CSV file downloaded.', 'timetools-core' ),
 		'copied'          => __( 'Copied', 'timetools-core' ),
 		'copyDone'        => __( 'Copied. Paste it into Excel or Google Sheets.', 'timetools-core' ),
@@ -201,7 +207,7 @@ $timetools_tc_config = array(
 ?>
 <section class="tt-tool tt-tool--time-card" id="calculator" aria-labelledby="tt-tool-title" data-tt-time-card data-config="<?php echo esc_attr( wp_json_encode( $timetools_tc_config ) ); ?>">
 	<span class="screen-reader-text" id="tt-tc-ampm"><?php esc_html_e( 'AM or PM', 'timetools-core' ); ?></span>
-	<h2 class="tt-tool__title tt-no-toc" id="tt-tool-title"><?php esc_html_e( 'Time card calculator', 'timetools-core' ); ?></h2>
+	<h2 class="tt-tool__title tt-no-anchor" id="tt-tool-title"><?php esc_html_e( 'Weekly or biweekly time card', 'timetools-core' ); ?></h2>
 
 	<form class="tt-tc" novalidate aria-describedby="tt-tc-privacy">
 		<div class="tt-tc-settings">
@@ -218,26 +224,26 @@ $timetools_tc_config = array(
 				<label class="tt-field__label" for="tt-tc-start"><?php esc_html_e( 'First day of the workweek', 'timetools-core' ); ?></label>
 				<input class="tt-input" type="date" id="tt-tc-start" data-setting="startDate">
 			</div>
-			<div class="tt-field">
-				<label class="tt-field__label" for="tt-tc-ot"><?php esc_html_e( 'Overtime rule', 'timetools-core' ); ?></label>
-				<select class="tt-select" id="tt-tc-ot" data-setting="overtimeRule" aria-describedby="tt-tc-ot-help">
-					<option value="federal"><?php esc_html_e( 'Federal (weekly)', 'timetools-core' ); ?></option>
-					<option value="california"><?php esc_html_e( 'California (daily + weekly)', 'timetools-core' ); ?></option>
-					<option value="custom"><?php esc_html_e( 'Custom thresholds', 'timetools-core' ); ?></option>
-					<option value="none"><?php esc_html_e( 'No overtime', 'timetools-core' ); ?></option>
-				</select>
-				<p class="tt-field__help" id="tt-tc-ot-help" data-ot-help><?php esc_html_e( 'Each workweek is counted on its own.', 'timetools-core' ); ?></p>
-			</div>
-			<div class="tt-field">
-				<label class="tt-field__label" for="tt-tc-rate"><?php esc_html_e( 'Hourly rate (optional)', 'timetools-core' ); ?></label>
-				<input class="tt-input" type="text" id="tt-tc-rate" data-setting="rate" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="<?php esc_attr_e( 'e.g. 18.50', 'timetools-core' ); ?>" aria-describedby="tt-tc-rate-help">
-				<p class="tt-field__help" id="tt-tc-rate-help"><?php esc_html_e( 'For a gross pay estimate in US dollars.', 'timetools-core' ); ?></p>
-			</div>
 		</div>
 
 		<details class="tt-tc-more">
-			<summary class="tt-tc-more__summary"><?php esc_html_e( 'More options', 'timetools-core' ); ?> <span class="tt-tc-more__hint"><?php esc_html_e( 'breaks, rounding, time format, name', 'timetools-core' ); ?></span><?php timetools_core_tc_icon( 'keyboard_arrow_down' ); ?></summary>
+			<summary class="tt-tc-more__summary"><?php esc_html_e( 'More options', 'timetools-core' ); ?> <span class="tt-tc-more__hint" data-more-hint><?php esc_html_e( 'overtime rule, hourly rate, breaks, rounding, format', 'timetools-core' ); ?></span><?php timetools_core_tc_icon( 'keyboard_arrow_down' ); ?></summary>
 			<div class="tt-tc-settings">
+			<div class="tt-field">
+					<label class="tt-field__label" for="tt-tc-ot"><?php esc_html_e( 'Overtime rule', 'timetools-core' ); ?></label>
+					<select class="tt-select" id="tt-tc-ot" data-setting="overtimeRule" aria-describedby="tt-tc-ot-help">
+						<option value="federal"><?php esc_html_e( 'Federal (weekly)', 'timetools-core' ); ?></option>
+						<option value="california"><?php esc_html_e( 'California (daily + weekly)', 'timetools-core' ); ?></option>
+						<option value="custom"><?php esc_html_e( 'Custom thresholds', 'timetools-core' ); ?></option>
+						<option value="none"><?php esc_html_e( 'No overtime', 'timetools-core' ); ?></option>
+					</select>
+					<p class="tt-field__help" id="tt-tc-ot-help" data-ot-help><?php esc_html_e( 'Each workweek is counted on its own.', 'timetools-core' ); ?></p>
+				</div>
+				<div class="tt-field">
+					<label class="tt-field__label" for="tt-tc-rate"><?php esc_html_e( 'Hourly rate (optional)', 'timetools-core' ); ?></label>
+					<input class="tt-input" type="text" id="tt-tc-rate" data-setting="rate" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="<?php esc_attr_e( 'e.g. 18.50', 'timetools-core' ); ?>" aria-describedby="tt-tc-rate-help">
+					<p class="tt-field__help" id="tt-tc-rate-help"><?php esc_html_e( 'For a gross pay estimate in US dollars.', 'timetools-core' ); ?></p>
+				</div>
 				<div class="tt-field">
 					<label class="tt-field__label" for="tt-tc-breaks"><?php esc_html_e( 'Enter breaks as', 'timetools-core' ); ?></label>
 					<select class="tt-select" id="tt-tc-breaks" data-setting="breakMethod">
@@ -298,22 +304,32 @@ $timetools_tc_config = array(
 			</div>
 		</details>
 
+		<p class="tt-tc-hint" id="tt-tc-hint"><?php esc_html_e( 'Type times like 9:00 or 930 and pick AM or PM. Grey times are only examples.', 'timetools-core' ); ?></p>
+		<div class="tt-tc-entry">
 		<div class="tt-tc-days" data-days>
 			<?php
 			for ( $timetools_d = 0; $timetools_d < 7; $timetools_d++ ) {
 				if ( 0 === $timetools_d ) {
-					echo '<h3 class="tt-tc-week tt-no-toc" data-week-heading hidden>' . esc_html( sprintf( $timetools_tc_config['i18n']['week'], 1 ) ) . '</h3>';
+					echo '<h3 class="tt-tc-week tt-no-anchor" data-week-heading hidden>' . esc_html( sprintf( $timetools_tc_config['i18n']['week'], 1 ) ) . '</h3>';
 				}
 				timetools_core_tc_day( $timetools_d );
 			}
 			?>
 		</div>
+		<div class="tt-tc-bar" data-bar aria-hidden="true">
+			<span class="tt-tc-bar__item"><span class="tt-tc-bar__label"><?php esc_html_e( 'Total', 'timetools-core' ); ?></span><span class="tt-tc-bar__value" data-bar-out="total">0.00</span></span>
+			<span class="tt-tc-bar__item"><span class="tt-tc-bar__label"><?php esc_html_e( 'Regular', 'timetools-core' ); ?></span><span class="tt-tc-bar__value" data-bar-out="regular">0.00</span></span>
+			<span class="tt-tc-bar__item"><span class="tt-tc-bar__label"><?php esc_html_e( 'Overtime', 'timetools-core' ); ?></span><span class="tt-tc-bar__value" data-bar-out="overtime">0.00</span></span>
+			<span class="tt-tc-bar__item" data-bar-pay hidden><span class="tt-tc-bar__label"><?php esc_html_e( 'Gross pay', 'timetools-core' ); ?></span><span class="tt-tc-bar__value" data-bar-out="pay"></span></span>
+		</div>
+		</div>
 		<template data-template="day"><?php timetools_core_tc_day( '__D__' ); ?></template>
 		<template data-template="shift"><?php timetools_core_tc_shift( '__D__', '__S__' ); ?></template>
 
+		<div class="tt-tc-side">
 		<div class="tt-result tt-tc-result" data-result>
 			<div class="tt-result__header">
-				<h3 class="tt-result__title tt-no-toc"><?php esc_html_e( 'Pay period totals', 'timetools-core' ); ?></h3>
+				<h3 class="tt-result__title tt-no-anchor"><?php esc_html_e( 'Pay period totals', 'timetools-core' ); ?></h3>
 				<span class="tt-tc-result__rule" data-result-rule></span>
 			</div>
 			<div class="tt-result__total">
@@ -346,9 +362,17 @@ $timetools_tc_config = array(
 			<button type="button" class="tt-button" data-action="print"><?php timetools_core_tc_icon( 'print' ); ?><?php esc_html_e( 'Print or save as PDF', 'timetools-core' ); ?></button>
 			<button type="button" class="tt-button tt-button--secondary" data-action="csv"><?php timetools_core_tc_icon( 'download' ); ?><?php esc_html_e( 'Download CSV', 'timetools-core' ); ?></button>
 			<button type="button" class="tt-button tt-button--secondary" data-action="copy"><?php timetools_core_tc_icon( 'content_copy' ); ?><span data-copy-label><?php esc_html_e( 'Copy for Excel or Sheets', 'timetools-core' ); ?></span></button>
-			<button type="button" class="tt-button tt-button--danger" data-action="clear"><?php timetools_core_tc_icon( 'delete' ); ?><?php esc_html_e( 'Clear all', 'timetools-core' ); ?></button>
+			<button type="button" class="tt-button tt-button--danger" data-action="clear" aria-expanded="false" aria-controls="tt-tc-confirm"><?php timetools_core_tc_icon( 'delete' ); ?><?php esc_html_e( 'Clear all', 'timetools-core' ); ?></button>
+		</div>
+		<div class="tt-tc-confirm" id="tt-tc-confirm" data-confirm role="group" aria-labelledby="tt-tc-confirm-text" hidden>
+			<p class="tt-tc-confirm__text" id="tt-tc-confirm-text"><?php esc_html_e( 'Clear every entry and setting on this time card, including what is saved in this browser? This cannot be undone.', 'timetools-core' ); ?></p>
+			<div class="tt-tc-confirm__actions">
+				<button type="button" class="tt-button tt-button--danger tt-button--small" data-action="clear-confirm"><?php esc_html_e( 'Yes, clear all', 'timetools-core' ); ?></button>
+				<button type="button" class="tt-button tt-button--secondary tt-button--small" data-action="clear-cancel"><?php esc_html_e( 'Cancel', 'timetools-core' ); ?></button>
+			</div>
 		</div>
 		<p class="tt-tc-privacy" id="tt-tc-privacy"><?php timetools_core_tc_icon( 'lock' ); ?><?php esc_html_e( 'Your entries stay in this browser. They are saved on this device only and never sent to a server.', 'timetools-core' ); ?></p>
+		</div>
 		<noscript><p class="tt-callout tt-callout--warning"><?php esc_html_e( 'The calculator needs JavaScript turned on.', 'timetools-core' ); ?></p></noscript>
 	</form>
 	<div class="tt-timesheet" data-timesheet aria-hidden="true"></div>

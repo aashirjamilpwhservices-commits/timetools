@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <section class="tt-tool tt-tool--template" id="template" aria-labelledby="tt-ts-title" data-tt-template>
-	<h2 class="tt-tool__title tt-no-toc" id="tt-ts-title"><?php esc_html_e( 'Printable timesheet template', 'timetools-core' ); ?></h2>
+	<h2 class="tt-tool__title tt-no-anchor" id="tt-ts-title"><?php esc_html_e( 'Fill in and print your timesheet', 'timetools-core' ); ?></h2>
 	<form class="tt-ts-controls" novalidate>
 		<div class="tt-field">
 			<label class="tt-field__label" for="tt-ts-weeks"><?php esc_html_e( 'Template', 'timetools-core' ); ?></label>

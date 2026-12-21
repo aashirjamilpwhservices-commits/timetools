@@ -121,18 +121,34 @@ function initTimeCard(root) {
 	let card = loadCard();
 	let result = null;
 
+	// An untouched card is not stored at all, so a cleared card leaves nothing behind.
 	const save = debounce(() => {
 		try {
-			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(card));
+			const json = JSON.stringify(card);
+			if (json === JSON.stringify(freshCard())) window.localStorage.removeItem(STORAGE_KEY);
+			else window.localStorage.setItem(STORAGE_KEY, json);
 		} catch (e) {
 			// Storage full or blocked (private mode): the calculator still works for this visit.
 		}
 	}, 300);
 
+	/** The spoken summary of the totals shown on screen (same numbers, same rounding). */
+	function summaryText() {
+		if (!result || !result.hasData) return t.noEntries || '';
+		const tot = result.totals;
+		let text = sprintf(t.summary, formatHM(tot.worked), formatDecimal(tot.worked), formatDecimal(tot.regular), formatDecimal(tot.overtime + tot.double));
+		if (result.pay) text += ` ${sprintf(t.summaryPay, formatMoney(result.pay.total, currency, locale))}`;
+		return text;
+	}
+	// Short pause so a screen reader is not interrupted on every keystroke; the text
+	// always ends up equal to the visible totals.
+	let lastSummary = '';
 	const announce = debounce(() => {
-		if (!result || !result.hasData) return;
-		live.textContent = sprintf(t.summary, formatHM(result.totals.worked), formatDecimal(result.totals.worked), formatDecimal(result.totals.regular), formatDecimal(result.totals.overtime + result.totals.double));
-	}, 1200);
+		const text = summaryText();
+		if (text === lastSummary && live.textContent === text) return;
+		lastSummary = text;
+		live.textContent = text;
+	}, 600);
 
 	/* ---------------------------------------------------------- structure */
 
@@ -225,6 +241,12 @@ function initTimeCard(root) {
 		auto.querySelectorAll('input').forEach((i) => (i.disabled = !card.autoDeduct.enabled));
 		auto.classList.toggle('is-disabled', !card.autoDeduct.enabled);
 		q('[data-ot-help]').textContent = (t.otHelp || {})[card.overtimeRule] || '';
+		const rate = String(card.rate || '').trim();
+		q('[data-more-hint]').textContent = [
+			((t.rules || {})[card.overtimeRule] || '').split(':')[0],
+			rate ? sprintf(t.hintRate, `$${rate}`) : t.hintNoRate,
+			t.hintMore,
+		].filter(Boolean).join(' · ');
 	}
 
 	function readField(input) {
@@ -357,6 +379,14 @@ function initTimeCard(root) {
 		}
 
 		out('ot-mult', card.overtimeRule === 'custom' && card.customRate === '2' ? '2' : '1.5');
+
+		// Sticky totals bar (a visual copy of the result panel; screen readers get the panel).
+		const bar = (name, text) => (q(`[data-bar-out="${name}"]`).textContent = text);
+		bar('total', formatDecimal(tot.worked));
+		bar('regular', formatDecimal(tot.regular));
+		bar('overtime', formatDecimal(tot.overtime + tot.double));
+		q('[data-bar-pay]').hidden = !result.pay;
+		if (result.pay) bar('pay', formatMoney(result.pay.total, currency, locale));
 
 		const payBox = q('[data-pay]');
 		payBox.hidden = !result.pay;
@@ -508,8 +538,18 @@ function initTimeCard(root) {
 				fallback();
 			}
 		},
-		clear() {
-			if (!window.confirm(t.confirmClear)) return;
+		// Clear all asks first, on the page (no browser dialog): Yes clears, Cancel or Escape keeps.
+		clear(dayNode, d, button) {
+			const box = q('[data-confirm]');
+			box.hidden = false;
+			button.setAttribute('aria-expanded', 'true');
+			box.querySelector('[data-action="clear-cancel"]').focus();
+		},
+		'clear-cancel'() {
+			closeConfirm();
+		},
+		'clear-confirm'() {
+			closeConfirm(false);
 			try {
 				window.localStorage.removeItem(STORAGE_KEY);
 			} catch (e) {
@@ -519,10 +559,19 @@ function initTimeCard(root) {
 			writeDom();
 			render();
 			q('.tt-tc-more').open = false;
+			lastSummary = t.cleared;
 			live.textContent = t.cleared;
-			focusFirst(daysBox);
+			q('#tt-tc-weeks').focus();
 		},
 	};
+
+	function closeConfirm(refocus = true) {
+		const box = q('[data-confirm]');
+		const button = q('[data-action="clear"]');
+		box.hidden = true;
+		button.setAttribute('aria-expanded', 'false');
+		if (refocus) button.focus();
+	}
 
 	/* ------------------------------------------------------------- events */
 
@@ -539,6 +588,10 @@ function initTimeCard(root) {
 		render();
 	});
 	form.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && !q('[data-confirm]').hidden) {
+			closeConfirm();
+			return;
+		}
 		// Enter in a text field moves on instead of submitting the form.
 		if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') {
 			e.preventDefault();

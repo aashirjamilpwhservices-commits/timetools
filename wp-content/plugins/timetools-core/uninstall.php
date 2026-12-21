@@ -18,9 +18,15 @@ delete_option( 'timetools_core_flush_rewrites' );
 delete_option( 'timetools_core_tool_sitemap_set' );
 delete_option( 'timetools_core_version' );
 delete_option( 'timetools_core_new_tool_drafts' );
+delete_option( 'timetools_core_edited_tools' );
 
 if ( defined( 'TIMETOOLS_CORE_REMOVE_SETTINGS' ) && TIMETOOLS_CORE_REMOVE_SETTINGS ) {
 	delete_option( 'timetools_front_tool' );
 	delete_option( 'timetools_tools_title' );
 	delete_option( 'timetools_tools_intro' );
+	delete_option( 'timetools_ad_publisher' );
+	delete_option( 'timetools_ads_live' );
+	delete_option( 'timetools_ad_unit_below_tool' );
+	delete_option( 'timetools_ad_unit_in_content' );
+	delete_option( 'timetools_ad_unit_footer' );
 }

@@ -111,6 +111,9 @@ add_action(
  *                       site lacks), edits the Military Time Chart title (an owner edit that
  *                       must survive), sets the stored plugin version back, then runs the
  *                       upgrade routine. Prints JSON.
+ * ?tt_dev_upgrade=refresh gives Time to Decimal its v1.0.0 shape (an extra intro, no stored
+ *                       hash, never edited) and adds an owner note to Hours Calculator, then
+ *                       runs the upgrade: the first is refreshed, the second kept. Prints JSON.
  * ?tt_dev_upgrade=restore reinstalls the launch content (update mode), as on dev start.
  */
 add_action(
@@ -124,6 +127,28 @@ add_action(
 			timetools_core_install_launch_content( 'update' );
 			delete_option( 'timetools_core_new_tool_drafts' );
 			wp_send_json( array( 'restored' => true ) );
+		}
+		if ( 'refresh' === $mode ) {
+			global $wpdb;
+			$old_td = get_page_by_path( 'time-to-decimal', OBJECT, 'timetools_tool' );
+			$owner  = get_page_by_path( 'hours-calculator', OBJECT, 'timetools_tool' );
+			$fresh  = $old_td->post_content;
+			$wpdb->update( $wpdb->posts, array( 'post_content' => '<p class="tt-tool-intro">Old intro.</p>' . $fresh, 'post_modified_gmt' => $old_td->post_date_gmt ), array( 'ID' => $old_td->ID ) ); // phpcs:ignore
+			delete_post_meta( $old_td->ID, '_timetools_launch_hash' );
+			$owner_content = $owner->post_content . '<p>Owner note.</p>';
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $owner_content ), array( 'ID' => $owner->ID ) ); // phpcs:ignore
+			clean_post_cache( $old_td->ID );
+			clean_post_cache( $owner->ID );
+			update_option( 'timetools_core_version', '0.0.1', false );
+			timetools_core_maybe_upgrade();
+			wp_send_json(
+				array(
+					'refreshed' => get_post_field( 'post_content', $old_td->ID, 'raw' ) === $fresh,
+					'kept'      => get_post_field( 'post_content', $owner->ID, 'raw' ) === $owner_content,
+					'edited'    => array_map( 'intval', (array) get_option( 'timetools_core_edited_tools', array() ) ),
+					'owner_id'  => (int) $owner->ID,
+				)
+			);
 		}
 		$old = get_page_by_path( 'hours-from-now', OBJECT, 'timetools_tool' );
 		if ( 'rerun' === $mode ) {
@@ -212,4 +237,34 @@ add_action(
 		}
 	},
 	20
+);
+
+/**
+ * Ads checks (dev only).
+ * ?tt_dev_ads=id    saves a test publisher ID only (ads stay off).
+ * ?tt_dev_ads=live  saves the ID, ad units for all three positions and switches ads on.
+ * ?tt_dev_ads=off   removes every ads setting.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( ! isset( $_GET['tt_dev_ads'] ) ) { // phpcs:ignore
+			return;
+		}
+		$mode = sanitize_key( wp_unslash( $_GET['tt_dev_ads'] ) ); // phpcs:ignore
+		foreach ( array( 'timetools_ad_publisher', 'timetools_ads_live', 'timetools_ad_unit_below_tool', 'timetools_ad_unit_in_content', 'timetools_ad_unit_footer' ) as $option ) {
+			delete_option( $option );
+		}
+		if ( 'id' === $mode || 'live' === $mode ) {
+			update_option( 'timetools_ad_publisher', 'pub-1234567890123456' );
+		}
+		if ( 'live' === $mode ) {
+			update_option( 'timetools_ads_live', true );
+			update_option( 'timetools_ad_unit_below_tool', '1111111111' );
+			update_option( 'timetools_ad_unit_in_content', '2222222222' );
+			update_option( 'timetools_ad_unit_footer', '3333333333' );
+		}
+		wp_send_json( array( 'ads' => $mode ) );
+	},
+	1
 );

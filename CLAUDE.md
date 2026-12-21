@@ -45,7 +45,7 @@ Source paths: `wp-content/themes/timetools-theme/`, `wp-content/plugins/timetool
 - Zero third-party requests on a normal page view. Poppins is self-hosted WOFF2 in the
   theme; icons are Google Material Symbols as self-hosted inline SVG/sprite. No Google
   Fonts, no CDNs, no hard-coded analytics.
-- Shared components are built once and reused everywhere (FAQ accordion, TOC, card,
+- Shared components are built once and reused everywhere (FAQ accordion, card,
   button, form field, callout, table, breadcrumb, result panel). New variant → add it to
   the design system and `docs/components.md`.
 - Calculations: pure JS module, no DOM, **integer minutes internally**. Calculator inputs
@@ -63,6 +63,21 @@ Source paths: `wp-content/themes/timetools-theme/`, `wp-content/plugins/timetool
 - **Niche (owner, 2026-12-17):** strictly Time & Hours. Calculators, converters and templates
   only when the topic is time, hours, shifts, timesheets or pay-time. Never add an unrelated
   tool; if the owner asks for one, warn first.
+- **No table of contents (owner, 2026-12-17):** the site has no TOC component and no
+  "On this page" sidebar. Every page is one centred column; text stays at the reading width
+  (`--tt-width-prose`), only the tool may be wider. Headings keep their anchor IDs
+  (`inc/anchors.php`, same algorithm as before) so existing `#section` links keep working.
+- **Tool first (owner, 2026-12-17, updated 2026-12-21):** every tool page, through the shared
+  template, shows breadcrumbs (if any) → H1 → one intro sentence (the entry's excerpt) →
+  trust badges → the tool → a "More tools" link row → how to use, method, examples, FAQ,
+  sources → author and full last-updated date → related tools. No summary boxes ("What this
+  tool does", "How to use it", "What's included") above or around the tool. The tool's H2
+  never repeats the H1. The tool's first inputs must be on the first screen at 1280 and
+  1440 and right below the header on phones (tested in `layout.spec.js`, `tool-page.spec.js`).
+- **Ads (owner, 2026-12-21):** AdSense is prepared but off (Settings → Ads in the plugin). While
+  off, the zero-third-party rule holds. Ad slots only below a tool, between content sections
+  and above the footer; never above or inside a tool's form. The privacy policy is never
+  changed automatically: a new policy needs the owner's approval (`docs/privacy-policy-adsense-draft.md`).
 - **One control, one job:** a link only navigates; a menu button only opens/closes its list.
 - **Crawlable navigation:** every navigation, dropdown, footer, card and related link is a real
   `<a href>` in the server-rendered HTML (dropdown links in the markup, hidden until opened), so

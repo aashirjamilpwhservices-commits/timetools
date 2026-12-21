@@ -1,0 +1,71 @@
+// Shared tool-page template and site-wide links (owner fixes, December 2026): H1 → one intro
+// sentence → trust badges → tool → "More tools" row; author and full last-updated date
+// after the content; every tool on the homepage; every guide in the footer; no tool H2
+// that repeats the H1; thin category/tag archives noindex and out of the sitemap.
+const { test, expect } = require('@playwright/test');
+
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/'];
+
+test('tool pages: intro sentence, badges, tool, More tools row, full date at the end', async ({ page }) => {
+	for (const url of TOOL_PAGES) {
+		await page.goto(url);
+		const header = page.locator('.tt-page-header');
+		await expect(header.locator('.tt-page-header__lead'), url).toHaveCount(1);
+		const lead = (await header.locator('.tt-page-header__lead').textContent()).trim();
+		expect(lead.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length, `${url} one sentence`).toBe(1);
+		await expect(header.locator('.tt-badges li'), url).toHaveText(['Free', 'No sign-up', 'Entries stay in your browser']);
+		await expect(header.locator('.tt-byline'), url).toHaveCount(0);
+		// The tool's H2 never repeats the H1.
+		const h1 = (await page.locator('h1').textContent()).trim().toLowerCase();
+		const h2 = (await page.locator('.tt-tool__title').first().textContent()).trim().toLowerCase();
+		expect(h2, url).not.toBe(h1);
+		// Links to the other tools right below the tool.
+		const row = page.locator('.tt-tool + .tt-more-tools');
+		await expect(row, url).toHaveCount(1);
+		expect(await row.locator('a').count(), url).toBeGreaterThanOrEqual(5);
+		// Author and full last-updated date after the content.
+		const byline = page.locator('.tt-article-footer .tt-byline');
+		await expect(byline, url).toContainText(/Last updated [A-Z][a-z]+ \d{1,2}, \d{4}/);
+	}
+});
+
+test('homepage lists every other tool; guides keep the byline at the top', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('#tt-popular-title')).toHaveText('Popular tools');
+	await expect(page.locator('.tt-tool-section .tt-tool-card, .tt-tool-section [class*="tool-card"]').first()).toBeVisible();
+	const links = await page.locator('.tt-tool-section a[href]').evaluateAll((as) => [...new Set(as.map((a) => new URL(a.href).pathname))]);
+	for (const p of TOOL_PAGES.slice(1)) expect(links, p).toContain(p);
+	await page.goto('/how-to-calculate-overtime-pay/');
+	await expect(page.locator('.tt-page-header .tt-byline')).toContainText(/Last updated [A-Z][a-z]+ \d{1,2}, \d{4}/);
+});
+
+test('footer lists every guide and every tool on every page', async ({ page }) => {
+	for (const url of ['/', '/about-us/']) {
+		await page.goto(url);
+		const guides = await page.locator('.tt-footer nav[aria-label="Guides"] a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
+		for (const p of ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/', '/blog/']) expect(guides, `${url} ${p}`).toContain(p);
+		await expect(page.locator('.tt-footer nav[aria-label="Tools"] a'), url).toHaveCount(6);
+		for (const p of ['/about-us/', '/contact/', '/privacy-policy/', '/terms/']) {
+			await expect(page.locator(`.tt-footer a[href$="${p}"]`).first(), `${url} ${p}`).toBeAttached();
+		}
+	}
+});
+
+test('About lists all six tools', async ({ page }) => {
+	await page.goto('/about-us/');
+	for (const p of TOOL_PAGES) await expect(page.locator(`.tt-prose a[href$="${p === '/' ? new URL(page.url()).origin + '/' : p}"]`).first(), p).toBeAttached();
+	await expect(page.locator('.tt-prose')).not.toContainText(/\b3 (free )?tools\b/i);
+	await expect(page.locator('h2', { hasText: 'Corrections policy' })).toBeVisible();
+});
+
+test('thin category and tag archives: noindex, follow and not in the sitemap', async ({ request }) => {
+	for (const p of ['/category/overtime-pay-rules/', '/tag/overtime/']) {
+		const html = await (await request.get(p)).text();
+		const robots = html.match(/<meta name="robots" content="([^"]*)"/)[1];
+		expect(robots, p).toContain('noindex');
+		expect(robots, p).toContain('follow');
+	}
+	const index = await (await request.get('/sitemap_index.xml')).text();
+	expect(index).not.toContain('category-sitemap');
+	expect(index).not.toContain('post_tag-sitemap');
+});

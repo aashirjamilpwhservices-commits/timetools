@@ -130,8 +130,12 @@ for (const p of PAGES) {
 	});
 }
 
-// Wide screens: pages with a table of contents use a sticky sidebar; others are centred.
-test.describe('article layout on wide screens', () => {
+// One centred column on every page: no table of contents, no sidebar. Text keeps a
+// comfortable reading width; on tool pages the tool may be wider (from 1024px).
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/'];
+const READING_PAGES = ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/about-us/', '/contact/'];
+
+test.describe('article layout', () => {
 	test('header stays on one row from 1024 to 1440', async ({ page }) => {
 		for (const width of [1024, 1100, 1200, 1280, 1440]) {
 			await page.setViewportSize({ width, height: 800 });
@@ -142,47 +146,74 @@ test.describe('article layout on wide screens', () => {
 		}
 	});
 
-	test('sidebar TOC from 1024px, inline TOC below', async ({ page }) => {
-		for (const url of ['/', '/military-time-chart/', '/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/']) {
-			await page.setViewportSize({ width: 1440, height: 900 });
+	test('no table of contents or sidebar; centred column at a reading width', async ({ page }) => {
+		for (const url of [...TOOL_PAGES, ...READING_PAGES]) {
 			await page.goto(url);
-			const aside = page.locator('.tt-toc-aside');
-			await expect(aside, url).toBeVisible();
-			await expect(page.locator('.tt-prose .tt-toc'), url).toBeHidden();
-			// Content and sidebar together fill the page container.
-			const [main, side, cont] = await Promise.all([
-				page.locator('.tt-layout__main').boundingBox(),
-				aside.boundingBox(),
-				page.locator('.tt-layout').boundingBox(),
-			]);
-			expect(side.x, url).toBeGreaterThan(main.x + main.width);
-			expect(cont.x + cont.width - (side.x + side.width), url).toBeLessThan(40);
-			// Sticky while reading.
-			await page.mouse.wheel(0, 2500);
-			await expect.poll(async () => (await aside.boundingBox()).y, url).toBeLessThan(40);
-			await page.setViewportSize({ width: 1024, height: 900 });
-			await expect(aside, url).toBeVisible();
-			await page.setViewportSize({ width: 1000, height: 900 });
-			await expect(aside, url).toBeHidden();
-			await expect(page.locator('.tt-prose .tt-toc'), url).toBeVisible();
+			for (const width of WIDTHS) {
+				await page.setViewportSize({ width, height: 900 });
+				await expect(page.locator('.tt-toc, .tt-toc-aside, .tt-layout__aside, .tt-layout--toc'), url).toHaveCount(0);
+				const main = await page.locator('.tt-layout__main').boundingBox();
+				// Centred: equal space left and right (no empty sidebar column).
+				expect(Math.abs(main.x - (width - main.x - main.width)), `${url} ${width}px centred`).toBeLessThan(20);
+				// Reading width: paragraphs never wider than 44rem (704px).
+				const widest = await page.locator('.tt-prose > p').evaluateAll((ps) => Math.max(0, ...ps.map((p) => p.getBoundingClientRect().width)));
+				expect(widest, `${url} ${width}px paragraph width`).toBeLessThanOrEqual(705);
+			}
 		}
 	});
 
-	test('pages without a TOC are centred', async ({ page }) => {
-		await page.setViewportSize({ width: 1440, height: 900 });
-		await page.goto('/contact/');
-		const box = await page.locator('.tt-layout__main').boundingBox();
-		const left = box.x;
-		const right = 1440 - (box.x + box.width);
-		expect(Math.abs(left - right)).toBeLessThan(20);
+	test('tool pages: the tool comes right after the title and byline', async ({ page }) => {
+		for (const url of TOOL_PAGES) {
+			for (const [width, height] of [[360, 800], [390, 844], [1280, 800], [1440, 900]]) {
+				await page.setViewportSize({ width, height });
+				await page.goto(url);
+				await expect(page.locator('h1'), url).toHaveCount(1);
+				// Nothing between the page header (H1 + byline) and the tool.
+				const between = await page.evaluate(() => {
+					const header = document.querySelector('.tt-page-header');
+					const tool = document.querySelector('.tt-prose .tt-tool');
+					if (!header || !tool) return 'missing';
+					const range = document.createRange();
+					range.setStartAfter(header);
+					range.setEndBefore(tool);
+					return range.toString().trim();
+				});
+				expect(between, `${url} ${width}px text before the tool`).toBe('');
+				const head = await page.locator('.tt-page-header').boundingBox();
+				const tool = await page.locator('.tt-prose .tt-tool').first().boundingBox();
+				expect(tool.y - (head.y + head.height), `${url} ${width}px gap`).toBeLessThan(64);
+				// Above the fold: the tool's first input is on the first screen.
+				const field = await page.locator('.tt-prose .tt-tool').first().locator('input:visible, select:visible, textarea:visible').first().boundingBox();
+				expect(field.y + field.height, `${url} ${width}px first input`).toBeLessThanOrEqual(height);
+			}
+		}
 	});
 });
 
-test('time card: clock-in and clock-out stay on one row beside the sidebar', async ({ page }) => {
+test('time card: clock-in and clock-out stay on one row on wide screens', async ({ page }) => {
 	for (const width of [1024, 1100, 1280, 1440]) {
 		await page.setViewportSize({ width, height: 900 });
 		await page.goto('/');
 		const tops = await page.locator('.tt-tc-day').first().locator('.tt-tc-cell').evaluateAll((els) => els.slice(0, 2).map((e) => Math.round(e.getBoundingClientRect().top)));
 		expect(tops[0], `${width}px`).toBe(tops[1]);
 	}
+});
+
+// Every internal link with a #fragment points at an ID that exists on the target page.
+test('no broken internal anchor links', async ({ page, request }) => {
+	const cache = new Map();
+	const broken = [];
+	for (const p of PAGES.filter((x) => !x.status)) {
+		await page.goto(p.path);
+		const hrefs = await page.$$eval('a[href*="#"]', (as) => [...new Set(as.map((a) => a.href))]);
+		for (const href of hrefs) {
+			const u = new URL(href);
+			if (u.origin !== new URL(page.url()).origin || !u.hash || u.hash === '#') continue;
+			const id = decodeURIComponent(u.hash.slice(1));
+			const target = u.origin + u.pathname + u.search;
+			if (!cache.has(target)) cache.set(target, await (await request.get(target)).text());
+			if (!cache.get(target).includes(`id="${id}"`)) broken.push(`${p.path} → ${href}`);
+		}
+	}
+	expect(broken).toEqual([]);
 });

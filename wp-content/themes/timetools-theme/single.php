@@ -1,7 +1,7 @@
 <?php
 /**
  * Single blog post: one H1, featured image (the LCP image: eager, high priority), byline
- * with published and updated dates, content with TOC and FAQ, author box, related posts.
+ * with published and updated dates, content with FAQ, author box, related posts.
  *
  * @package timetools-theme
  */
@@ -17,9 +17,8 @@ while ( have_posts() ) :
 	?>
 	<?php
 	$timetools_content = timetools_get_rendered_content();
-	$timetools_aside   = timetools_toc_aside();
 	?>
-	<div class="tt-container tt-layout<?php echo $timetools_aside ? ' tt-layout--toc' : ''; ?>">
+	<div class="tt-container tt-layout">
 		<div class="tt-layout__main">
 		<?php timetools_breadcrumbs(); ?>
 		<article <?php post_class( 'tt-article' ); ?>>
@@ -35,7 +34,7 @@ while ( have_posts() ) :
 						array(
 							'loading'       => 'eager',
 							'fetchpriority' => 'high',
-							'sizes'         => '(min-width: 80rem) 52rem, (min-width: 64rem) 42rem, (min-width: 48rem) 44rem, 100vw',
+							'sizes'         => '(min-width: 48rem) 44rem, 100vw',
 						)
 					);
 					?>
@@ -55,7 +54,6 @@ while ( have_posts() ) :
 		</article>
 		<?php timetools_related_posts(); ?>
 		</div>
-		<?php echo $timetools_aside; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_* in timetools_toc_list(). ?>
 	</div>
 	<?php
 endwhile;
