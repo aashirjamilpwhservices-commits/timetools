@@ -44,6 +44,7 @@ require_once TIMETOOLS_CORE_DIR . 'tools/timesheet-template/register.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/time-to-decimal/register.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/hours-from-now/register.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/hours-calculator/register.php';
+require_once TIMETOOLS_CORE_DIR . 'tools/no-tax-on-overtime/register.php';
 
 /**
  * Activation: register the post type and ask for a one-time rewrite flush on the next

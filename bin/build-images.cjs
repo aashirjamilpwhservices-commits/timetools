@@ -53,6 +53,12 @@ const graphics = {
 		<div class="row"><span class="muted">Regular 40.00 h × $20.00</span><b>$800.00</b></div>
 		<div class="row"><span class="muted">Overtime 10.00 h × $30.00</span><b>$300.00</b></div>
 		<div class="total"><span>Gross pay</span><span>$1,100.00</span></div></div>`,
+	'no-tax-on-overtime': `<div class="card" style="width:960px">
+		<p class="eyebrow">No tax on overtime: only the premium half counts</p>
+		<div class="row"><span class="muted">1 overtime hour at 1.5 × $25.00</span><b>$37.50</b></div>
+		<div class="row"><span class="muted">Regular part (taxed as usual)</span><b>$25.00</b></div>
+		<div class="row"><span>Premium half (deductible)</span><b style="color:#0f766e">$12.50</b></div>
+		<div class="total"><span>Limit 2025–2028</span><span>$12,500 · $25,000 joint</span></div></div>`,
 	'lunch-break': `<div class="card" style="width:1000px">
 		<p class="eyebrow">A workday with breaks</p>
 		<div style="position:relative;height:120px;margin:30px 0 12px">

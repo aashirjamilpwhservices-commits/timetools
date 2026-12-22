@@ -241,6 +241,31 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 }
 
+/* Feature boxes: short titled boxes in a grid ("What's included", "Why use this calculator"). */
+.tt-feature-grid {
+	display: grid;
+	gap: var(--tt-space-3);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); /* 2 × 2 at tool width */
+	margin: 0 0 var(--tt-space-5);
+}
+.tt-feature {
+	padding: var(--tt-space-4);
+	border: 1px solid var(--tt-border);
+	border-top: 3px solid var(--tt-accent-500);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-raised);
+}
+.tt-prose .tt-feature h3 {
+	margin: 0 0 var(--tt-space-1);
+	font-size: var(--tt-fs-base);
+}
+.tt-feature p {
+	margin: 0;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+	line-height: var(--tt-lh-snug);
+}
+
 /* Callout */
 .tt-callout {
 	display: flex;
@@ -322,6 +347,15 @@
 .tt-table tbody tr:nth-child(even),
 .wp-block-table tbody tr:nth-child(even) {
 	background: var(--tt-surface-soft);
+}
+.tt-table caption,
+.wp-block-table caption {
+	padding: var(--tt-space-3) var(--tt-space-4);
+	border-bottom: 1px solid var(--tt-border);
+	background: var(--tt-accent-50);
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-semibold);
+	text-align: left;
 }
 .wp-block-table figcaption {
 	padding: var(--tt-space-2) var(--tt-space-3);
@@ -817,15 +851,18 @@
 	box-shadow: 0 0 0 3px var(--tt-accent-100);
 }
 
-/* Tool card: icon, group label, name, one-line description, arrow. The name link is
-   stretched over the whole card, so the card is one link (one tab stop). Equal heights. */
+/* Tool card (owner, 2026-12-22): icon top left with the arrow on the same row, then the
+   group label, name and one-line description at the full card width (no narrow text column).
+   The name link is stretched over the whole card, so the card is one link (one tab stop). */
 .tt-tool-card {
 	position: relative;
-	display: flex;
-	align-items: flex-start;
-	gap: var(--tt-space-4);
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-areas: "icon arrow" "body body";
+	align-content: start;
+	gap: var(--tt-space-3);
 	height: 100%;
-	padding: var(--tt-space-4) var(--tt-space-4) var(--tt-space-4) var(--tt-space-4);
+	padding: var(--tt-space-4);
 	border: 1px solid var(--tt-border);
 	border-radius: var(--tt-radius-lg);
 	background: var(--tt-surface-raised);
@@ -833,8 +870,8 @@
 	transition: border-color var(--tt-duration) var(--tt-ease), box-shadow var(--tt-duration) var(--tt-ease), transform var(--tt-duration) var(--tt-ease);
 }
 .tt-tool-card__icon {
+	grid-area: icon;
 	display: grid;
-	flex: 0 0 auto;
 	place-items: center;
 	width: 2.75rem;
 	height: 2.75rem;
@@ -847,8 +884,8 @@
 	height: 1.5rem;
 }
 .tt-tool-card__body {
+	grid-area: body;
 	display: flex;
-	flex: 1 1 auto;
 	flex-direction: column;
 	gap: var(--tt-space-1);
 	min-width: 0;
@@ -886,8 +923,9 @@
 	line-height: var(--tt-lh-snug);
 }
 .tt-tool-card__arrow {
-	flex: 0 0 auto;
-	align-self: center;
+	grid-area: arrow;
+	justify-self: end;
+	align-self: start;
 	color: var(--tt-text-subtle);
 	transition: color var(--tt-duration) var(--tt-ease), transform var(--tt-duration) var(--tt-ease);
 }

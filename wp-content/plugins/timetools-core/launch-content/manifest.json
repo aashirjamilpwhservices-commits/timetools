@@ -1,5 +1,5 @@
 {
-	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type. Tool entries (type timetools_tool) also carry their listing fields: group (a key of toolGroups), icon (Material Symbols name), card (one-line card description), popular and sort. After a plugin update, a tool entry that does not exist yet is created as a draft for review (includes/upgrade.php).",
+	"_readme": "Launch content for the site. Each entry's body is <file> in this folder. Installed by Tools → Launch content (creates only what is missing) and by the dev site setup (updates in place). SEO titles leave room for the separator and site name, which Rank Math appends via %sep% %sitename%. schema: software = Rank Math Software Application (tool pages), article = Rank Math Article, none = no default schema (WebPage only); omitted = Rank Math's default for the post type. Tool entries (type timetools_tool) also carry their listing fields: group (a key of toolGroups), icon (Material Symbols name), card (one-line card description), popular and sort. After a plugin update, a tool entry that does not exist yet is created as a draft for review, or published straight away when it has \"publishOnUpdate\": true (includes/upgrade.php).",
 	"site": {
 		"tagline": "Count your hours. Know your pay."
 	},
@@ -139,6 +139,28 @@
 			"card": "Add and subtract hours and minutes across up to 20 rows.",
 			"popular": false,
 			"sort": 20
+		},
+		{
+			"type": "timetools_tool",
+			"slug": "no-tax-on-overtime-calculator",
+			"file": "no-tax-on-overtime-calculator.html",
+			"title": "No Tax on Overtime Calculator",
+			"excerpt": "Estimate your federal overtime deduction for 2025 to 2028, the tax it saves and the overtime you keep, using the official IRS rules.",
+			"seo": {
+				"focus": "no tax on overtime calculator",
+				"title": "No Tax on Overtime Calculator 2026 – Free & Easy",
+				"description": "Free no tax on overtime calculator. Estimate your overtime tax deduction for 2025-2028 using official IRS rules. Easy to use, instant results."
+			},
+			"schema": "software",
+			"app": "No Tax on Overtime Calculator",
+			"tool": "no-tax-on-overtime",
+			"group": "work-hours",
+			"icon": "percent",
+			"card": "Estimate the federal overtime deduction, the tax it saves and what you keep.",
+			"popular": true,
+			"sort": 30,
+			"image": "no-tax-on-overtime",
+			"publishOnUpdate": true
 		},
 		{
 			"type": "page",
@@ -281,6 +303,11 @@
 			"alt": "Military time chart on a clock face: 1 to 12 on the inner ring and 13 to 23 and 00 on the outer ring, so 3 PM is 1500",
 			"title": "12-hour and 24-hour clock",
 			"caption": "Each afternoon hour on the outer ring is the inner-ring hour plus 12. Noon is 1200; midnight is 0000."
+		},
+		"no-tax-on-overtime": {
+			"alt": "No tax on overtime calculator example: one overtime hour at $37.50 is $25 of regular pay plus a $12.50 premium that can be deducted, up to $12,500 or $25,000 joint",
+			"title": "No tax on overtime: only the premium half counts",
+			"caption": "At time and a half, only the extra half of each overtime hour counts toward the deduction."
 		}
 	},
 	"categories": {

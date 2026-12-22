@@ -4,7 +4,7 @@
 // that repeats the H1; thin category/tag archives noindex and out of the sitemap.
 const { test, expect } = require('@playwright/test');
 
-const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/'];
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/'];
 
 test('tool pages: intro sentence, badges, tool, More tools row, full date at the end', async ({ page }) => {
 	for (const url of TOOL_PAGES) {
@@ -44,14 +44,14 @@ test('footer lists every guide and every tool on every page', async ({ page }) =
 		await page.goto(url);
 		const guides = await page.locator('.tt-footer nav[aria-label="Guides"] a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
 		for (const p of ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/', '/blog/']) expect(guides, `${url} ${p}`).toContain(p);
-		await expect(page.locator('.tt-footer nav[aria-label="Tools"] a'), url).toHaveCount(6);
+		await expect(page.locator('.tt-footer nav[aria-label="Tools"] a'), url).toHaveCount(7);
 		for (const p of ['/about-us/', '/contact/', '/privacy-policy/', '/terms/']) {
 			await expect(page.locator(`.tt-footer a[href$="${p}"]`).first(), `${url} ${p}`).toBeAttached();
 		}
 	}
 });
 
-test('About lists all six tools', async ({ page }) => {
+test('About lists all seven tools', async ({ page }) => {
 	await page.goto('/about-us/');
 	for (const p of TOOL_PAGES) await expect(page.locator(`.tt-prose a[href$="${p === '/' ? new URL(page.url()).origin + '/' : p}"]`).first(), p).toBeAttached();
 	await expect(page.locator('.tt-prose')).not.toContainText(/\b3 (free )?tools\b/i);

@@ -356,4 +356,19 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
   draft only (`docs/privacy-policy-adsense-draft.md`), never published automatically.
 - **Author**: no real author or editor profile exists in the site data, so none was invented;
   bylines show the site name until the owner sets a public display name and bio.
-
+- **Tool page width (owner, 2026-12-22)**: "edge to edge" means every block on a tool page
+  shares the tool's edges, so text there runs to 56rem (72rem on the time card page from
+  1280px, where days and totals need the room). Blog, About and other plain pages keep 44rem.
+- **Tool cards (owner, 2026-12-22)**: stacked (icon and arrow on top, text full width below)
+  everywhere the shared card is used.
+- **No Tax on Overtime Calculator**: published automatically after the plugin update
+  (`publishOnUpdate` in the manifest) because the owner asked for it to go live; other new tools
+  still arrive as drafts. Federal only, USD only (no currency selector: the deduction is a US
+  federal rule). No embed code (no other tool has one). Qualifying surviving spouse is not
+  offered; it uses the joint figures, so such filers can choose married filing jointly. 2028
+  uses the 2027 tables (not yet published) and says so. Other income is used as an
+  approximation of MAGI. Only the IRS deduction page is a followed outbound link; other
+  official references are `nofollow noopener` and open in a new tab.
+- **Updating edited pages**: pages edited on a site are never overwritten by an update. Tools →
+  Launch content now offers "Update selected pages" so the owner can choose; WordPress keeps the
+  old text as a revision.

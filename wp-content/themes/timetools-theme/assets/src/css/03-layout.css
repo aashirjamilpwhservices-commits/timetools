@@ -496,8 +496,8 @@ html:not(.js) .tt-nav__item--search {
 
 /*
  * Article layout (pages, posts, tool pages): one centred column at reading width, so lines of
- * text stay comfortable (about 70 characters) at every screen width. On tool pages the tool
- * itself, and the tool cards below it, widen to --tt-width-tool (05-content.css).
+ * text stay comfortable (about 70 characters) at every screen width. On tool pages the whole
+ * column widens to --tt-width-tool, so the tool and the text share the same edges (05-content.css).
  */
 .tt-layout__main {
 	width: 100%;

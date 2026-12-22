@@ -686,6 +686,14 @@ function timetools_core_launch_page() {
 		$report = timetools_core_install_launch_content( 'missing' );
 		flush_rewrite_rules( false );
 	}
+	if ( isset( $_POST['timetools_launch_update'] ) ) {
+		check_admin_referer( 'timetools_launch_update' );
+		$slugs  = isset( $_POST['timetools_launch_slugs'] ) ? array_map( 'sanitize_title', (array) wp_unslash( $_POST['timetools_launch_slugs'] ) ) : array();
+		$report = timetools_core_update_launch_entries( $slugs );
+		if ( ! $report ) {
+			$report[] = __( 'Nothing was selected.', 'timetools-core' );
+		}
+	}
 	$manifest = timetools_core_launch_manifest();
 	echo '<div class="wrap"><h1>' . esc_html__( 'Launch content', 'timetools-core' ) . '</h1>';
 	if ( $report ) {
@@ -700,20 +708,42 @@ function timetools_core_launch_page() {
 		echo '<p>' . esc_html__( 'Launch content files are missing or invalid.', 'timetools-core' ) . '</p></div>';
 		return;
 	}
-	echo '<table class="widefat striped" style="max-width:48rem"><thead><tr><th>' . esc_html__( 'Address', 'timetools-core' ) . '</th><th>' . esc_html__( 'Title', 'timetools-core' ) . '</th><th>' . esc_html__( 'Status', 'timetools-core' ) . '</th></tr></thead><tbody>';
-	$missing = 0;
+	echo '<p>' . esc_html__( 'A page marked "Newer version available" differs from the latest launch version, usually because it was edited on this site or installed by an older plugin version. Tick it and choose "Update selected pages" to replace its text, title, intro and Rank Math title, description and focus keyword with the latest version. WordPress keeps the old text as a revision, so you can restore it under Revisions in the editor. The privacy policy is never offered here.', 'timetools-core' ) . '</p>';
+	echo '<form method="post">';
+	wp_nonce_field( 'timetools_launch_update' );
+	echo '<table class="widefat striped" style="max-width:56rem"><thead><tr><td class="check-column"></td><th>' . esc_html__( 'Address', 'timetools-core' ) . '</th><th>' . esc_html__( 'Title', 'timetools-core' ) . '</th><th>' . esc_html__( 'Status', 'timetools-core' ) . '</th></tr></thead><tbody>';
+	$missing  = 0;
+	$outdated = 0;
 	foreach ( $manifest['entries'] as $entry ) {
-		$existing = timetools_core_launch_existing( $entry );
-		$todo     = ! $existing || timetools_core_launch_is_placeholder( $existing );
-		$missing += $todo ? 1 : 0;
+		$existing  = timetools_core_launch_existing( $entry );
+		$todo      = ! $existing || timetools_core_launch_is_placeholder( $existing );
+		$newer     = ! $todo && timetools_core_launch_is_outdated( $entry, $existing, $manifest );
+		$missing  += $todo ? 1 : 0;
+		$outdated += $newer ? 1 : 0;
+		if ( $todo ) {
+			$status = __( 'Will be created', 'timetools-core' );
+		} elseif ( $newer ) {
+			$status = __( 'Newer version available', 'timetools-core' );
+		} else {
+			$status = __( 'Up to date', 'timetools-core' );
+		}
+		$box = $newer ? '<input type="checkbox" name="timetools_launch_slugs[]" value="' . esc_attr( $entry['slug'] ) . '" id="tt-launch-' . esc_attr( $entry['slug'] ) . '">' : '';
 		printf(
-			'<tr><td><code>%1$s</code></td><td>%2$s</td><td>%3$s</td></tr>',
+			'<tr><th scope="row" class="check-column">%1$s</th><td><label for="tt-launch-%2$s"><code>%3$s</code></label></td><td>%4$s</td><td>%5$s</td></tr>',
+			$box, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			esc_attr( $entry['slug'] ),
 			esc_html( empty( $entry['front'] ) ? '/' . $entry['slug'] . '/' : '/' ),
 			esc_html( $entry['title'] ),
-			$todo ? esc_html__( 'Will be created', 'timetools-core' ) : esc_html__( 'Already on the site', 'timetools-core' )
+			esc_html( $status )
 		);
 	}
 	echo '</tbody></table>';
+	if ( $outdated ) {
+		echo '<input type="hidden" name="timetools_launch_update" value="1"><p>';
+		submit_button( __( 'Update selected pages', 'timetools-core' ), 'secondary', 'submit', false );
+		echo '</p>';
+	}
+	echo '</form>';
 	if ( $missing ) {
 		echo '<form method="post" style="margin-top:1rem">';
 		wp_nonce_field( 'timetools_launch_install' );
@@ -724,4 +754,49 @@ function timetools_core_launch_page() {
 		echo '<p>' . esc_html__( 'Everything is installed.', 'timetools-core' ) . '</p>';
 	}
 	echo '</div>';
+}
+
+/**
+ * Whether an entry on the site differs from its latest launch version. The privacy policy is
+ * never reported: a policy change is the owner's decision.
+ *
+ * @param array   $entry    Manifest entry.
+ * @param WP_Post $post     Entry on the site.
+ * @param array   $manifest Manifest.
+ * @return bool
+ */
+function timetools_core_launch_is_outdated( array $entry, $post, array $manifest ) {
+	if ( empty( $entry['file'] ) || 'privacy-policy' === $entry['slug'] ) {
+		return false;
+	}
+	return trim( (string) $post->post_content ) !== trim( timetools_core_launch_body( $entry, $manifest ) );
+}
+
+/**
+ * Replaces the chosen entries with their latest launch version (Tools → Launch content →
+ * Update selected pages). Keeps each entry's status; WordPress stores the old text as a
+ * revision. The privacy policy is skipped.
+ *
+ * @param string[] $slugs Entry slugs.
+ * @return string[] Report lines.
+ */
+function timetools_core_update_launch_entries( array $slugs ) {
+	$manifest = timetools_core_launch_manifest();
+	$report   = array();
+	if ( ! $manifest || ! $slugs ) {
+		return $report;
+	}
+	foreach ( $manifest['entries'] as $order => $entry ) {
+		if ( ! in_array( $entry['slug'], $slugs, true ) || 'privacy-policy' === $entry['slug'] || ! post_type_exists( $entry['type'] ) ) {
+			continue;
+		}
+		$existing = timetools_core_launch_existing( $entry );
+		if ( ! $existing ) {
+			continue;
+		}
+		$id = timetools_core_launch_write_entry( $entry, (int) $order, $existing, $manifest, $existing->post_status, false );
+		/* translators: %s: page address, e.g. /contact/. */
+		$report[] = is_wp_error( $id ) ? sprintf( __( 'Could not update %s', 'timetools-core' ), '/' . $entry['slug'] . '/' ) : sprintf( __( 'Updated %s to the latest version', 'timetools-core' ), '/' . $entry['slug'] . '/' );
+	}
+	return $report;
 }

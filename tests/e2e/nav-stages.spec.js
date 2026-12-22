@@ -301,7 +301,7 @@ test('after the stage tests the real tools are back exactly', async ({ page, req
 	await seed(request, 'clear');
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/blog/');
-	await expect(page.locator('#tt-tools-menu a')).toHaveCount(6);
+	await expect(page.locator('#tt-tools-menu a')).toHaveCount(7);
 	await expect(page.locator('#tt-tools-menu a', { hasText: /Sample Tool/ })).toHaveCount(0);
 	expect((await request.get('/tools/')).status()).toBe(404);
 	expect((await request.get('/sample-tool-01/')).status()).toBe(404);

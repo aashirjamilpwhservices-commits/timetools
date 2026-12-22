@@ -132,7 +132,7 @@ for (const p of PAGES) {
 
 // One centred column on every page: no table of contents, no sidebar. Text keeps a
 // comfortable reading width; on tool pages the tool may be wider (from 1024px).
-const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/'];
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/'];
 const READING_PAGES = ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/about-us/', '/contact/'];
 
 test.describe('article layout', () => {
@@ -155,9 +155,21 @@ test.describe('article layout', () => {
 				const main = await page.locator('.tt-layout__main').boundingBox();
 				// Centred: equal space left and right (no empty sidebar column).
 				expect(Math.abs(main.x - (width - main.x - main.width)), `${url} ${width}px centred`).toBeLessThan(20);
-				// Reading width: paragraphs never wider than 44rem (704px).
-				const widest = await page.locator('.tt-prose > p').evaluateAll((ps) => Math.max(0, ...ps.map((p) => p.getBoundingClientRect().width)));
-				expect(widest, `${url} ${width}px paragraph width`).toBeLessThanOrEqual(705);
+				if (READING_PAGES.includes(url)) {
+					// Reading pages: paragraphs never wider than 44rem (704px).
+					const widest = await page.locator('.tt-prose > p').evaluateAll((ps) => Math.max(0, ...ps.map((p) => p.getBoundingClientRect().width)));
+					expect(widest, `${url} ${width}px paragraph width`).toBeLessThanOrEqual(705);
+				} else {
+					// Tool pages (owner, 2026-12-22): edge to edge. The header, tool, More tools row,
+					// text, tables, FAQ, author line and related tools share the same left and right
+					// edges, and the column is never wider than 72rem.
+					const edges = await page.locator('.tt-breadcrumbs, .tt-page-header, .tt-tool, .tt-more-tools, .tt-prose > p, .tt-prose > h2, .tt-prose > .wp-block-table, .tt-prose > .tt-faq, .tt-article-footer, .tt-related').evaluateAll((els) => els.filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), e.className]; }));
+					for (const [l, r, c] of edges) {
+						expect(Math.abs(l - edges[0][0]), `${url} ${width}px left edge of ${c}`).toBeLessThanOrEqual(1);
+						expect(Math.abs(r - edges[0][1]), `${url} ${width}px right edge of ${c}`).toBeLessThanOrEqual(1);
+					}
+					expect(main.width, `${url} ${width}px column width`).toBeLessThanOrEqual(1153);
+				}
 			}
 		}
 	});

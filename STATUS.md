@@ -3,6 +3,9 @@
 **Current phase:** Phase 6 — Handover. Checkpoint 4 approved 2026-12-17.
 
 ## Done
+- 2026-12-22: No Tax on Overtime Calculator (IRS-verified, tested as a visitor), tool pages
+  edge to edge, stacked tool cards, Launch content "Update selected pages". Release awaits the
+  owner's yes (theme 1.2.0, plugin 1.2.0).
 - 2026-12-21 owner fixes list: tool pages show intro sentence, trust badges, the tool, a
   "More tools" row, content, then author + full date; Time Card Calculator has a sticky totals
   bar (two columns with sticky results from 1280px), More options for overtime and rate, an
