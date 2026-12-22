@@ -5,6 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+### Added
+- No Tax on Overtime Calculator (`/no-tax-on-overtime-calculator/`): federal overtime
+  deduction for 2025–2028 under the IRS rules (premium half only, $12,500 / $25,000 cap,
+  $100 per $1,000 phase-out over $150,000 / $300,000 MAGI), the income tax it saves, Social
+  Security and Medicare, and what you keep. Load example, Clear, print or save as PDF, copy
+  summary, copy link, notes. Inputs stay in the browser. Published automatically on update.
+- Tools → Launch content: "Newer version available" per page, and "Update selected pages" to
+  replace chosen pages with the latest version (old text kept as a revision; privacy policy
+  never offered). The "Some pages were not updated" notice links to it.
+
+### Changed
+- About page lists seven tools.
+
 ## [1.1.0] - 2026-12-21
 ### Added
 - Time Card Calculator: a sticky totals bar (total, regular, overtime and gross pay) stays in view while you fill in the days on phones and tablets; on wide screens (1280px+) the results panel stays beside the days instead.

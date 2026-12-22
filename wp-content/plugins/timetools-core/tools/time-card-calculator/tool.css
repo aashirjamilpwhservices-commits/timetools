@@ -353,13 +353,9 @@
 	}
 }
 
-/* Wide screens (80rem+): the time card uses the page width: days on the left, the results
-   panel and actions sticky on the right, so totals stay in view while typing. */
+/* Wide screens (80rem+): the page column widens (theme: --tt-width-tool-wide), days on the
+   left, the results panel and actions sticky on the right, so totals stay in view. */
 @media (min-width: 80rem) {
-	.tt-tool-page .tt-prose > .tt-tool--time-card {
-		width: var(--tt-width-content);
-		margin-inline: calc((100% - var(--tt-width-content)) / 2);
-	}
 	.tt-tc {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 20rem;

@@ -64,8 +64,10 @@ Source paths: `wp-content/themes/timetools-theme/`, `wp-content/plugins/timetool
   only when the topic is time, hours, shifts, timesheets or pay-time. Never add an unrelated
   tool; if the owner asks for one, warn first.
 - **No table of contents (owner, 2026-12-17):** the site has no TOC component and no
-  "On this page" sidebar. Every page is one centred column; text stays at the reading width
-  (`--tt-width-prose`), only the tool may be wider. Headings keep their anchor IDs
+  "On this page" sidebar. Every page is one centred column. Blog and plain pages keep the
+  reading width (`--tt-width-prose`). **Tool pages are edge to edge (owner, 2026-12-22):**
+  breadcrumb, header, tool, More tools row, text, author line and related tools all share one
+  column (`--tt-width-tool`; the time card page `--tt-width-tool-wide`). Headings keep their anchor IDs
   (`inc/anchors.php`, same algorithm as before) so existing `#section` links keep working.
 - **Tool first (owner, 2026-12-17, updated 2026-12-21):** every tool page, through the shared
   template, shows breadcrumbs (if any) → H1 → one intro sentence (the entry's excerpt) →

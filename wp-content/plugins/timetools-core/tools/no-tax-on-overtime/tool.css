@@ -1,0 +1,165 @@
+/* No Tax on Overtime calculator. Colour tokens only (light and dark mode). */
+.tt-tool--ntot {
+	container-type: inline-size;
+}
+.tt-nt {
+	display: grid;
+	gap: var(--tt-space-5);
+}
+.tt-nt__group {
+	margin: 0 0 var(--tt-space-4);
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+.tt-nt__legend {
+	display: flex;
+	align-items: center;
+	gap: var(--tt-space-2);
+	margin-bottom: var(--tt-space-3);
+	padding: 0;
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-base);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-nt__step {
+	display: inline-grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 50%;
+	background: var(--tt-accent-50);
+	color: var(--tt-accent);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-nt__grid {
+	display: grid;
+	gap: 0 var(--tt-space-4);
+	grid-template-columns: 1fr;
+	align-items: start; /* a field beside one with help text keeps its normal height */
+}
+.tt-nt__grid .tt-field[hidden] {
+	display: none;
+}
+.tt-nt__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tt-space-2);
+}
+.tt-nt__summary-error {
+	margin-top: var(--tt-space-2);
+}
+.tt-nt__badge {
+	padding: 0.125rem var(--tt-space-2);
+	border-radius: var(--tt-radius-pill, 999px);
+	background: var(--tt-accent-50);
+	color: var(--tt-accent-800);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+	white-space: nowrap;
+}
+.tt-nt__badge[hidden] {
+	display: none;
+}
+.tt-nt__keep dt,
+.tt-nt__keep dd {
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-nt__notes {
+	margin: 0;
+	padding: var(--tt-space-3) var(--tt-space-5) var(--tt-space-3) calc(var(--tt-space-5) + 1rem);
+	border-top: 1px solid var(--tt-border);
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+	line-height: var(--tt-lh-snug);
+}
+.tt-nt__notes li {
+	margin: 0 0 var(--tt-space-1);
+}
+.tt-nt__notes[hidden] {
+	display: none;
+}
+.tt-nt__notes-field {
+	margin: var(--tt-space-4) 0 var(--tt-space-3);
+}
+.tt-nt__notes-field .tt-textarea {
+	min-height: 4.5rem;
+}
+.tt-nt__actions {
+	display: grid;
+	gap: var(--tt-space-2);
+	grid-template-columns: 1fr 1fr;
+}
+.tt-nt__actions .tt-button {
+	width: 100%;
+	min-width: 0;
+	padding-inline: var(--tt-space-2);
+	white-space: nowrap;
+}
+.tt-nt .tt-result__title {
+	margin: 0;
+}
+.tt-nt__actions .tt-button:first-child {
+	grid-column: 1 / -1;
+}
+.tt-nt__privacy {
+	display: flex;
+	gap: var(--tt-space-2);
+	margin: var(--tt-space-3) 0 0;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+}
+.tt-nt__privacy .tt-icon {
+	flex: 0 0 auto;
+	width: 1rem;
+	height: 1rem;
+	color: var(--tt-accent);
+}
+.tt-nt__print {
+	display: none;
+}
+
+/* Two fields a row once there is room; inputs and results side by side on wide tools. */
+@container (min-width: 30rem) {
+	.tt-nt__grid {
+		grid-template-columns: 1fr 1fr;
+	}
+	.tt-nt__wide {
+		grid-column: 1 / -1;
+	}
+}
+@container (min-width: 48rem) {
+	.tt-nt {
+		grid-template-columns: minmax(0, 1fr) 20rem;
+		align-items: start;
+	}
+	.tt-nt__side {
+		position: sticky;
+		top: var(--tt-space-4);
+	}
+}
+
+/* Print: only the estimate (inputs, results, notes and disclaimer as text). */
+@media print {
+	.tt-nt-printing .tt-page-header__lead,
+	.tt-nt-printing .tt-badges,
+	.tt-nt-printing .tt-prose > :not(.tt-tool--ntot),
+	.tt-nt-printing .tt-more-tools,
+	.tt-nt-printing .tt-article-footer,
+	.tt-nt-printing .tt-tool--ntot > :not(.tt-nt__print) {
+		display: none !important;
+	}
+	.tt-nt-printing .tt-nt__print {
+		display: block;
+		margin: 0;
+		font: inherit;
+		white-space: pre-wrap;
+	}
+	.tt-nt-printing .tt-tool--ntot {
+		border: 0;
+		padding: 0;
+		box-shadow: none;
+	}
+}

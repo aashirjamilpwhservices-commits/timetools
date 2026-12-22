@@ -107,9 +107,10 @@ function timetools_core_migrate_tool_pages() {
 }
 
 /**
- * Creates missing tool entries as drafts (step 2).
+ * Creates missing tool entries (step 2): as drafts for review, or published straight away
+ * when the manifest entry says "publishOnUpdate" (a tool the owner asked to go live).
  *
- * @return int[] New draft IDs.
+ * @return int[] New entry IDs.
  */
 function timetools_core_create_missing_tool_drafts() {
 	$manifest = timetools_core_launch_manifest();
@@ -124,7 +125,8 @@ function timetools_core_create_missing_tool_drafts() {
 		if ( ! empty( $entry['tool'] ) && ! timetools_core_get_tool( sanitize_key( $entry['tool'] ) ) ) {
 			continue; // The calculator code is not in this version.
 		}
-		$id = timetools_core_launch_write_entry( $entry, $entry['_order'], null, $manifest, 'draft', false );
+		$status = empty( $entry['publishOnUpdate'] ) ? 'draft' : 'publish';
+		$id     = timetools_core_launch_write_entry( $entry, $entry['_order'], null, $manifest, $status, false );
 		if ( ! is_wp_error( $id ) ) {
 			$created[] = (int) $id;
 		}
@@ -256,6 +258,10 @@ function timetools_core_edited_tools_notice() {
 	}
 	echo '<div class="notice notice-info is-dismissible"><p><strong>' . esc_html__( 'Some pages were not updated.', 'timetools-core' ) . '</strong> ';
 	echo esc_html__( 'This plugin update improves these pages, but they were edited on this site, so they were left exactly as they are. Compare them with the latest version if you like:', 'timetools-core' ) . ' ';
-	echo wp_kses( implode( ', ', $links ), array( 'a' => array( 'href' => array() ) ) ) . '</p></div>';
+	echo wp_kses( implode( ', ', $links ), array( 'a' => array( 'href' => array() ) ) ) . '</p>';
+	if ( current_user_can( 'manage_options' ) ) {
+		echo '<p><a href="' . esc_url( admin_url( 'tools.php?page=timetools-launch-content' ) ) . '">' . esc_html__( 'Update them to the latest version under Tools → Launch content', 'timetools-core' ) . '</a></p>';
+	}
+	echo '</div>';
 }
 add_action( 'admin_notices', 'timetools_core_edited_tools_notice' );

@@ -112,7 +112,7 @@ test.describe('mobile drawer', () => {
 		for (const h of rowHeights) expect(h).toBeGreaterThanOrEqual(48);
 		await btn.click();
 		await expect(btn).toHaveAttribute('aria-expanded', 'true');
-		await expect(links).toHaveCount(6);
+		await expect(links).toHaveCount(7);
 		await expect(links.first()).toBeVisible();
 		await expect(page).toHaveURL(/\/blog\/$/); // the button never navigates
 		await page.locator('#tt-tools-menu a[href$="/time-to-decimal/"]').click();
@@ -170,7 +170,7 @@ test.describe('desktop "Tools" menu', () => {
 		await expect(panel).toBeVisible();
 		await expect(page).toHaveURL(/\/military-time-chart\/$/);
 		await expect(panel.locator('.tt-tools-menu__heading')).toHaveCount(3); // grouped: 3 groups
-		await expect(panel.locator('a')).toHaveCount(6);
+		await expect(panel.locator('a')).toHaveCount(7);
 		await page.waitForTimeout(200);
 		await page.screenshot({ path: shot('nav-dropdown-1280.png'), clip: { x: 0, y: 0, width: 1280, height: 360 } });
 		expect(await axeClean(page, '.tt-header')).toEqual([]);
@@ -264,7 +264,7 @@ test.describe('JavaScript off: every tool is reachable', () => {
 		await page.goto('/blog/');
 		await expect(page.locator('.tt-nav-toggle')).toBeHidden();
 		const links = page.locator('#tt-tools-menu a');
-		await expect(links).toHaveCount(6);
+		await expect(links).toHaveCount(7);
 		for (const l of await links.all()) await expect(l).toBeVisible();
 		await page.screenshot({ path: shot('nav-nojs-390.png') });
 	});

@@ -5,6 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+### Changed
+- Tool pages are edge to edge: breadcrumb, header, tool, More tools row, text, tables, FAQ,
+  author line and related tools share the same left and right edges (56rem column; the time
+  card page 72rem from 1280px). Blog and plain pages keep the reading width.
+- Tool cards: icon top left, arrow top right, then group, name and description at the full
+  card width (no narrow text column).
+
+### Added
+- Feature boxes component (`.tt-feature-grid`, `.tt-feature`) and styled table captions.
+
 ## [1.1.0] - 2026-12-21
 ### Added
 - Tool pages: one intro sentence and a row of trust badges (Free · No sign-up · Entries stay in your browser) under the H1; a "More tools" row of links right below the tool; author and full last-updated date after the content.

@@ -19,14 +19,19 @@ const count = (hay, needle) => (hay.toLowerCase().match(new RegExp(`\\b${needle.
 const liveUrls = new Set(['/', ...manifest.entries.map((e) => `/${e.slug}/`)]);
 const phase1 = new Set(['/', '/military-time-chart/', '/what-is-a-timesheet/', '/timesheet-template/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/']);
 
+// Values the owner set word for word in a brief (2026-12-22): the exact SEO title and the ten
+// FAQ questions of the No Tax on Overtime page.
+const OWNER_SET = { 'no-tax-on-overtime-calculator': { titleMax: 61, faqMax: 10 } };
+
 for (const e of entries) {
+	const own = OWNER_SET[e.slug] || {};
 	const html = readFileSync(new URL(e.file, DIR), 'utf8');
 	const body = text(html);
 	const focus = e.seo.focus;
 
 	test(`${e.slug}: meta title and description lengths`, () => {
 		const t = e.seo.title.length;
-		assert.ok(t + BRAND_ROOM >= 50 && t + BRAND_ROOM <= 60, `title ${t} chars (+${BRAND_ROOM} for " - " and site name)`);
+		assert.ok(t + BRAND_ROOM >= 50 && t + BRAND_ROOM <= (own.titleMax || 60), `title ${t} chars (+${BRAND_ROOM} for " - " and site name)`);
 		const d = e.seo.description.length;
 		assert.ok(d >= 140 && d <= 160, `description ${d} chars`);
 	});
@@ -55,7 +60,7 @@ for (const e of entries) {
 		if (isContent) {
 			assert.equal(faqs, 1, 'one FAQ section');
 			const q = (html.split('<section class="faq">')[1].match(/<h3\b/g) || []).length;
-			assert.ok(q >= 5 && q <= 6, `${q} FAQs`);
+			assert.ok(q >= 5 && q <= (own.faqMax || 6), `${q} FAQs`);
 		}
 		const internal = [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
 		for (const href of internal) assert.ok(liveUrls.has(href), `links only to live pages: ${href}`);
@@ -65,7 +70,7 @@ for (const e of entries) {
 		const others = [...targets].filter((h) => h !== '/' && phase1.has(h));
 		assert.ok(others.length >= 2, `links to 2+ other Phase 1 pages (has ${others.join(', ')})`);
 		for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
-			assert.match(new URL(m[1]).hostname, /(^|\.)dol\.gov$|(^|\.)ca\.gov$|(^|\.)ecfr\.gov$|(^|\.)govinfo\.gov$|(^|\.)uscode\.house\.gov$/, `official sources only: ${m[1]}`);
+			assert.match(new URL(m[1]).hostname, /(^|\.)dol\.gov$|(^|\.)irs\.gov$|(^|\.)ssa\.gov$|(^|\.)ca\.gov$|(^|\.)ecfr\.gov$|(^|\.)govinfo\.gov$|(^|\.)uscode\.house\.gov$/, `official sources only: ${m[1]}`);
 		}
 	});
 }

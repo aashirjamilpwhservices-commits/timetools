@@ -4,7 +4,7 @@
 // and security headers.
 const { test, expect } = require('@playwright/test');
 
-const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/'];
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/'];
 const ARTICLES = ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/'];
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"');
@@ -51,7 +51,8 @@ test('every sitemap URL: meta, canonical, robots, H1, schema, images, links', as
 
 		const title = decode(html.match(/<title>([^<]*)<\/title>/)[1]);
 		expect(title.length, `${p} title "${title}"`).toBeGreaterThanOrEqual(50);
-		expect(title.length, `${p} title "${title}"`).toBeLessThanOrEqual(60);
+		// The owner set this page's title word for word (61 characters with the site name).
+		expect(title.length, `${p} title "${title}"`).toBeLessThanOrEqual(p === '/no-tax-on-overtime-calculator/' ? 61 : 60);
 		const desc = decode((html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
 		expect(desc.length, `${p} description`).toBeGreaterThanOrEqual(140);
 		expect(desc.length, `${p} description`).toBeLessThanOrEqual(160);

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ClockMyPay Core
  * Description:       Tool post type, calculator registration, tool rendering and per-page asset loading for the time and hours calculator site. Calculations run in the visitor's browser; entries are never sent to the server.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            Site owner
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TIMETOOLS_CORE_VERSION', '1.1.0' );
+define( 'TIMETOOLS_CORE_VERSION', '1.2.0' );
 define( 'TIMETOOLS_CORE_FILE', __FILE__ );
 define( 'TIMETOOLS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TIMETOOLS_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -44,6 +44,7 @@ require_once TIMETOOLS_CORE_DIR . 'tools/timesheet-template/register.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/time-to-decimal/register.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/hours-from-now/register.php';
 require_once TIMETOOLS_CORE_DIR . 'tools/hours-calculator/register.php';
+require_once TIMETOOLS_CORE_DIR . 'tools/no-tax-on-overtime/register.php';
 
 /**
  * Activation: register the post type and ask for a one-time rewrite flush on the next
