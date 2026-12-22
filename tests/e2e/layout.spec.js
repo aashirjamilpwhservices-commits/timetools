@@ -163,7 +163,7 @@ test.describe('article layout', () => {
 					// Tool pages (owner, 2026-12-22): edge to edge. The header, tool, More tools row,
 					// text, tables, FAQ, author line and related tools share the same left and right
 					// edges, and the column is never wider than 72rem.
-					const edges = await page.locator('.tt-breadcrumbs, .tt-page-header, .tt-tool, .tt-more-tools, .tt-prose > p, .tt-prose > h2, .tt-prose > .wp-block-table, .tt-prose > .tt-faq, .tt-article-footer, .tt-related').evaluateAll((els) => els.filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), e.className]; }));
+					const edges = await page.locator('.tt-breadcrumbs, .tt-page-header, .tt-tool, .tt-more-tools, .tt-prose > p, .tt-prose > h2, .tt-prose > .wp-block-table, .tt-prose > .tt-faq, .tt-article-footer, .tt-tool-section').evaluateAll((els) => els.filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right), e.className]; }));
 					for (const [l, r, c] of edges) {
 						expect(Math.abs(l - edges[0][0]), `${url} ${width}px left edge of ${c}`).toBeLessThanOrEqual(1);
 						expect(Math.abs(r - edges[0][1]), `${url} ${width}px right edge of ${c}`).toBeLessThanOrEqual(1);
