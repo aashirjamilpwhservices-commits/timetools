@@ -4,6 +4,9 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- "Check again" on Dashboard → Updates now offers a new release on the first click (the
+  GitHub release list is refreshed before WordPress's own check, not after it).
 
 ## [1.2.0] - 2026-12-22
 ### Added
