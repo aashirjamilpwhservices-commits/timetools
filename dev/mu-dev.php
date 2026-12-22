@@ -161,11 +161,16 @@ add_action(
 		if ( $old ) {
 			wp_delete_post( $old->ID, true );
 		}
+		$ntot = get_page_by_path( 'no-tax-on-overtime-calculator', OBJECT, 'timetools_tool' );
+		if ( $ntot ) {
+			wp_delete_post( $ntot->ID, true ); // A tool the owner asked to go live (publishOnUpdate).
+		}
 		$mil = get_page_by_path( 'military-time-chart', OBJECT, 'timetools_tool' );
 		wp_update_post( array( 'ID' => $mil->ID, 'post_title' => 'Military Time Chart (owner edit)' ) );
 		update_option( 'timetools_core_version', '0.0.1', false );
 		timetools_core_maybe_upgrade();
-		$new = get_page_by_path( 'hours-from-now', OBJECT, 'timetools_tool' );
+		$new  = get_page_by_path( 'hours-from-now', OBJECT, 'timetools_tool' );
+		$ntot = get_page_by_path( 'no-tax-on-overtime-calculator', OBJECT, 'timetools_tool' );
 		wp_send_json(
 			array(
 				'version'      => get_option( 'timetools_core_version' ),
@@ -176,6 +181,7 @@ add_action(
 				'new_group'    => $new ? wp_list_pluck( (array) get_the_terms( $new, 'timetools_tool_group' ), 'slug' ) : array(),
 				'military'     => get_the_title( $mil->ID ),
 				'tool_count'   => (int) wp_count_posts( 'timetools_tool' )->publish,
+				'ntot_status'  => $ntot ? $ntot->post_status : '',
 			)
 		);
 	},

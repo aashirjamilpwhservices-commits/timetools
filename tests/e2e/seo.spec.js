@@ -51,7 +51,8 @@ test('every sitemap URL: meta, canonical, robots, H1, schema, images, links', as
 
 		const title = decode(html.match(/<title>([^<]*)<\/title>/)[1]);
 		expect(title.length, `${p} title "${title}"`).toBeGreaterThanOrEqual(50);
-		expect(title.length, `${p} title "${title}"`).toBeLessThanOrEqual(60);
+		// The owner set this page's title word for word (61 characters with the site name).
+		expect(title.length, `${p} title "${title}"`).toBeLessThanOrEqual(p === '/no-tax-on-overtime-calculator/' ? 61 : 60);
 		const desc = decode((html.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1]);
 		expect(desc.length, `${p} description`).toBeGreaterThanOrEqual(140);
 		expect(desc.length, `${p} description`).toBeLessThanOrEqual(160);

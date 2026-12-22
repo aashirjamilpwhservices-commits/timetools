@@ -19,13 +19,14 @@ test('an update creates the missing tool as a draft and keeps owner edits', asyn
 	expect(res.new_group).toEqual(['time-conversion']);
 	expect(res.drafts).toContain(res.new_id);
 	expect(res.military).toBe('Military Time Chart (owner edit)'); // not overwritten
-	expect(res.tool_count).toBe(5); // the draft is not published
+	expect(res.ntot_status).toBe('publish'); // publishOnUpdate: the owner asked for it to go live
+	expect(res.tool_count).toBe(6); // the draft is not published
 
 	// Visitors never see the draft, and navigation leaves it out.
 	expect((await request.get('/hours-from-now/')).status()).toBe(404);
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/blog/');
-	await expect(page.locator('#tt-tools-menu a')).toHaveCount(5);
+	await expect(page.locator('#tt-tools-menu a')).toHaveCount(6);
 	await expect(page.locator('#tt-tools-menu a[href$="/hours-from-now/"]')).toHaveCount(0);
 
 	// Running the upgrade again creates nothing new.
@@ -62,8 +63,20 @@ test('an update refreshes tool pages nobody edited and keeps edited ones, with a
 	await page.goto('/wp-admin/');
 	const notice = page.locator('.notice', { hasText: 'Some pages were not updated' });
 	await expect(notice).toBeVisible();
-	await expect(notice.locator('a')).toHaveAttribute('href', new RegExp(`post=${res.owner_id}&action=edit`));
+	await expect(notice.locator('a').first()).toHaveAttribute('href', new RegExp(`post=${res.owner_id}&action=edit`));
+	await expect(notice.locator('a', { hasText: 'Launch content' })).toHaveAttribute('href', /tools\.php\?page=timetools-launch-content/);
 	// Shown once.
 	await page.goto('/wp-admin/');
 	await expect(page.locator('.notice', { hasText: 'Some pages were not updated' })).toHaveCount(0);
+
+	// The owner can choose to update the edited page under Tools → Launch content.
+	await page.goto('/wp-admin/tools.php?page=timetools-launch-content');
+	const row = page.locator('tr', { has: page.locator('code', { hasText: '/hours-calculator/' }) });
+	await expect(row).toContainText('Newer version available');
+	await expect(page.locator('tr', { has: page.locator('code', { hasText: '/privacy-policy/' }) }).locator('input[type="checkbox"]')).toHaveCount(0);
+	await row.locator('input[type="checkbox"]').check();
+	await page.getByRole('button', { name: 'Update selected pages' }).click();
+	await expect(page.locator('.notice-success')).toContainText('Updated /hours-calculator/ to the latest version');
+	await expect(page.locator('tr', { has: page.locator('code', { hasText: '/hours-calculator/' }) })).toContainText('Up to date');
+	expect(await (await request.get('/hours-calculator/')).text()).not.toContain('Owner note.');
 });
