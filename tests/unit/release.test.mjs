@@ -48,25 +48,25 @@ test('versions agree in every file of both packages', () => {
 test('bump sets every version spot and dates the changelog section', () => {
 	const dir = copy();
 	try {
-		const r = run(dir, 'bump', 'plugin', '1.2.0');
+		const r = run(dir, 'bump', 'plugin', '9.9.0'); // a version no real changelog has
 		assert.equal(r.status, 0, r.stderr);
 		const main = read(dir, 'wp-content/plugins/timetools-core/timetools-core.php');
-		assert.match(main, /^ \* Version:\s+1\.2\.0$/m);
-		assert.match(main, /define\( 'TIMETOOLS_CORE_VERSION', '1\.2\.0' \);/);
-		assert.match(read(dir, 'wp-content/plugins/timetools-core/readme.txt'), /^Stable tag: 1\.2\.0$/m);
+		assert.match(main, /^ \* Version:\s+9\.9\.0$/m);
+		assert.match(main, /define\( 'TIMETOOLS_CORE_VERSION', '9\.9\.0' \);/);
+		assert.match(read(dir, 'wp-content/plugins/timetools-core/readme.txt'), /^Stable tag: 9\.9\.0$/m);
 		const log = read(dir, 'wp-content/plugins/timetools-core/CHANGELOG.md');
-		assert.match(log, /## \[Unreleased\]\n\n## \[1\.2\.0\] - \d{4}-\d{2}-\d{2}\n/);
+		assert.match(log, /## \[Unreleased\]\n\n## \[9\.9\.0\] - \d{4}-\d{2}-\d{2}\n/);
 		// The theme is untouched: packages are versioned independently.
 		assert.match(read(dir, 'wp-content/themes/timetools-theme/style.css'), /^Version:\s+0\.1\.0$/m);
 
 		const info = JSON.parse(run(dir, 'info', 'plugin').stdout);
-		assert.equal(info.tag, 'plugin-v1.2.0');
+		assert.equal(info.tag, 'plugin-v9.9.0');
 		assert.equal(info.released, true);
 		assert.match(info.notes, /^### Added/m);
 		assert.match(info.notes, /<!-- timetools: requires=6\.5 tested=7\.2 requires_php=8\.0 -->/);
 
 		// Nothing left to release now.
-		assert.notEqual(run(dir, 'bump', 'plugin', '1.3.0').status, 0);
+		assert.notEqual(run(dir, 'bump', 'plugin', '9.10.0').status, 0);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
