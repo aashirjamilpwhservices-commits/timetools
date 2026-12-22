@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-22
 ### Changed
 - Tool pages are edge to edge: breadcrumb, header, tool, More tools row, text, tables, FAQ,
   author line and related tools share the same left and right edges (56rem column; the time

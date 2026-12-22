@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-22
 ### Added
 - No Tax on Overtime Calculator (`/no-tax-on-overtime-calculator/`): federal overtime
   deduction for 2025–2028 under the IRS rules (premium half only, $12,500 / $25,000 cap,
