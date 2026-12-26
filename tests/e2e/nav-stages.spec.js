@@ -301,9 +301,11 @@ test('after the stage tests the real tools are back exactly', async ({ page, req
 	await seed(request, 'clear');
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/blog/');
-	await expect(page.locator('#tt-tools-menu a')).toHaveCount(7);
-	await expect(page.locator('#tt-tools-menu a', { hasText: /Sample Tool/ })).toHaveCount(0);
-	expect((await request.get('/tools/')).status()).toBe(404);
+	// The real site has 10 tools: "Tools" links to /tools/, which lists every real tool.
+	await expect(page.locator('#tt-primary-nav > .tt-nav__list > li > a', { hasText: 'Tools' })).toHaveAttribute('href', /\/tools\/$/);
+	const archive = await (await request.get('/tools/')).text();
+	expect(archive).not.toContain('Sample Tool');
+	for (const slug of ['texas-paycheck-calculator', 'florida-paycheck-calculator', 'washington-paycheck-calculator', 'no-tax-on-overtime-calculator']) expect(archive, slug).toContain(`/${slug}/"`);
 	expect((await request.get('/sample-tool-01/')).status()).toBe(404);
 	for (const path of ['/military-time-chart/', '/hours-calculator/', '/time-to-decimal/', '/hours-from-now/', '/timesheet-template/']) {
 		expect((await request.get(path)).status(), path).toBe(200);

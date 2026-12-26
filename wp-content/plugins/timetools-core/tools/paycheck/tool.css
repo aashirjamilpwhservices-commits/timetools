@@ -1,0 +1,329 @@
+/* Paycheck calculator. Colour tokens only (light and dark mode). */
+.tt-tool--paycheck {
+	container-type: inline-size;
+}
+.tt-pc {
+	display: grid;
+	gap: var(--tt-space-5);
+}
+.tt-pc__grid {
+	display: grid;
+	gap: 0 var(--tt-space-4);
+	grid-template-columns: 1fr;
+	align-items: start;
+}
+.tt-pc__grid[hidden],
+.tt-pc__wa[hidden] {
+	display: none;
+}
+
+/* Hourly / Salary: two radio buttons styled as one segmented control. */
+.tt-pc__paytype {
+	margin: 0 0 var(--tt-space-4);
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+.tt-pc__paytype legend {
+	padding: 0;
+}
+.tt-pc__segment {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	border: 1px solid var(--tt-border-control);
+	border-radius: var(--tt-radius-md);
+	overflow: hidden;
+}
+.tt-pc__segment input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.tt-pc__segment label {
+	display: grid;
+	place-items: center;
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-3);
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-medium);
+	cursor: pointer;
+	background: var(--tt-surface-raised);
+}
+.tt-pc__segment label + input + label {
+	border-left: 1px solid var(--tt-border-control);
+}
+.tt-pc__segment input:checked + label {
+	background: var(--tt-accent);
+	color: var(--tt-on-accent);
+}
+.tt-pc__segment input:focus-visible + label {
+	box-shadow: inset 0 0 0 3px var(--tt-accent-600);
+	outline: none;
+}
+
+.tt-pc__wa {
+	display: grid;
+	gap: var(--tt-space-2);
+	margin: 0 0 var(--tt-space-4);
+	padding: var(--tt-space-3) var(--tt-space-4);
+	border: 1px solid var(--tt-accent-100);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-accent-50);
+	min-width: 0;
+}
+.tt-pc__wa-title {
+	padding: 0;
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-pc__check {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--tt-space-2);
+	min-height: 1.75rem;
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-sm);
+}
+.tt-pc__check input {
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin: 0.125rem 0 0;
+	accent-color: var(--tt-accent);
+}
+
+.tt-pc__more {
+	margin: 0 0 var(--tt-space-3);
+	border: 1px solid var(--tt-border);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-surface-soft);
+}
+.tt-pc__more-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--tt-space-2);
+	min-height: var(--tt-control-height);
+	padding: var(--tt-space-2) var(--tt-space-4);
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+	cursor: pointer;
+	list-style: none;
+}
+.tt-pc__more-summary::-webkit-details-marker {
+	display: none;
+}
+.tt-pc__more-summary .tt-icon {
+	margin-left: auto;
+	width: 1.25rem;
+	height: 1.25rem;
+	transition: transform var(--tt-duration) ease;
+}
+.tt-pc__more[open] > .tt-pc__more-summary .tt-icon {
+	transform: rotate(180deg);
+}
+.tt-pc__more-summary:focus-visible {
+	outline: none;
+	box-shadow: var(--tt-focus);
+	border-radius: var(--tt-radius-md);
+}
+.tt-pc__more-hint {
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-regular);
+}
+.tt-pc__more-body {
+	padding: var(--tt-space-3) var(--tt-space-4) var(--tt-space-1);
+	border-top: 1px solid var(--tt-border);
+}
+.tt-pc__more-group {
+	margin: var(--tt-space-2) 0 var(--tt-space-3);
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-sm);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-pc__more-body > .tt-pc__check {
+	margin-bottom: var(--tt-space-3);
+}
+
+/* Result */
+.tt-pc .tt-result__title {
+	margin: 0;
+}
+.tt-pc__badge {
+	padding: 0.125rem var(--tt-space-2);
+	border-radius: var(--tt-radius-pill);
+	background: var(--tt-accent-50);
+	color: var(--tt-accent-800);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+	white-space: nowrap;
+}
+.tt-pc .tt-result__total {
+	flex-wrap: wrap;
+}
+.tt-pc .tt-result__total-value {
+	font-size: var(--tt-fs-2xl, 1.75rem);
+}
+.tt-pc__net-year {
+	flex-basis: 100%;
+	text-align: right;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
+.tt-pc__fix {
+	margin: 0;
+	padding: var(--tt-space-3) var(--tt-space-5);
+}
+.tt-pc__table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	font-size: var(--tt-fs-sm);
+	font-variant-numeric: tabular-nums;
+}
+.tt-pc__table th,
+.tt-pc__table td {
+	padding: var(--tt-space-2) var(--tt-space-1);
+	border-bottom: 1px solid var(--tt-border);
+	text-align: right;
+	vertical-align: top;
+	background: none;
+}
+.tt-pc__table th:first-child {
+	padding-left: var(--tt-space-5);
+	text-align: left;
+	font-weight: var(--tt-fw-regular);
+	color: var(--tt-text);
+}
+.tt-pc__table td:last-child,
+.tt-pc__table thead th:last-child {
+	padding-right: var(--tt-space-5);
+}
+.tt-pc__table thead th {
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+}
+.tt-pc__table td {
+	white-space: nowrap;
+	color: var(--tt-ink);
+}
+.tt-pc__note {
+	display: block;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+	line-height: var(--tt-lh-snug);
+}
+.tt-pc__gross th,
+.tt-pc__gross td,
+.tt-pc__net th,
+.tt-pc__net td {
+	color: var(--tt-ink) !important;
+	font-weight: var(--tt-fw-semibold) !important;
+}
+.tt-pc__net th,
+.tt-pc__net td {
+	border-bottom: 0;
+	background: var(--tt-surface-soft);
+}
+.tt-pc__rates {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	margin: 0;
+	border-top: 1px solid var(--tt-border);
+}
+.tt-pc__rates div {
+	padding: var(--tt-space-3) var(--tt-space-5);
+}
+.tt-pc__rates div + div {
+	border-left: 1px solid var(--tt-border);
+}
+.tt-pc__rates dt {
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+}
+.tt-pc__rates dd {
+	margin: 0;
+	color: var(--tt-ink);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-pc__actions {
+	display: grid;
+	gap: var(--tt-space-2);
+	grid-template-columns: 1fr 1fr;
+	margin-top: var(--tt-space-3);
+}
+.tt-pc__actions .tt-button {
+	width: 100%;
+	min-width: 0;
+	padding-inline: var(--tt-space-2);
+	white-space: nowrap;
+}
+.tt-pc__actions .tt-button:first-child {
+	grid-column: 1 / -1;
+}
+.tt-pc__privacy {
+	display: flex;
+	gap: var(--tt-space-2);
+	margin: var(--tt-space-3) 0 0;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+}
+.tt-pc__privacy .tt-icon {
+	flex: 0 0 auto;
+	width: 1rem;
+	height: 1rem;
+	color: var(--tt-accent);
+}
+.tt-pc__disclaimer {
+	margin: var(--tt-space-5) 0 0;
+}
+.tt-pc__print {
+	display: none;
+}
+
+@container (min-width: 30rem) {
+	.tt-pc__grid {
+		grid-template-columns: 1fr 1fr;
+	}
+	.tt-pc__wide {
+		grid-column: 1 / -1;
+	}
+}
+@container (min-width: 50rem) {
+	.tt-pc {
+		grid-template-columns: minmax(0, 1fr) 24rem;
+		align-items: start;
+	}
+	.tt-pc__side {
+		position: sticky;
+		top: var(--tt-space-4);
+	}
+}
+
+/* Print: only the summary text. */
+@media print {
+	.tt-pc-printing .tt-page-header__lead,
+	.tt-pc-printing .tt-badges,
+	.tt-pc-printing .tt-prose > :not(.tt-tool--paycheck),
+	.tt-pc-printing .tt-more-tools,
+	.tt-pc-printing .tt-article-footer,
+	.tt-pc-printing .tt-tool-section,
+	.tt-pc-printing .tt-tool--paycheck > :not(.tt-pc__print) {
+		display: none !important;
+	}
+	.tt-pc-printing .tt-pc__print {
+		display: block;
+		margin: 0;
+		font: inherit;
+		white-space: pre-wrap;
+	}
+	.tt-pc-printing .tt-tool--paycheck {
+		border: 0;
+		padding: 0;
+		box-shadow: none;
+	}
+}

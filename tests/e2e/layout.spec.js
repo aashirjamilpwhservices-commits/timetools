@@ -132,7 +132,7 @@ for (const p of PAGES) {
 
 // One centred column on every page: no table of contents, no sidebar. Text keeps a
 // comfortable reading width; on tool pages the tool may be wider (from 1024px).
-const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/'];
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/', '/texas-paycheck-calculator/', '/florida-paycheck-calculator/', '/washington-paycheck-calculator/'];
 const READING_PAGES = ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/about-us/', '/contact/'];
 
 test.describe('article layout', () => {

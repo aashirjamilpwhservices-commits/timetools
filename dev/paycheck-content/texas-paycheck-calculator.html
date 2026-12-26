@@ -1,0 +1,169 @@
+<p>[paycheck_calculator]</p>
+
+<p>This Texas paycheck calculator shows what lands in your bank account after federal income tax, Social Security and Medicare, for hourly or salary pay, on any pay schedule, using the 2026 IRS withholding tables. It's free, needs no sign-up, and works as an hourly paycheck calculator, a salary paycheck calculator and a paycheck tax calculator in one, with each tax on its own line. Texas takes nothing for itself: the state income tax line is always $0.00, so the only taxes on a Texas paycheck are federal ones.</p>
+
+<h2>How to read your Texas paycheck result</h2>
+<p>The result panel lists every amount taken out, first for one paycheck and then for the whole year. Here is what each line means.</p>
+<ul>
+<li><strong>Gross pay</strong> is your pay before anything comes out. For hourly work it is your rate times your hours, plus overtime at the rate you picked, spread over the pay period. For a salary it is the yearly amount divided by the number of paychecks.</li>
+<li><strong>Federal income tax withholding</strong> is the amount your employer sends to the IRS toward your income tax for the year. It is worked out from your pay, your filing status and the rest of your Form W-4. It is a prepayment, not your final tax bill; that gets settled when you file your return.</li>
+<li><strong>Social Security (6.2%)</strong> applies to your wages up to $184,500 for 2026. After that it stops for the rest of the year.</li>
+<li><strong>Medicare (1.45%)</strong> applies to all of your wages. Once your pay at one job passes $200,000 in the year, your employer also withholds an extra 0.9% Additional Medicare tax, which shows as its own line.</li>
+<li><strong>Texas state income tax</strong> is $0.00. The Texas Constitution bars the Legislature from taxing individuals' net income, so there is no state withholding at all.</li>
+<li><strong>Your deductions</strong>, if you add any under Optional details, each get their own line: 401(k) or 403(b), pre-tax health, HSA or FSA, and after-tax deductions.</li>
+<li><strong>Take-home pay</strong> is what is left. Under it you will see your effective tax rate (federal income tax, Social Security and Medicare as a share of gross pay) and the share of your gross pay you keep.</li>
+</ul>
+<p>With the example already filled in ($25 an hour, 40 hours a week, paid every two weeks, single), a {{calc:rate=25|gross}} paycheck loses {{calc:rate=25|federal}} to federal income tax, {{calc:rate=25|ss}} to Social Security and {{calc:rate=25|medicare}} to Medicare, leaving {{calc:rate=25|net}}. That is {{calc:rate=25|netYear}} over a year, or {{calc:rate=25|keep}} of your gross pay.</p>
+
+<h2>Texas paycheck examples after taxes</h2>
+<p>All of these come from the same calculation the tool uses. Each one assumes a single filer paid every two weeks with no deductions, so your own numbers will move if you are married, pay into a 401(k) or have something else on your W-4.</p>
+
+<h3>Texas hourly paycheck after taxes</h3>
+{{table:hourly}}
+<p>At $15 an hour a full-time Texan keeps {{calc:rate=15|net}} of every {{calc:rate=15|gross}} paycheck. Double the wage to $30 and take-home rises to {{calc:rate=30|net}}, but not quite double, because more of each extra dollar falls into the 12% federal bracket.</p>
+
+<h3>Texas salary paycheck after taxes</h3>
+{{table:salary}}
+<p>"Share taxed" is federal income tax plus Social Security and Medicare as a percentage of salary. It climbs from {{calc:salary=40000|effective}} at $40,000 to {{calc:salary=150000|effective}} at $150,000, which is still well below the top bracket rate because only the dollars inside each bracket are taxed at that bracket's rate.</p>
+
+<h3>What's left of a $500 or $1,200 paycheck in Texas</h3>
+{{table:paychecks}}
+<p>A $500 biweekly paycheck works out to $13,000 a year, which is under the point where federal income tax withholding starts for a single filer, so only Social Security and Medicare come out and you keep {{calc:salary=13000|net}}. A $1,200 paycheck ($31,200 a year) keeps {{calc:salary=31200|net}}.</p>
+
+<h2>How to use this Texas paycheck calculator</h2>
+<ol>
+<li><strong>Pick hourly or salary.</strong> Hourly asks for your rate, your usual hours per week and any overtime hours. Salary just needs your yearly pay.</li>
+<li><strong>Add overtime if you get it.</strong> Enter only the hours over 40 in a week and choose time and a half or double time. Federal law requires at least time and a half for most hourly workers.</li>
+<li><strong>Choose how often you are paid.</strong> Weekly, every two weeks, twice a month or monthly. Your yearly take-home barely changes; the size of each check does.</li>
+<li><strong>Choose your filing status.</strong> Use the status on your Form W-4: single, married filing jointly or head of household.</li>
+<li><strong>Open Optional details if you need them.</strong> This is where your W-4 Steps 2 to 4, 401(k), health or HSA deductions, after-tax deductions and year-to-date pay go. Leave anything you are unsure about empty.</li>
+</ol>
+<p>The result updates as you type; there is no button to press. Use <strong>Print or save as PDF</strong> for a clean one-page summary, or <strong>Copy summary</strong> to paste it into an email or a spreadsheet. What you enter is saved only in your own browser. If you track your hours with our <a href="/">time card calculator</a> or the <a href="/hours-calculator/">hours calculator</a>, you can bring the weekly total straight into the hours field here.</p>
+
+<h2>How to calculate your paycheck in Texas, step by step</h2>
+<p>Payroll software runs the same steps every pay period. Using the $25-an-hour example:</p>
+<ol>
+<li><strong>Gross pay.</strong> $25 × 40 hours × 2 weeks = {{calc:rate=25|gross}}.</li>
+<li><strong>Take out pre-tax deductions.</strong> A traditional 401(k) comes off before income tax but not before Social Security and Medicare. Health, HSA and FSA deductions through a cafeteria plan come off before all three. The example has none.</li>
+<li><strong>Federal income tax.</strong> The IRS percentage method annualizes the paycheck ({{calc:rate=25|grossYear}}), subtracts $8,600 for a single filer (or $12,900 if married filing jointly, nothing if the W-4 Step 2 box is checked), looks up the 2026 table, and divides the result by 26: {{calc:rate=25|federal}}.</li>
+<li><strong>Social Security and Medicare.</strong> 6.2% and 1.45% of the paycheck: {{calc:rate=25|ss}} and {{calc:rate=25|medicare}}.</li>
+<li><strong>State income tax.</strong> Nothing. Texas has no personal income tax, so there is no state withholding.</li>
+<li><strong>After-tax deductions.</strong> Roth 401(k), union dues, garnishments and similar come off last.</li>
+<li><strong>Net pay.</strong> {{calc:rate=25|gross}} − {{calc:rate=25|federal}} − {{calc:rate=25|ss}} − {{calc:rate=25|medicare}} = <strong>{{calc:rate=25|net}}</strong>.</li>
+</ol>
+<p>So the honest answer to "how do I calculate taxes on my paycheck in Texas" is: work out your federal income tax withholding and your 7.65% for Social Security and Medicare, and stop there. The calculator above does both in one go.</p>
+
+<h2>Weekly, biweekly, semimonthly or monthly: what changes</h2>
+<p>Your pay schedule changes the size of each paycheck, not what you earn in a year. Biweekly pay means 26 paychecks, so two months of the year bring three checks. Semimonthly means exactly two a month, 24 in all, and each one is a little bigger.</p>
+{{table:frequency:60000}}
+<p>Texas law decides how often you must be paid: at least twice a month for workers who are owed overtime, and at least once a month for exempt salaried staff.</p>
+
+<h2>2026 federal tax figures behind the numbers</h2>
+<p>Every Texas paycheck uses the same federal figures as the rest of the country. These are the ones built into the calculator.</p>
+<h3>Federal income tax brackets for 2026</h3>
+{{table:brackets}}
+<p>Brackets work in slices. A single Texan earning $60,000 has $43,900 of taxable income after the $16,100 standard deduction. The first $12,400 is taxed at 10%, the next $31,500 at 12%, and nothing reaches 22%. That is why the share taxed in the salary table sits far below the bracket names. Withholding tables are built from these brackets, but they are not the same thing as the tax you owe: your final tax depends on your whole return.</p>
+<h3>Standard deduction for 2026</h3>
+{{table:standard}}
+<h3>Social Security and Medicare in 2026</h3>
+<ul>
+<li>Social Security: 6.2% of wages up to $184,500, so the most an employee pays in 2026 is $11,439.</li>
+<li>Medicare: 1.45% of all wages, with no cap.</li>
+<li>Additional Medicare: your employer must withhold an extra 0.9% on wages over $200,000 paid to you in the calendar year, whatever your filing status. On your tax return the threshold is $250,000 if married filing jointly, $125,000 if married filing separately and $200,000 for everyone else, so the amount withheld and the tax you owe can differ.</li>
+</ul>
+
+<h2>Your W-4: what each step does to a Texas paycheck</h2>
+<p>Form W-4 is the only thing you control that changes federal withholding. Texas has no state version, because there is no state tax to withhold.</p>
+<ul>
+<li><strong>Step 1</strong>: your filing status. Married filing jointly gets wider brackets, head of household sits in between.</li>
+<li><strong>Step 2</strong>: check the box if you hold more than one job at the same time or your spouse also works. Each paycheck then withholds more, so the household doesn't come up short at tax time.</li>
+<li><strong>Step 3</strong>: credits for dependents, $2,200 for each child under 17 and $500 for each other dependent. The yearly total is spread over your paychecks.</li>
+<li><strong>Step 4(a)</strong>: other income with no withholding, such as interest. It raises withholding.</li>
+<li><strong>Step 4(b)</strong>: deductions beyond the standard deduction, including the new deductions for qualified overtime and tips. It lowers withholding.</li>
+<li><strong>Step 4(c)</strong>: a flat extra amount to withhold from every paycheck.</li>
+<li><strong>Step 5</strong>: your signature. Without it the form isn't valid.</li>
+</ul>
+<p>Take the $25-an-hour example. Claiming one child under 17 ($2,200 in Step 3) drops federal withholding from {{calc:rate=25|federal}} to {{calc:rate=25,dependents=2200|federal}} a paycheck, and take-home rises to {{calc:rate=25,dependents=2200|net}}. Asking for an extra $25 in Step 4(c) instead takes the paycheck down to {{calc:rate=25,extra=25|net}}.</p>
+
+<h2>401(k), overtime and bonus checks in Texas</h2>
+<h3>Pre-tax vs after-tax deductions</h3>
+<p>Here is the same {{calc:rate=25|gross}} paycheck with $100 going to a traditional 401(k), and then with the $100 going to a Roth 401(k) instead.</p>
+<ul>
+<li>Traditional 401(k): federal withholding falls to {{calc:rate=25,k401=100|federal}}. Social Security and Medicare stay at {{calc:rate=25,k401=100|fica}} combined. Take-home is {{calc:rate=25,k401=100|net}}, so saving $100 cost you only {{calc:rate=25|net}} − {{calc:rate=25,k401=100|net}} of spendable pay.</li>
+<li>Roth 401(k): nothing changes on the tax lines, and the full $100 comes off at the end: take-home {{calc:rate=25,postTax=100|net}}.</li>
+<li>$100 of pre-tax health insurance goes further still, because it also skips Social Security and Medicare: take-home {{calc:rate=25,cafeteria=100|net}}.</li>
+</ul>
+<h3>Overtime</h3>
+<p>Overtime is taxed like the rest of your pay. It just gets added to the paycheck, and the bigger total is run through the same withholding table. Five overtime hours a week at time and a half turn the $25 example into a {{calc:rate=25,otHours=5|gross}} paycheck that keeps {{calc:rate=25,otHours=5|net}}. From 2025 to 2028, the premium half of required overtime can also be deducted on your federal return, up to $12,500 ($25,000 joint); our <a href="/no-tax-on-overtime-calculator/">no tax on overtime calculator</a> estimates that saving. For how overtime pay itself is counted, see <a href="/how-to-calculate-overtime-pay/">how to calculate overtime pay</a>.</p>
+<h3>Bonuses</h3>
+<p>When a bonus is paid separately from your regular wages, your employer may withhold a flat 22% federal income tax on it instead of running it through the tables. That rate is mandatory, at 37%, for supplemental wages over $1 million in a year. A $1,000 Texas bonus loses {{bonus:1000|federal}} to federal tax, {{bonus:1000|ss}} to Social Security and {{bonus:1000|medicare}} to Medicare, so you keep {{bonus:1000|kept}}. If you get less back at tax time than you expected, that 22% is usually why: it is only a withholding rate, not the rate your bonus is finally taxed at.</p>
+
+<h2>Texas pay rules worth knowing</h2>
+<h3>Minimum wage in Texas</h3>
+<p>Texas law sets the state minimum wage at the federal minimum, which is $7.25 an hour. Full time at $7.25 is $580 every two weeks. With no federal income tax withheld at that level for a single filer, you would keep {{calc:rate=7.25|net}}.</p>
+<h3>Final paycheck</h3>
+<p>If you are fired or laid off, the Texas Payday Law gives your employer until the sixth day after you are let go to pay you in full. If you quit, the deadline is your next regularly scheduled payday.</p>
+<h3>Unused vacation or PTO</h3>
+<p>Texas law doesn't require an employer to pay out unused vacation. It is owed only when a written agreement or a written company policy promises it, so check your handbook.</p>
+<h3>Pay stubs</h3>
+<p>The Texas Minimum Wage Act requires a written earnings statement each pay period, showing your name, rate of pay, total pay, each deduction and its purpose, and your pay after deductions. That state rule applies only to employers who are not covered by the federal Fair Labor Standards Act (Labor Code §62.151), so many Texas employers are outside it. Ask your employer or payroll provider for a pay statement if you don't get one.</p>
+<h3>Unpaid wages: where to complain</h3>
+<p>File a wage claim with the Texas Workforce Commission within 180 days of the date the wages were due. For federal minimum wage or overtime problems you can also contact the U.S. Department of Labor's Wage and Hour Division.</p>
+
+<h2>For Texas employers: what you pay on top</h2>
+<p>None of this comes out of the employee's pay, and none of it is in the take-home figure above.</p>
+<ul>
+<li><strong>Social Security and Medicare match</strong>: you pay the same 6.2% (up to $184,500) and 1.45% as the employee. There is no employer share of the 0.9% Additional Medicare tax.</li>
+<li><strong>FUTA</strong>: 6.0% of the first $7,000 of each employee's wages. Paying your state unemployment tax in full and on time earns a credit of up to 5.4%, which brings the federal rate down to 0.6%, or $42 per employee a year.</li>
+<li><strong>Texas unemployment tax</strong>: applies to the first $9,000 of each employee's wages a year. A new employer's starting rate is set under Texas Labor Code §204.006, and the Texas Workforce Commission sends your actual rate.</li>
+</ul>
+
+<h2>Texas paycheck calculator FAQs</h2>
+<section class="faq">
+<h3>What percentage of my paycheck goes to taxes in Texas?</h3>
+<p>For most full-time workers, somewhere between about 13% and 21%. A single filer earning $25 an hour gives up {{calc:rate=25|effective}} to federal income tax, Social Security and Medicare, and someone on a $100,000 salary gives up {{calc:salary=100000|effective}}. Texas adds nothing, since it has no state income tax.</p>
+<h3>How much is $15, $20, $25 or $30 an hour after taxes in Texas?</h3>
+<p>Working 40 hours a week as a single filer paid every two weeks, you keep about {{calc:rate=15|net}}, {{calc:rate=20|net}}, {{calc:rate=25|net}} or {{calc:rate=30|net}} per paycheck. Over a year that is {{calc:rate=15|netYear}}, {{calc:rate=20|netYear}}, {{calc:rate=25|netYear}} or {{calc:rate=30|netYear}}.</p>
+<h3>How much is a $500 or $1,200 paycheck after taxes in Texas?</h3>
+<p>A $500 biweekly paycheck keeps {{calc:salary=13000|net}} and a $1,200 one keeps {{calc:salary=31200|net}}, for a single filer with no deductions. The smaller one has no federal income tax withheld at all, only Social Security and Medicare.</p>
+<h3>What is $60,000, $75,000 or $100,000 a year after taxes in Texas?</h3>
+<p>About {{calc:salary=60000|netYear}}, {{calc:salary=75000|netYear}} and {{calc:salary=100000|netYear}} a year for a single filer, or {{calc:salary=60000|net}}, {{calc:salary=75000|net}} and {{calc:salary=100000|net}} per biweekly paycheck. Married filing jointly keeps more: {{calc:salary=75000,status=mfj|netYear}} on $75,000.</p>
+<h3>Does Texas have a state income tax?</h3>
+<p>No. The Texas Constitution forbids a tax on individuals' net income, so nothing is withheld for the state. You still pay federal income tax, Social Security and Medicare like everyone else.</p>
+<h3>How do I calculate taxes on my paycheck in Texas?</h3>
+<p>Work out federal income tax withholding from IRS Publication 15-T, then add 6.2% for Social Security and 1.45% for Medicare. That is the whole list. On a {{calc:rate=25|gross}} paycheck it comes to {{calc:rate=25|taxes}}.</p>
+<h3>How is federal withholding worked out?</h3>
+<p>Your employer annualizes your taxable pay, subtracts $8,600 ($12,900 if married filing jointly, nothing if the W-4 Step 2 box is checked), finds the tax in the 2026 percentage method table, divides it by the number of paychecks, then subtracts your Step 3 credits and adds any Step 4(c) extra.</p>
+<h3>What is the difference between gross pay and net pay?</h3>
+<p>Gross pay is what you earn before anything is taken out; net pay is what reaches your bank. On a $2,000 Texas paycheck the gap is {{calc:rate=25|withheld}} for a single filer with no deductions.</p>
+<h3>Is biweekly or semimonthly pay better?</h3>
+<p>Neither pays more over the year. Biweekly gives you 26 smaller checks ({{calc:salary=60000|net}} on a $60,000 salary) and semimonthly gives 24 larger ones ({{calc:salary=60000,frequency=semimonthly|net}}). Semimonthly is easier for budgeting around monthly bills; biweekly gives you two three-paycheck months.</p>
+<h3>Are overtime and bonuses taxed more in Texas?</h3>
+<p>Not at a higher rate. Overtime is added to your paycheck and taxed like the rest of it. A bonus paid separately may have a flat 22% federal tax withheld, which can look high, but your real tax is settled on your return.</p>
+<h3>How much does a 401(k) contribution change my take-home pay?</h3>
+<p>Less than you put in. Putting $100 a paycheck into a traditional 401(k) on $25 an hour lowers take-home by only {{calc:rate=25|net}} − {{calc:rate=25,k401=100|net}}, because the money skips federal income tax. It does not skip Social Security or Medicare.</p>
+<h3>How do I change how much tax comes out of my paycheck?</h3>
+<p>Give your employer a new Form W-4. Claiming dependents in Step 3 or extra deductions in Step 4(b) lowers withholding; checking the Step 2 box or adding an amount in Step 4(c) raises it. Texas has no state form to update.</p>
+<h3>When do I get my final paycheck in Texas?</h3>
+<p>Within six days if you were fired or laid off, and by your next regular payday if you quit. Unused vacation is owed only if a written policy or agreement says so.</p>
+<h3>What is minimum wage take-home pay in Texas?</h3>
+<p>At $7.25 an hour, 40 hours a week, a biweekly paycheck is $580 and a single filer keeps {{calc:rate=7.25|net}}, or {{calc:rate=7.25|netYear}} a year.</p>
+</section>
+
+<h2>Sources, method and updates</h2>
+<p>Federal income tax withholding uses the percentage method tables for automated payroll systems in <a href="https://www.irs.gov/pub/irs-prior/p15t--2026.pdf" target="_blank" rel="noopener">IRS Publication 15-T (2026)</a> for a Form W-4 from 2020 or later. Social Security uses wages after cafeteria-plan deductions, capped at $184,500 for the year. Medicare uses the same wages with no cap. Federal income tax uses wages after both 401(k) and cafeteria-plan deductions. When you leave year-to-date pay empty, every paycheck is assumed to match this one and capped items are averaged across the year; this is labelled an annualised estimate. Every table and example on this page is produced by the same calculation as the tool.</p>
+<p>The figures were last checked on December 26, 2026, and the page date changes only when a figure or rule changes. If you spot a mistake, please tell us through the contact page and we will fix it.</p>
+<ul>
+<li><a href="https://www.irs.gov/pub/irs-prior/p15--2026.pdf" target="_blank" rel="nofollow noopener">IRS Publication 15 (2026), Employer's Tax Guide: Social Security, Medicare, Additional Medicare, supplemental wages and FUTA</a></li>
+<li><a href="https://www.irs.gov/taxtopics/tc560" target="_blank" rel="nofollow noopener">IRS Topic 560: Additional Medicare Tax thresholds</a></li>
+<li><a href="https://www.irs.gov/pub/irs-prior/fw4--2026.pdf" target="_blank" rel="nofollow noopener">IRS Form W-4 (2026)</a></li>
+<li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="nofollow noopener">IRS Revenue Procedure 2025-32: 2026 tax brackets and standard deductions</a></li>
+<li><a href="https://comptroller.texas.gov/taxes/" target="_blank" rel="nofollow noopener">Texas Comptroller: Texas taxes</a> and <a href="https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm" target="_blank" rel="nofollow noopener">Texas Constitution, Article 8, Section 24-a</a></li>
+<li><a href="https://statutes.capitol.texas.gov/Docs/LA/htm/LA.61.htm" target="_blank" rel="nofollow noopener">Texas Payday Law (Labor Code Chapter 61): pay frequency, final pay, vacation pay and wage claims</a></li>
+<li><a href="https://statutes.capitol.texas.gov/Docs/LA/htm/LA.62.htm" target="_blank" rel="nofollow noopener">Texas Minimum Wage Act (Labor Code Chapter 62): minimum wage and earnings statements</a></li>
+<li><a href="https://statutes.capitol.texas.gov/Docs/LA/htm/LA.201.htm" target="_blank" rel="nofollow noopener">Texas Labor Code Chapter 201</a> and <a href="https://statutes.capitol.texas.gov/Docs/LA/htm/LA.204.htm" target="_blank" rel="nofollow noopener">Chapter 204: unemployment tax wage base and new employer rate</a></li>
+<li><a href="https://www.dol.gov/agencies/whd/minimum-wage" target="_blank" rel="nofollow noopener">U.S. Department of Labor: federal minimum wage</a></li>
+</ul>
+<p>Comparing states? See the <a href="/florida-paycheck-calculator/">Florida paycheck calculator</a> or the <a href="/washington-paycheck-calculator/">Washington paycheck calculator</a>, which adds that state's two payroll premiums.</p>
+
+<div class="tt-callout tt-callout--warning"><div><p><strong>Disclaimer:</strong> This calculator gives an estimate for education only. It is not tax advice and not legal advice. Your actual withholding depends on your employer's payroll, your year-to-date wages, your Form W-4 and elections, and current federal and Texas law. Check with your employer, the official agency, or a qualified tax or legal professional.</p></div></div>

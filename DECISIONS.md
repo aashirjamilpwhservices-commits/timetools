@@ -369,6 +369,25 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
   uses the 2027 tables (not yet published) and says so. Other income is used as an
   approximation of MAGI. Only the IRS deduction page is a followed outbound link; other
   official references are `nofollow noopener` and open in a new tab.
+- **State paycheck calculators (2026-12-26)**: one tool key `paycheck` with a state list in its
+  registration config; each page's slug picks its state (`pages` map), and the chosen state is
+  never saved, so every page opens on its own state. Adding a state = engine `STATES` entry +
+  name + page slug. Withholding uses the Pub 15-T automated percentage method (2020+ W-4).
+  Washington premiums use gross wages (ESD toolkit: no 401(k)/cafeteria exclusion). Without
+  year-to-date pay, capped items are averaged over the year and the result is labelled an
+  annualised estimate. Effective tax rate counts taxes only (not the WA premiums). Page
+  numbers are generated from the engine by `bin/paycheck-content.mjs`; edit the templates in
+  `dev/paycheck-content/`, never the built HTML. Washington's hourly table starts at the
+  $17.13 state minimum instead of $15 (lower rates aren't generally lawful there). Texas'
+  new-employer unemployment rate and 2026 rates for Washington cities other than Seattle are
+  not stated (not verifiable from an official source at writing). Figures are 2026; the 2027
+  tables are already published, so a January update is due. Published on update like the
+  No Tax page. State government sources are allowed as outbound links alongside federal ones.
+  With 10 tools the site moves to the 8–19 navigation stage (docs/navigation.md): header
+  "Tools" links to `/tools/`, breadcrumbs gain "Tools", the footer and homepage show Popular
+  (max 8) + "All tools". The three paycheck pages are marked Popular (highest search demand),
+  so Hours Calculator and Hours From Now leave those two short lists but stay in `/tools/`,
+  every tool page's "More tools" row and Related tools.
 - **Updating edited pages**: pages edited on a site are never overwritten by an update. Tools →
   Launch content now offers "Update selected pages" so the owner can choose; WordPress keeps the
   old text as a revision.
