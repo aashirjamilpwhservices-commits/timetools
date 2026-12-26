@@ -262,12 +262,12 @@ $timetools_pc_i18n = array(
 			<div class="tt-result tt-pc__result" data-result>
 				<div class="tt-result__header">
 					<h3 class="tt-result__title tt-no-anchor"><?php esc_html_e( 'Your paycheck', 'timetools-core' ); ?></h3>
-					<span class="tt-pc__badge" data-out="freq"></span>
+					<span class="tt-pc__badge" data-out="freq"><?php echo esc_html( ( isset( $timetools_pc_states[ $timetools_pc_state ] ) ? $timetools_pc_states[ $timetools_pc_state ] : '' ) . ' · ' . $timetools_pc_i18n['freq']['biweekly'] ); ?></span>
 				</div>
 				<div class="tt-result__total">
 					<span><?php esc_html_e( 'Take-home pay per paycheck', 'timetools-core' ); ?></span>
 					<span class="tt-result__total-value" data-out="net">$0.00</span>
-					<span class="tt-pc__net-year" data-out="netYear"></span>
+					<span class="tt-pc__net-year" data-out="netYear">&nbsp;</span>
 				</div>
 				<p class="tt-field__error tt-pc__fix" data-fix hidden></p>
 				<table class="tt-pc__table">
@@ -275,7 +275,33 @@ $timetools_pc_i18n = array(
 					<thead>
 						<tr><th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Item', 'timetools-core' ); ?></span></th><th scope="col"><?php esc_html_e( 'Per paycheck', 'timetools-core' ); ?></th><th scope="col"><?php esc_html_e( 'Per year', 'timetools-core' ); ?></th></tr>
 					</thead>
-					<tbody data-rows></tbody>
+					<tbody data-rows>
+						<?php
+						// Placeholder lines for this state's default result, so the table already has its
+						// final height and nothing below it moves when the script fills in the numbers.
+						$timetools_pc_name  = isset( $timetools_pc_states[ $timetools_pc_state ] ) ? $timetools_pc_states[ $timetools_pc_state ] : '';
+						$timetools_pc_lines = array(
+							array( $timetools_pc_i18n['lines']['gross'], '', 'tt-pc__gross' ),
+							array( $timetools_pc_i18n['lines']['federal'], '', '' ),
+							array( $timetools_pc_i18n['lines']['socialSecurity'], '', '' ),
+							array( $timetools_pc_i18n['lines']['medicare'], '', '' ),
+							array( sprintf( $timetools_pc_i18n['lines']['stateIncomeTax'], $timetools_pc_name ), sprintf( $timetools_pc_i18n['noStateTax'], $timetools_pc_name ), 'tt-pc__state' ),
+						);
+						if ( 'WA' === $timetools_pc_state ) {
+							$timetools_pc_lines[] = array( $timetools_pc_i18n['lines']['waCares'], '', '' );
+							$timetools_pc_lines[] = array( $timetools_pc_i18n['lines']['waPaidLeave'], '', '' );
+						}
+						$timetools_pc_lines[] = array( $timetools_pc_i18n['lines']['net'], '', 'tt-pc__net' );
+						foreach ( $timetools_pc_lines as $timetools_pc_line ) {
+							printf(
+								'<tr%1$s><th scope="row">%2$s%3$s</th><td>—</td><td>—</td></tr>',
+								$timetools_pc_line[2] ? ' class="' . esc_attr( $timetools_pc_line[2] ) . '"' : '',
+								esc_html( $timetools_pc_line[0] ),
+								$timetools_pc_line[1] ? '<span class="tt-pc__note">' . esc_html( $timetools_pc_line[1] ) . '</span>' : ''
+							);
+						}
+						?>
+					</tbody>
 				</table>
 				<dl class="tt-pc__rates">
 					<div><dt><?php esc_html_e( 'Effective tax rate', 'timetools-core' ); ?></dt><dd data-out="effective">0.0%</dd></div>

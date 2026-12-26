@@ -21,6 +21,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Changed
 - About page lists ten tools, including the three paycheck calculators.
+- The `/tools/` page (live from 8 tools) gets its own SEO title and a description within
+  160 characters; an unedited old default is replaced once on update.
 
 ### Fixed
 - "Check again" on Dashboard → Updates now offers a new release on the first click (the

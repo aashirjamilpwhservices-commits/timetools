@@ -36,7 +36,9 @@ test('sitemap lists each live page once, and only those', async ({ request }) =>
 	for (const p of [...TOOL_PAGES, ...ARTICLES, '/blog/', '/about-us/', '/contact/', '/privacy-policy/', '/terms/']) {
 		expect(urls, p).toContain(p);
 	}
-	expect(urls.filter((p) => /\/(tag|tools|author)\//.test(p))).toEqual([]);
+	// With 8+ tools /tools/ is live and listed; group hubs only from 9 tools in a group.
+	expect(urls.filter((p) => /\/(tag|author)\/|\/tools\/.+/.test(p))).toEqual([]);
+	expect(urls).toContain('/tools/');
 });
 
 test('every sitemap URL: meta, canonical, robots, H1, schema, images, links', async ({ request }) => {

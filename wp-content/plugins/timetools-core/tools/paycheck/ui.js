@@ -122,7 +122,7 @@ function initPaycheck(root) {
 			fix.textContent = t.fixErrors;
 			fix.hidden = false;
 			out('net', '—');
-			out('netYear', '');
+			out('netYear', '\u00a0'); // keeps its line so nothing below moves
 			out('effective', '—');
 			out('keep', '—');
 			rows.replaceChildren();
