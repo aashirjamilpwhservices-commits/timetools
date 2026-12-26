@@ -3,6 +3,10 @@
 **Current phase:** Phase 6 — Handover. Checkpoint 4 approved 2026-12-17.
 
 ## Done
+- 2026-12-26: Paycheck Calculator for Texas, Florida and Washington (one engine, three pages,
+  2026 federal + state rules verified from official sources, page tables generated from the
+  engine). Awaiting the owner's release yes. Due in January 2027: move all three to the 2027
+  tables.
 - 2026-12-22: No Tax on Overtime Calculator (IRS-verified, tested as a visitor), tool pages
   edge to edge, stacked tool cards, Launch content "Update selected pages". Released as theme
   v1.2.0 and plugin v1.2.0 on the owner's yes.

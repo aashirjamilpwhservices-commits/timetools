@@ -20,14 +20,14 @@ test('an update creates the missing tool as a draft and keeps owner edits', asyn
 	expect(res.drafts).toContain(res.new_id);
 	expect(res.military).toBe('Military Time Chart (owner edit)'); // not overwritten
 	expect(res.ntot_status).toBe('publish'); // publishOnUpdate: the owner asked for it to go live
-	expect(res.tool_count).toBe(6); // the draft is not published
+	expect(res.tool_count).toBe(9); // the draft is not published
 
 	// Visitors never see the draft, and navigation leaves it out.
 	expect((await request.get('/hours-from-now/')).status()).toBe(404);
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto('/blog/');
-	await expect(page.locator('#tt-tools-menu a')).toHaveCount(6);
-	await expect(page.locator('#tt-tools-menu a[href$="/hours-from-now/"]')).toHaveCount(0);
+	const listing = await (await request.get('/tools/')).text();
+	expect(listing).not.toContain('/hours-from-now/"');
 
 	// Running the upgrade again creates nothing new.
 	const again = await (await request.get('/?tt_dev_upgrade=rerun')).json();

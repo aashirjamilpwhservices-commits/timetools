@@ -4,7 +4,7 @@
 // that repeats the H1; thin category/tag archives noindex and out of the sitemap.
 const { test, expect } = require('@playwright/test');
 
-const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/'];
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/', '/texas-paycheck-calculator/', '/florida-paycheck-calculator/', '/washington-paycheck-calculator/'];
 
 test('tool pages: intro sentence, badges, tool, More tools row, full date at the end', async ({ page }) => {
 	for (const url of TOOL_PAGES) {
@@ -29,29 +29,34 @@ test('tool pages: intro sentence, badges, tool, More tools row, full date at the
 	}
 });
 
-test('homepage lists every other tool; guides keep the byline at the top', async ({ page }) => {
+test('homepage lists the popular tools and all tools; guides keep the byline at the top', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('#tt-popular-title')).toHaveText('Popular tools');
 	await expect(page.locator('.tt-tool-section .tt-tool-card, .tt-tool-section [class*="tool-card"]').first()).toBeVisible();
 	const links = await page.locator('.tt-tool-section a[href]').evaluateAll((as) => [...new Set(as.map((a) => new URL(a.href).pathname))]);
-	for (const p of TOOL_PAGES.slice(1)) expect(links, p).toContain(p);
+	// 10 tools: the homepage lists the Popular ones (max 8) and links to all tools (docs/navigation.md).
+	expect(links).toContain('/tools/');
+	for (const p of ['/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/no-tax-on-overtime-calculator/', '/texas-paycheck-calculator/', '/florida-paycheck-calculator/', '/washington-paycheck-calculator/']) expect(links, p).toContain(p);
 	await page.goto('/how-to-calculate-overtime-pay/');
 	await expect(page.locator('.tt-page-header .tt-byline')).toContainText(/Last updated [A-Z][a-z]+ \d{1,2}, \d{4}/);
 });
 
-test('footer lists every guide and every tool on every page', async ({ page }) => {
+test('footer lists every guide, the popular tools and All tools on every page', async ({ page }) => {
 	for (const url of ['/', '/about-us/']) {
 		await page.goto(url);
 		const guides = await page.locator('.tt-footer nav[aria-label="Guides"] a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
 		for (const p of ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/', '/blog/']) expect(guides, `${url} ${p}`).toContain(p);
-		await expect(page.locator('.tt-footer nav[aria-label="Tools"] a'), url).toHaveCount(7);
+		// 10 tools: Popular (max 8) + "All tools" (docs/navigation.md).
+		const tools = page.locator('.tt-footer nav[aria-label="Tools"] a');
+		await expect(tools.last(), url).toHaveText('All tools');
+		expect(await tools.count(), url).toBeLessThanOrEqual(9);
 		for (const p of ['/about-us/', '/contact/', '/privacy-policy/', '/terms/']) {
 			await expect(page.locator(`.tt-footer a[href$="${p}"]`).first(), `${url} ${p}`).toBeAttached();
 		}
 	}
 });
 
-test('About lists all seven tools', async ({ page }) => {
+test('About lists all ten tools', async ({ page }) => {
 	await page.goto('/about-us/');
 	for (const p of TOOL_PAGES) await expect(page.locator(`.tt-prose a[href$="${p === '/' ? new URL(page.url()).origin + '/' : p}"]`).first(), p).toBeAttached();
 	await expect(page.locator('.tt-prose')).not.toContainText(/\b3 (free )?tools\b/i);

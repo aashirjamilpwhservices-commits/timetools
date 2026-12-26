@@ -21,7 +21,15 @@ const phase1 = new Set(['/', '/military-time-chart/', '/what-is-a-timesheet/', '
 
 // Values the owner set word for word in a brief (2026-12-22): the exact SEO title and the ten
 // FAQ questions of the No Tax on Overtime page.
-const OWNER_SET = { 'no-tax-on-overtime-calculator': { titleMax: 61, faqMax: 10 } };
+// The state paycheck briefs (2026-12-26) ask for 12–15 FAQs per page.
+const OWNER_SET = {
+	'no-tax-on-overtime-calculator': { titleMax: 61, faqMax: 10 },
+	'texas-paycheck-calculator': { faqMin: 12, faqMax: 15 },
+	'florida-paycheck-calculator': { faqMin: 12, faqMax: 15 },
+	'washington-paycheck-calculator': { faqMin: 12, faqMax: 15 },
+};
+// Official state sources the state paycheck pages cite (government domains only).
+const STATE_GOV = /(^|\.)texas\.gov$|(^|\.)capitol\.texas\.gov$|(^|\.)flsenate\.gov$|(^|\.)floridajobs\.org$|(^|\.)floridarevenue\.com$|(^|\.)wa\.gov$|(^|\.)seattle\.gov$/;
 
 for (const e of entries) {
 	const own = OWNER_SET[e.slug] || {};
@@ -60,7 +68,7 @@ for (const e of entries) {
 		if (isContent) {
 			assert.equal(faqs, 1, 'one FAQ section');
 			const q = (html.split('<section class="faq">')[1].match(/<h3\b/g) || []).length;
-			assert.ok(q >= 5 && q <= (own.faqMax || 6), `${q} FAQs`);
+			assert.ok(q >= (own.faqMin || 5) && q <= (own.faqMax || 6), `${q} FAQs`);
 		}
 		const internal = [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]);
 		for (const href of internal) assert.ok(liveUrls.has(href), `links only to live pages: ${href}`);
@@ -70,7 +78,9 @@ for (const e of entries) {
 		const others = [...targets].filter((h) => h !== '/' && phase1.has(h));
 		assert.ok(others.length >= 2, `links to 2+ other Phase 1 pages (has ${others.join(', ')})`);
 		for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
-			assert.match(new URL(m[1]).hostname, /(^|\.)dol\.gov$|(^|\.)irs\.gov$|(^|\.)ssa\.gov$|(^|\.)ca\.gov$|(^|\.)ecfr\.gov$|(^|\.)govinfo\.gov$|(^|\.)uscode\.house\.gov$/, `official sources only: ${m[1]}`);
+			const host = new URL(m[1]).hostname;
+			if (STATE_GOV.test(host)) continue;
+			assert.match(host, /(^|\.)dol\.gov$|(^|\.)irs\.gov$|(^|\.)ssa\.gov$|(^|\.)ca\.gov$|(^|\.)ecfr\.gov$|(^|\.)govinfo\.gov$|(^|\.)uscode\.house\.gov$/, `official sources only: ${m[1]}`);
 		}
 	});
 }

@@ -4,7 +4,7 @@
 // and security headers.
 const { test, expect } = require('@playwright/test');
 
-const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/'];
+const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/', '/texas-paycheck-calculator/', '/florida-paycheck-calculator/', '/washington-paycheck-calculator/'];
 const ARTICLES = ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/'];
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"');
@@ -36,7 +36,9 @@ test('sitemap lists each live page once, and only those', async ({ request }) =>
 	for (const p of [...TOOL_PAGES, ...ARTICLES, '/blog/', '/about-us/', '/contact/', '/privacy-policy/', '/terms/']) {
 		expect(urls, p).toContain(p);
 	}
-	expect(urls.filter((p) => /\/(tag|tools|author)\//.test(p))).toEqual([]);
+	// With 8+ tools /tools/ is live and listed; group hubs only from 9 tools in a group.
+	expect(urls.filter((p) => /\/(tag|author)\/|\/tools\/.+/.test(p))).toEqual([]);
+	expect(urls).toContain('/tools/');
 });
 
 test('every sitemap URL: meta, canonical, robots, H1, schema, images, links', async ({ request }) => {

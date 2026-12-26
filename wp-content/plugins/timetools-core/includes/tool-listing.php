@@ -691,6 +691,7 @@ add_filter( 'rank_math/sitemap/entry', 'timetools_core_sitemap_entry', 10, 3 );
  */
 function timetools_core_enable_tool_sitemap() {
 	if ( get_option( 'timetools_core_tool_sitemap_set' ) ) {
+		timetools_core_update_archive_seo();
 		return;
 	}
 	$sitemap = get_option( 'rank-math-options-sitemap' );
@@ -700,13 +701,49 @@ function timetools_core_enable_tool_sitemap() {
 	}
 	$sitemap['pt_timetools_tool_sitemap']            = 'on';
 	$sitemap['tax_timetools_tool_group_sitemap']     = 'on';
-	$titles['pt_timetools_tool_archive_title']       = timetools_core_archive_text()['title'] . ' %sep% %sitename%';
-	$titles['pt_timetools_tool_archive_description'] = timetools_core_archive_text()['intro'];
+	$titles['pt_timetools_tool_archive_title']       = timetools_core_archive_seo()['title'];
+	$titles['pt_timetools_tool_archive_description'] = timetools_core_archive_seo()['description'];
 	$titles['tax_timetools_tool_group_title']        = '%term% %sep% %sitename%';
 	$titles['tax_timetools_tool_group_description']  = '%term_description%';
 	update_option( 'rank-math-options-sitemap', $sitemap );
 	update_option( 'rank-math-options-titles', $titles );
-	update_option( 'timetools_core_tool_sitemap_set', 2, false );
+	update_option( 'timetools_core_tool_sitemap_set', 3, false );
+}
+
+/**
+ * SEO title and description of the /tools/ page (Rank Math Titles & Meta). The heading stays
+ * short; the title and description give search results a full, specific line.
+ *
+ * @return array{title:string,description:string}
+ */
+function timetools_core_archive_seo() {
+	return array(
+		'title'       => __( 'Free Time and Hours Calculators and Tools', 'timetools-core' ) . ' %sep% %sitename%',
+		'description' => __( 'Free time and hours calculators, converters and printable templates for time cards, shifts, overtime and take-home pay. Everything runs in your browser.', 'timetools-core' ),
+	);
+}
+
+/**
+ * Once: sites set up before the /tools/ page had its own SEO title used the heading and the
+ * long intro. Replace them only if they are still those defaults (an owner's edit is kept).
+ */
+function timetools_core_update_archive_seo() {
+	if ( (int) get_option( 'timetools_core_tool_sitemap_set' ) >= 3 ) {
+		return;
+	}
+	$titles = get_option( 'rank-math-options-titles' );
+	if ( ! is_array( $titles ) ) {
+		return;
+	}
+	$old = timetools_core_archive_text();
+	if ( isset( $titles['pt_timetools_tool_archive_title'] ) && $old['title'] . ' %sep% %sitename%' === $titles['pt_timetools_tool_archive_title'] ) {
+		$titles['pt_timetools_tool_archive_title'] = timetools_core_archive_seo()['title'];
+	}
+	if ( isset( $titles['pt_timetools_tool_archive_description'] ) && $old['intro'] === $titles['pt_timetools_tool_archive_description'] ) {
+		$titles['pt_timetools_tool_archive_description'] = timetools_core_archive_seo()['description'];
+	}
+	update_option( 'rank-math-options-titles', $titles );
+	update_option( 'timetools_core_tool_sitemap_set', 3, false );
 }
 
 // Breadcrumbs and schema (Rank Math).

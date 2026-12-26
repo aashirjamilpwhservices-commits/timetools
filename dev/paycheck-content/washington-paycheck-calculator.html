@@ -1,0 +1,181 @@
+<p>[paycheck_calculator]</p>
+
+<p>This Washington paycheck calculator works out your 2026 take-home pay after federal income tax, Social Security, Medicare and the two payroll premiums only Washington workers pay: WA Cares (0.58%) and Paid Family and Medical Leave (about 0.81% of gross pay for most employees). It's a free Washington state paycheck calculator for hourly or salary pay, and a paycheck tax calculator that lists every federal tax and state premium separately. Washington has no state income tax, so those premiums are the only state deductions on a normal paycheck.</p>
+
+<h2>What each line of your Washington result means</h2>
+<p>Each amount is shown for this paycheck and for a full year of paychecks like it.</p>
+<ul>
+<li><strong>Gross pay</strong>: what you earned before deductions. Hourly: rate × weekly hours, plus overtime at the multiplier you choose, converted to your pay period. Salary: the yearly figure divided by your number of paychecks.</li>
+<li><strong>Federal income tax withholding</strong>: set by your Form W-4 and the IRS tables. It's a prepayment toward your income tax for the year, not the final amount you owe.</li>
+<li><strong>Social Security</strong>: 6.2% of wages up to $184,500 in 2026.</li>
+<li><strong>Medicare</strong>: 1.45% of all wages, plus a separate 0.9% Additional Medicare line once one employer has paid you more than $200,000 this year.</li>
+<li><strong>Washington state income tax</strong>: $0.00. Washington doesn't tax wages.</li>
+<li><strong>WA Cares Fund</strong>: 0.58% of your gross wages, with no yearly cap. It pays for the state's long-term care benefit, and the employee pays all of it. If you have an approved exemption, check the box in the calculator and the line drops to $0.00.</li>
+<li><strong>WA Paid Leave</strong>: your share of the Paid Family and Medical Leave premium. The total 2026 premium is 1.13% of gross wages up to $184,500, and employees pay 71.43% of it, or about 0.807% of pay. If your employer has chosen to pay your share, check that box.</li>
+<li><strong>Your deductions</strong>: 401(k)/403(b), pre-tax health, HSA or FSA, and after-tax deductions, each on its own line.</li>
+<li><strong>Take-home pay</strong>: what's left, with your effective tax rate (federal income tax, Social Security and Medicare over gross pay; the two state premiums aren't taxes and aren't counted) and the share of gross pay you keep.</li>
+</ul>
+<p>A $25-an-hour worker in Washington, full time, paid every two weeks and filing single, earns {{calc:rate=25|gross}} a paycheck. Out come {{calc:rate=25|federal}} federal income tax, {{calc:rate=25|ss}} Social Security, {{calc:rate=25|medicare}} Medicare, {{calc:rate=25|waCares}} WA Cares and {{calc:rate=25|waPaidLeave}} WA Paid Leave, leaving {{calc:rate=25|net}}, or {{calc:rate=25|netYear}} a year.</p>
+
+<h2>Washington paycheck examples and tables</h2>
+<p>These come straight from the calculator's own engine, for a single filer paid every two weeks, with both premiums withheld and no other deductions.</p>
+
+<h3>Washington state hourly paycheck after taxes</h3>
+{{table:hourlyRows:17.13,20,25,30}}
+<p>The first row is Washington's 2026 minimum wage. The table starts there instead of at $15 because no employer in the state can pay less than $17.13 an hour. At that rate the premiums take {{calc:rate=17.13|premiums}} a paycheck and you keep {{calc:rate=17.13|net}}.</p>
+
+<h3>Washington state salary after taxes</h3>
+{{table:salary}}
+<p>"Share taken out" here includes the two state premiums as well as federal taxes, because both reduce your paycheck. On a $100,000 salary the premiums add {{calc:salary=100000|premiumsYear}} a year; federal taxes take {{calc:salary=100000|effective}} of gross pay.</p>
+
+<h3>$500 and $1,200 Washington paychecks</h3>
+{{table:paychecks}}
+<p>Even when no federal income tax is withheld, as on the $500 paycheck, Social Security, Medicare and both state premiums still apply from the first dollar.</p>
+
+<h2>How to use the Washington paycheck calculator</h2>
+<ol>
+<li><strong>Choose hourly or salary</strong> and enter your rate and weekly hours, or your yearly salary. Overtime hours (over 40 in a week) go in their own box with a 1.5× or 2× multiplier.</li>
+<li><strong>Pick your pay frequency and filing status</strong> from your W-4.</li>
+<li><strong>Set the two Washington options.</strong> Check "My employer pays my WA Paid Leave premium" only if your pay stub shows no Paid Leave deduction or your employer told you they cover it. Check "I have an approved WA Cares exemption" only if the Employment Security Department approved your exemption.</li>
+<li><strong>Open Optional details</strong> for the rest of your W-4, retirement and health deductions, after-tax deductions, and your year-to-date gross pay. The year-to-date figure matters if you earn near $184,500, because both Social Security and Paid Leave stop at that cap.</li>
+</ol>
+<p>The answer updates as you type. Print it or save it as a PDF, or copy a summary. Your entries never leave this browser. If you need your weekly hours first, the <a href="/">time card calculator</a> and the <a href="/hours-calculator/">hours calculator</a> will total them.</p>
+
+<h2>How a Washington paycheck is calculated</h2>
+<p>Here's an hourly worker at $20 who works 45 hours a week (5 of them overtime at time and a half), is paid weekly and files as head of household.</p>
+<ol>
+<li><strong>Gross pay</strong>: 40 × $20 + 5 × $30 = {{calc:rate=20,otHours=5,frequency=weekly,status=hoh|gross}}.</li>
+<li><strong>Pre-tax deductions</strong>: none in this example. A traditional 401(k) would lower federal income tax only; cafeteria-plan health, HSA or FSA would lower federal income tax, Social Security and Medicare. Neither lowers the Washington premiums, which are based on gross wages.</li>
+<li><strong>Federal income tax</strong>: the IRS percentage method for a head of household on weekly pay gives {{calc:rate=20,otHours=5,frequency=weekly,status=hoh|federal}}.</li>
+<li><strong>Social Security and Medicare</strong>: {{calc:rate=20,otHours=5,frequency=weekly,status=hoh|ss}} and {{calc:rate=20,otHours=5,frequency=weekly,status=hoh|medicare}}.</li>
+<li><strong>WA Cares</strong>: 0.58% × {{calc:rate=20,otHours=5,frequency=weekly,status=hoh|gross}} = {{calc:rate=20,otHours=5,frequency=weekly,status=hoh|waCares}}. This is its own deduction, separate from Paid Leave.</li>
+<li><strong>WA Paid Leave</strong>: 1.13% × 71.43% × gross = {{calc:rate=20,otHours=5,frequency=weekly,status=hoh|waPaidLeave}}.</li>
+<li><strong>State income tax</strong>: none.</li>
+<li><strong>Net pay</strong>: <strong>{{calc:rate=20,otHours=5,frequency=weekly,status=hoh|net}}</strong>.</li>
+</ol>
+<p>If the employer pays the Paid Leave share, net pay rises to {{calc:rate=20,otHours=5,frequency=weekly,status=hoh,paidLeaveEmployerPays=1|net}}. With an approved WA Cares exemption it would be {{calc:rate=20,otHours=5,frequency=weekly,status=hoh,waCaresExempt=1|net}}, and with both, {{calc:rate=20,otHours=5,frequency=weekly,status=hoh,paidLeaveEmployerPays=1,waCaresExempt=1|net}}.</p>
+
+<h3>WA Cares: who pays and who's exempt</h3>
+<p>WA Cares is 0.58% of all gross wages, with no cap, and it is paid only by the employee. Approved exemptions are limited to certain groups. These include veterans with a 70% or higher service-connected disability, spouses or registered domestic partners of active-duty service members, active-duty service members with a civilian job, and people who live outside Washington but work in it. From January 1, 2026, workers on certain nonimmigrant visas are exempt automatically. People who got a private long-term care insurance exemption earlier may choose to end it from January 1, 2026 to June 30, 2028. If you're exempt, you must give your employer the approval letter; until then, the premium stays on your paycheck.</p>
+
+<h3>WA Paid Leave: the 50-employee rule and the cap</h3>
+<p>For 2026, the Paid Family and Medical Leave premium is 1.13% of gross wages, split 71.43% employee and 28.57% employer. Employers with fewer than 50 employees in Washington don't have to pay the employer share, but they still withhold the employee share. Any employer may choose to pay some or all of the employee share. The premium stops once your wages for the year reach the Social Security cap of $184,500, and tips aren't counted. Here's what happens to a $250,000 salary paid every two weeks:</p>
+<ul>
+<li>With $180,000 already earned this year, this paycheck's {{calc:salary=250000,ytd=180000|gross}} only partly fits under the cap: Social Security is {{calc:salary=250000,ytd=180000|ss}} and Paid Leave is {{calc:salary=250000,ytd=180000|waPaidLeave}}. WA Cares, with no cap, is the full {{calc:salary=250000,ytd=180000|waCares}}.</li>
+<li>With $190,000 already earned, both Social Security and Paid Leave are {{calc:salary=250000,ytd=190000|ss}}, while WA Cares stays at {{calc:salary=250000,ytd=190000|waCares}}.</li>
+</ul>
+<p>Enter your year-to-date gross pay under Optional details to see your own paycheck at the cap. Without it, the calculator spreads the yearly amounts evenly and labels the result an annualised estimate.</p>
+
+<h2>Washington pay frequency comparison</h2>
+<p>Changing your pay schedule changes how big each paycheck is, not your year. Washington employers must pay at least once a month.</p>
+{{table:frequency:65000}}
+
+<h2>2026 federal tax figures used for Washington paychecks</h2>
+<h3>2026 brackets</h3>
+{{table:brackets}}
+<p>Only the income inside each band is taxed at that band's rate. That's why a single filer earning $65,000 (taxable income $48,900 after the standard deduction) never reaches the 22% bracket. Payroll withholding approximates this one paycheck at a time; your final tax is set on your return.</p>
+<h3>2026 standard deduction</h3>
+{{table:standard}}
+<h3>Social Security and Medicare limits</h3>
+<p>Social Security: 6.2% up to $184,500 ($11,439 at most). Medicare: 1.45% with no cap. Additional Medicare: employers withhold 0.9% on wages over $200,000 in a calendar year regardless of filing status. The tax itself is due above $250,000 for married filing jointly, $125,000 for married filing separately and $200,000 for others, so your return may differ from what was withheld. Paid Leave uses the same $184,500 cap as Social Security; WA Cares has none.</p>
+
+<h2>The W-4 and your Washington paycheck</h2>
+<p>Washington has no state income tax withholding form, so the federal W-4 is the only one that changes your take-home pay. The two premiums don't depend on it.</p>
+<ul>
+<li><strong>Step 1</strong>: filing status (single, married filing jointly, head of household).</li>
+<li><strong>Step 2</strong>: check it if you have two jobs at once or you and your spouse both work. It withholds more from each paycheck.</li>
+<li><strong>Step 3</strong>: dependents. $2,200 for each child under 17, $500 for each other dependent, spread across the year's paychecks.</li>
+<li><strong>Step 4(a)</strong>: other income, such as interest or dividends. Raises withholding.</li>
+<li><strong>Step 4(b)</strong>: deductions beyond the standard deduction, such as the overtime and tips deductions. Lowers withholding.</li>
+<li><strong>Step 4(c)</strong>: an extra amount to withhold from every paycheck.</li>
+<li><strong>Step 5</strong>: sign it.</li>
+</ul>
+<p>On the $25-an-hour example, two children under 17 ($4,400 in Step 3) take federal withholding from {{calc:rate=25|federal}} to {{calc:rate=25,dependents=4400|federal}} a paycheck, so take-home goes to {{calc:rate=25,dependents=4400|net}}. Checking Step 2 instead raises withholding to {{calc:rate=25,step2=1|federal}} and lowers take-home to {{calc:rate=25,step2=1|net}}.</p>
+
+<h2>Deductions, overtime and bonuses in Washington</h2>
+<h3>Pre-tax and after-tax deductions</h3>
+<p>Take the $25-an-hour paycheck again ({{calc:rate=25|net}} take-home) and put $100 into each kind of deduction in turn:</p>
+<ul>
+<li>Traditional 401(k): federal withholding falls to {{calc:rate=25,k401=100|federal}}; take-home {{calc:rate=25,k401=100|net}}.</li>
+<li>Pre-tax health, HSA or FSA (cafeteria plan): federal income tax, Social Security and Medicare all fall; take-home {{calc:rate=25,cafeteria=100|net}}.</li>
+<li>Roth 401(k) or another after-tax deduction: no tax change; take-home {{calc:rate=25,postTax=100|net}}.</li>
+</ul>
+<p>In all three cases WA Cares and Paid Leave stay at {{calc:rate=25,k401=100|premiums}} combined, because Washington figures both premiums on gross wages before these deductions.</p>
+<h3>Overtime</h3>
+<p>Overtime is ordinary wages for withholding, and both Washington premiums apply to it. Washington requires time and a half for most hourly workers after 40 hours in a week. From 2025 through 2028 the federal government also lets you deduct the premium part of required overtime on your return, up to $12,500 ($25,000 joint); see the <a href="/no-tax-on-overtime-calculator/">no tax on overtime calculator</a>, and <a href="/how-to-calculate-overtime-pay/">how to calculate overtime pay</a> for the overtime math.</p>
+<h3>Bonuses</h3>
+<p>For a bonus paid separately from regular wages, an employer may withhold federal income tax at a flat 22%; once supplemental wages pass $1 million in a year, 37% is mandatory. Both Washington premiums apply to bonuses too. On a $1,000 bonus: {{bonus:1000|federal}} federal, {{bonus:1000|ss}} Social Security, {{bonus:1000|medicare}} Medicare, {{bonus:1000|waCares}} WA Cares and {{bonus:1000|waPaidLeave}} Paid Leave, so you keep {{bonus:1000|kept}}. The 22% is a withholding rate; your actual tax on the bonus is settled on your return.</p>
+
+<h2>Washington pay rules</h2>
+<h3>Minimum wage in Washington</h3>
+<p>The 2026 state minimum wage is $17.13 an hour. Some cities set a higher local minimum. Seattle's is $21.30 an hour in 2026. Bellingham, Burien, Everett, Renton, SeaTac, Tukwila and unincorporated King County also have local minimum wages; check the city or L&amp;I's list for the current rate where you work.</p>
+<h3>Final paycheck</h3>
+<p>Whether you quit or are fired, Washington law (RCW 49.48.010) says your wages are due at the end of the established pay period. L&amp;I puts it as on or before the next regularly scheduled payday. Your employer can't hold your final paycheck until you return keys, uniforms or equipment.</p>
+<h3>Unused vacation</h3>
+<p>Washington treats vacation, personal holidays and severance as voluntary benefits. An employer pays them out on a final paycheck only if it chooses to or has agreed to. Paid sick leave has separate rules.</p>
+<h3>Pay stubs</h3>
+<p>Every payday you must receive an itemized pay statement (WAC 296-126-040) showing the pay basis (hours or days worked), your rate or rates of pay, gross wages, all deductions and the pay period dates. It may be electronic if you can access and copy it on payday.</p>
+<h3>Problems with pay or premiums</h3>
+<p>For unpaid wages, wrong deductions or a missing final paycheck, file a Workplace Rights complaint with the Department of Labor &amp; Industries (L&amp;I). Questions about Paid Leave or WA Cares premiums and exemptions go to the Employment Security Department (ESD). For federal minimum wage or overtime problems you can also contact the U.S. Department of Labor's Wage and Hour Division.</p>
+
+<h2>For Washington employers</h2>
+<p>These costs are paid by the employer, not taken from the employee.</p>
+<ul>
+<li><strong>Social Security and Medicare match</strong>: 6.2% up to $184,500 and 1.45% on all wages. No employer share of Additional Medicare.</li>
+<li><strong>FUTA</strong>: 6.0% of the first $7,000 per employee, normally 0.6% after the credit of up to 5.4% for state unemployment tax paid on time.</li>
+<li><strong>WA Paid Leave employer share</strong>: 28.57% of the 1.13% premium, about 0.323% of each employee's gross wages up to $184,500. Employers with fewer than 50 employees in Washington don't have to pay it.</li>
+<li><strong>WA Cares</strong>: no employer share; the employer withholds and reports the employee's 0.58%.</li>
+</ul>
+
+<h2>Washington paycheck calculator FAQs</h2>
+<section class="faq">
+<h3>What comes out of a paycheck in Washington?</h3>
+<p>Federal income tax withholding, 6.2% Social Security, 1.45% Medicare, 0.58% WA Cares and about 0.807% WA Paid Leave. There's no state income tax.</p>
+<h3>How much is taken out of my paycheck in Washington state?</h3>
+<p>For a single filer, about {{calc:rate=20|taken}} of gross pay at $20 an hour and {{calc:salary=100000|taken}} on a $100,000 salary, counting federal taxes and both state premiums.</p>
+<h3>How much is $20, $25 or $30 an hour after taxes in Washington?</h3>
+<p>Full time, biweekly, single: {{calc:rate=20|net}}, {{calc:rate=25|net}} and {{calc:rate=30|net}} per paycheck, or {{calc:rate=20|netYear}}, {{calc:rate=25|netYear}} and {{calc:rate=30|netYear}} a year.</p>
+<h3>How much is a $500 or $1,200 paycheck after taxes in Washington?</h3>
+<p>{{calc:salary=13000|net}} and {{calc:salary=31200|net}} respectively, for a biweekly single filer with both premiums withheld.</p>
+<h3>What is $60,000, $75,000 or $100,000 a year after taxes in Washington?</h3>
+<p>About {{calc:salary=60000|netYear}}, {{calc:salary=75000|netYear}} and {{calc:salary=100000|netYear}} a year for a single filer, or {{calc:salary=60000|net}}, {{calc:salary=75000|net}} and {{calc:salary=100000|net}} per biweekly paycheck.</p>
+<h3>Does Washington have a state income tax on wages?</h3>
+<p>No. Washington doesn't tax wages. The state deductions on your paycheck are the WA Cares and Paid Leave premiums.</p>
+<h3>What is the WA Cares deduction on my paycheck?</h3>
+<p>It's the premium for Washington's long-term care benefit: 0.58% of all gross wages, with no cap, paid entirely by the employee. Only approved exemptions stop it.</p>
+<h3>Who is exempt from WA Cares?</h3>
+<p>People with an approved exemption, such as veterans with a 70% or higher service-connected disability, military spouses or domestic partners, active-duty members with a civilian job, and people who live outside Washington. Some nonimmigrant visa holders are exempt automatically from 2026. Check the box only once ESD has approved yours.</p>
+<h3>How much is the WA Paid Leave premium in 2026?</h3>
+<p>1.13% of gross wages up to $184,500. Employees pay 71.43% of that (about 0.807%), so {{calc:rate=25|waPaidLeave}} on a {{calc:rate=25|gross}} paycheck.</p>
+<h3>Can my employer pay my WA Paid Leave premium?</h3>
+<p>Yes. Any employer may choose to pay some or all of the employee share. Employers with fewer than 50 employees don't owe the employer share, but they still deduct the employee share unless they choose to pay it.</p>
+<h3>Do WA Cares and Paid Leave stop at a wage cap?</h3>
+<p>Paid Leave stops at $184,500 of wages in 2026, the same as Social Security. WA Cares has no cap. Enter your year-to-date pay in the calculator to see a paycheck at the cap.</p>
+<h3>Does a 401(k) lower my WA premiums?</h3>
+<p>No. It lowers federal income tax, but Washington figures both premiums on gross wages before 401(k), health or HSA deductions.</p>
+<h3>When do I get my final paycheck in Washington?</h3>
+<p>At the end of the established pay period, on or before the next regular payday, whether you quit or were fired. Unused vacation is paid only if your employer agreed to it.</p>
+<h3>What is Washington's minimum wage in 2026?</h3>
+<p>$17.13 an hour statewide, and $21.30 in Seattle. At $17.13, a full-time biweekly paycheck keeps {{calc:rate=17.13|net}} for a single filer.</p>
+<h3>How do I change my federal withholding?</h3>
+<p>Give your employer a new Form W-4. Step 3 credits and Step 4(b) deductions lower withholding; the Step 2 box and a Step 4(c) amount raise it. The Washington premiums don't change.</p>
+</section>
+
+<h2>Method, sources and updates</h2>
+<p>Federal income tax follows the percentage method tables for automated payroll systems in <a href="https://www.irs.gov/pub/irs-prior/p15t--2026.pdf" target="_blank" rel="noopener">IRS Publication 15-T (2026)</a> for a 2020-or-later W-4. Federal taxable wages exclude 401(k)/403(b) and cafeteria-plan deductions; Social Security and Medicare wages exclude cafeteria-plan deductions only. WA Cares and Paid Leave use gross wages, as the Employment Security Department's 2026 employer toolkit defines them. Social Security and Paid Leave stop at $184,500. Without year-to-date pay, every paycheck is assumed equal and capped amounts are averaged over the year (an annualised estimate). Every table and example on this page is produced by the same calculation as the tool.</p>
+<p>Figures checked December 26, 2026. We change this date only when a figure or rule changes. Spotted something wrong? Tell us through the contact page.</p>
+<ul>
+<li><a href="https://www.irs.gov/pub/irs-prior/p15--2026.pdf" target="_blank" rel="nofollow noopener">IRS Publication 15 (2026): Social Security, Medicare, supplemental wages and FUTA</a></li>
+<li><a href="https://www.irs.gov/taxtopics/tc560" target="_blank" rel="nofollow noopener">IRS Topic 560: Additional Medicare Tax</a></li>
+<li><a href="https://www.irs.gov/pub/irs-prior/fw4--2026.pdf" target="_blank" rel="nofollow noopener">IRS Form W-4 (2026)</a> and <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="nofollow noopener">Revenue Procedure 2025-32 (2026 brackets)</a></li>
+<li><a href="https://paidleave.wa.gov/app/uploads/2021/12/Employer-Wage-Reporting-and-Premiums-Toolkit-v26.1-2026.12.04.pdf" target="_blank" rel="nofollow noopener">Washington ESD: 2026 Employer Wage Reporting and Premiums Toolkit (Paid Leave and WA Cares)</a></li>
+<li><a href="https://paidleave.wa.gov/small-businesses/" target="_blank" rel="nofollow noopener">Washington Paid Leave: small businesses</a></li>
+<li><a href="https://wacaresfund.wa.gov/exemptions" target="_blank" rel="nofollow noopener">WA Cares Fund: exemptions</a></li>
+<li><a href="https://lni.wa.gov/workers-rights/wages/minimum-wage/" target="_blank" rel="nofollow noopener">Washington L&amp;I: minimum wage</a> and <a href="https://lni.wa.gov/workers-rights/wages/minimum-wage/local-minimum-wage-rates" target="_blank" rel="nofollow noopener">local minimum wage rates</a></li>
+<li><a href="https://www.seattle.gov/laborstandards/ordinances/minimum-wage" target="_blank" rel="nofollow noopener">City of Seattle: minimum wage</a></li>
+<li><a href="https://lni.wa.gov/workers-rights/wages/getting-paid/" target="_blank" rel="nofollow noopener">Washington L&amp;I: getting paid (paydays, final paychecks, vacation)</a> and <a href="https://lni.wa.gov/workers-rights/workplace-complaints/worker-rights-complaints" target="_blank" rel="nofollow noopener">Worker Rights complaints</a></li>
+<li><a href="https://app.leg.wa.gov/RCW/default.aspx?cite=49.48.010" target="_blank" rel="nofollow noopener">RCW 49.48.010 (final pay)</a> and <a href="https://app.leg.wa.gov/WAC/default.aspx?cite=296-126-040" target="_blank" rel="nofollow noopener">WAC 296-126-040 (pay statements)</a></li>
+</ul>
+<p>Also see the <a href="/texas-paycheck-calculator/">Texas paycheck calculator</a> and the <a href="/florida-paycheck-calculator/">Florida paycheck calculator</a>.</p>
+
+<div class="tt-callout tt-callout--warning"><div><p><strong>Disclaimer:</strong> This calculator gives an estimate for education only. It is not tax advice and not legal advice. Actual withholding depends on your employer's payroll, your year-to-date wages, your Form W-4 and elections, and current federal and Washington law. Check with your employer, the official agency, or a qualified tax or legal professional.</p></div></div>

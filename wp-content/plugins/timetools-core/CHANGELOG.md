@@ -5,6 +5,31 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-26
+### Added
+- Paycheck Calculator: one engine (`tools/paycheck/`) used on three new pages,
+  `/texas-paycheck-calculator/`, `/florida-paycheck-calculator/` and
+  `/washington-paycheck-calculator/`, each opening on its own state. Hourly (with overtime at
+  1.5× or 2×) or salary; weekly, biweekly, semimonthly or monthly; single, married filing
+  jointly or head of household. 2026 federal withholding (IRS Publication 15-T percentage
+  method, Form W-4 Steps 2–4), Social Security with the $184,500 cap, Medicare, Additional
+  Medicare over $200,000, $0 state income tax with a note, and in Washington the WA Cares
+  (0.58%) and Paid Leave (employee share of 1.13%) premiums with "employer pays" and
+  "approved exemption" options. 401(k)/403(b), pre-tax health/HSA/FSA and after-tax
+  deductions, optional year-to-date pay for exact cap handling. Per paycheck and per year,
+  effective tax rate, print or save as PDF, copy summary. Inputs stay in the browser.
+  Published automatically on update. Page tables and examples are generated from the same
+  engine (`bin/paycheck-content.mjs`, checked by a unit test).
+
+### Changed
+- About page lists ten tools, including the three paycheck calculators.
+- The `/tools/` page (live from 8 tools) gets its own SEO title and a description within
+  160 characters; an unedited old default is replaced once on update.
+
+### Fixed
+- "Check again" on Dashboard → Updates now offers a new release on the first click (the
+  GitHub release list is refreshed before WordPress's own check, not after it).
+
 ## [1.2.0] - 2026-12-22
 ### Added
 - No Tax on Overtime Calculator (`/no-tax-on-overtime-calculator/`): federal overtime

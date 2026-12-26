@@ -18,6 +18,18 @@ function watchErrors(page) {
 	return errors;
 }
 
+// The "Tools" dropdown exists while there are 2–7 tools. The site has 10, so the dropdown,
+// drawer accordion and no-JavaScript list are tested on the 7-tool stage (dev/mu-dev.php keeps
+// the seven oldest real tools and drafts the rest), then the real tools are restored.
+async function seedTools(request, n) {
+	const res = await request.get(`/?tt_dev_seed=${n}`, { maxRedirects: 0 });
+	expect(res.status()).toBe(302);
+}
+test.describe('Tools dropdown stage (7 tools)', () => {
+test.describe.configure({ mode: 'serial' });
+test.beforeAll(async ({ request }) => seedTools(request, 7));
+test.afterAll(async ({ request }) => seedTools(request, 'clear'));
+
 test.describe('mobile drawer', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
@@ -283,6 +295,8 @@ test.describe('JavaScript off: every tool is reachable', () => {
 		await expect(first).toBeVisible();
 	});
 });
+
+}); // Tools dropdown stage
 
 test('skip link moves focus to the main content', async ({ page }) => {
 	await page.goto('/');

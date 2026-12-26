@@ -88,7 +88,9 @@ if ( ! class_exists( 'Timetools_Theme_Updater' ) ) :
 			add_filter( "pre_set_site_transient_update_{$type}s", array( $this, 'inject' ) );
 			add_filter( 'upgrader_source_selection', array( $this, 'check_source' ), 10, 4 );
 			add_filter( 'http_request_args', array( $this, 'download_args' ), 10, 2 );
-			add_action( 'load-update-core.php', array( $this, 'maybe_refresh' ) );
+			// Priority 1: before core's own wp_update_themes() / wp_update_plugins() on this hook, so
+			// "Check again" offers a new release on the first click.
+			add_action( 'load-update-core.php', array( $this, 'maybe_refresh' ), 1 );
 			add_action( 'admin_notices', array( $this, 'notice' ) );
 			add_action( 'wp_ajax_timetools_release_notes_' . $this->pkg['slug'], array( $this, 'notes_page' ) );
 			if ( 'plugin' === $type ) {

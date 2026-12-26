@@ -59,6 +59,27 @@ const graphics = {
 		<div class="row"><span class="muted">Regular part (taxed as usual)</span><b>$25.00</b></div>
 		<div class="row"><span>Premium half (deductible)</span><b style="color:#0f766e">$12.50</b></div>
 		<div class="total"><span>Limit 2025–2028</span><span>$12,500 · $25,000 joint</span></div></div>`,
+	'paycheck-texas': `<div class="card" style="width:900px">
+		<p class="eyebrow">Texas paycheck: $25/hour, 40 hours, every two weeks</p>
+		<div class="row"><span class="muted">Gross pay</span><b>$2,000.00</b></div>
+		<div class="row"><span class="muted">Federal income tax</span><b>−$156.15</b></div>
+		<div class="row"><span class="muted">Social Security + Medicare</span><b>−$153.00</b></div>
+		<div class="row"><span class="muted">Texas income tax</span><b>$0.00</b></div>
+		<div class="total"><span>Take-home</span><span>$1,690.85</span></div></div>`,
+	'paycheck-florida': `<div class="card" style="width:900px">
+		<p class="eyebrow">Florida paycheck: $60,000 salary, twice a month, married</p>
+		<div class="row"><span class="muted">Gross pay</span><b>$2,500.00</b></div>
+		<div class="row"><span class="muted">Federal income tax</span><b>−$118.33</b></div>
+		<div class="row"><span class="muted">Social Security + Medicare</span><b>−$191.25</b></div>
+		<div class="row"><span class="muted">Florida income tax</span><b>$0.00</b></div>
+		<div class="total"><span>Take-home</span><span>$2,190.42</span></div></div>`,
+	'paycheck-washington': `<div class="card" style="width:900px;padding-top:36px">
+		<p class="eyebrow">Washington paycheck: $25/hour, 40 hours, every two weeks</p>
+		<div class="row" style="padding:10px 0"><span class="muted">Gross pay</span><b>$2,000.00</b></div>
+		<div class="row" style="padding:10px 0"><span class="muted">Federal taxes (income, SS, Medicare)</span><b>−$309.15</b></div>
+		<div class="row" style="padding:10px 0"><span class="muted">WA Cares 0.58%</span><b>−$11.60</b></div>
+		<div class="row" style="padding:10px 0"><span class="muted">WA Paid Leave (employee share)</span><b>−$16.14</b></div>
+		<div class="total"><span>Take-home</span><span>$1,663.11</span></div></div>`,
 	'lunch-break': `<div class="card" style="width:1000px">
 		<p class="eyebrow">A workday with breaks</p>
 		<div style="position:relative;height:120px;margin:30px 0 12px">

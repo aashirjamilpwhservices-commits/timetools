@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-26
+### Fixed
+- "Check again" on Dashboard → Updates now offers a new release on the first click (the
+  GitHub release list is refreshed before WordPress's own check, not after it).
+
 ## [1.2.0] - 2026-12-22
 ### Changed
 - Tool pages are edge to edge: breadcrumb, header, tool, More tools row, text, tables, FAQ,

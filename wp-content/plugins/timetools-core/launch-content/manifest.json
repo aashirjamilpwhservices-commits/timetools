@@ -163,6 +163,72 @@
 			"publishOnUpdate": true
 		},
 		{
+			"type": "timetools_tool",
+			"slug": "texas-paycheck-calculator",
+			"file": "texas-paycheck-calculator.html",
+			"title": "Texas Paycheck Calculator 2026",
+			"excerpt": "Texas has no state income tax, so only federal income tax, Social Security (6.2%) and Medicare (1.45%) come out: $25 an hour, 40 hours a week, paid every two weeks and filing single takes home $1,690.85 of a $2,000.00 paycheck in 2026.",
+			"seo": {
+				"focus": "texas paycheck calculator",
+				"title": "Texas Paycheck Calculator 2026: Take-Home Pay",
+				"description": "Free Texas paycheck calculator for 2026. See take-home pay after federal tax, Social Security and Medicare for hourly or salary pay. No state income tax."
+			},
+			"schema": "software",
+			"app": "Texas Paycheck Calculator",
+			"tool": "paycheck",
+			"group": "work-hours",
+			"icon": "payments",
+			"card": "Take-home pay in Texas after federal tax, Social Security and Medicare, hourly or salary.",
+			"popular": true,
+			"sort": 40,
+			"image": "paycheck-texas",
+			"publishOnUpdate": true
+		},
+		{
+			"type": "timetools_tool",
+			"slug": "florida-paycheck-calculator",
+			"file": "florida-paycheck-calculator.html",
+			"title": "Florida Paycheck Calculator 2026",
+			"excerpt": "Florida takes no state income tax from wages, so your 2026 take-home pay is gross pay minus federal income tax, 6.2% Social Security and 1.45% Medicare: a $60,000 salary paid twice a month, married filing jointly, keeps $2,190.42 of each $2,500.00 paycheck.",
+			"seo": {
+				"focus": "florida paycheck calculator",
+				"title": "Florida Paycheck Calculator 2026 – After Taxes",
+				"description": "Florida paycheck calculator for 2026: hourly or salary take-home pay after federal income tax, Social Security and Medicare, with W-4 and 401(k) options."
+			},
+			"schema": "software",
+			"app": "Florida Paycheck Calculator",
+			"tool": "paycheck",
+			"group": "work-hours",
+			"icon": "payments",
+			"card": "Florida take-home pay for hourly or salary work, with W-4, 401(k) and health deductions.",
+			"popular": true,
+			"sort": 50,
+			"image": "paycheck-florida",
+			"publishOnUpdate": true
+		},
+		{
+			"type": "timetools_tool",
+			"slug": "washington-paycheck-calculator",
+			"file": "washington-paycheck-calculator.html",
+			"title": "Washington Paycheck Calculator 2026",
+			"excerpt": "Washington has no income tax on wages, but WA Cares (0.58%) and your Paid Leave share (about 0.807%) come out along with federal taxes, so $25 an hour, 40 hours a week, paid biweekly and filing single takes home $1,663.11 of $2,000.00 in 2026.",
+			"seo": {
+				"focus": "washington paycheck calculator",
+				"title": "Washington Paycheck Calculator 2026 + WA Cares",
+				"description": "Washington paycheck calculator for 2026: take-home pay after federal tax, Social Security, Medicare, WA Cares and Paid Leave, for hourly or salary pay."
+			},
+			"schema": "software",
+			"app": "Washington Paycheck Calculator",
+			"tool": "paycheck",
+			"group": "work-hours",
+			"icon": "payments",
+			"card": "Washington take-home pay after federal taxes, WA Cares and Paid Leave premiums.",
+			"popular": true,
+			"sort": 60,
+			"image": "paycheck-washington",
+			"publishOnUpdate": true
+		},
+		{
 			"type": "page",
 			"slug": "blog",
 			"file": null,
@@ -308,6 +374,21 @@
 			"alt": "No tax on overtime calculator example: one overtime hour at $37.50 is $25 of regular pay plus a $12.50 premium that can be deducted, up to $12,500 or $25,000 joint",
 			"title": "No tax on overtime: only the premium half counts",
 			"caption": "At time and a half, only the extra half of each overtime hour counts toward the deduction."
+		},
+		"paycheck-texas": {
+			"alt": "Texas paycheck calculator example: $2,000.00 gross, $156.15 federal income tax, $153.00 Social Security and Medicare, $0.00 Texas income tax, $1,690.85 take-home",
+			"title": "Texas paycheck example for 2026",
+			"caption": "A $25-an-hour Texas paycheck, paid every two weeks, filing single."
+		},
+		"paycheck-florida": {
+			"alt": "Florida paycheck calculator example: $2,500.00 gross, $118.33 federal income tax, $191.25 Social Security and Medicare, $0.00 Florida income tax, $2,190.42 take-home",
+			"title": "Florida paycheck example for 2026",
+			"caption": "A $60,000 Florida salary paid twice a month, married filing jointly."
+		},
+		"paycheck-washington": {
+			"alt": "Washington paycheck calculator example: $2,000.00 gross, $309.15 federal taxes, $11.60 WA Cares, $16.14 WA Paid Leave, $1,663.11 take-home",
+			"title": "Washington paycheck example for 2026",
+			"caption": "A $25-an-hour Washington paycheck with WA Cares and Paid Leave, paid every two weeks, filing single."
 		}
 	},
 	"categories": {
