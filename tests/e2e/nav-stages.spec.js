@@ -124,8 +124,10 @@ for (const s of STAGES) {
 			expect(trail[0]).toBe('Home');
 			if (s.n >= 8) expect(trail).toContain('Tools');
 			else expect(trail).not.toContain('Tools');
-			// At 25 tools Time Conversion also reaches 9 tools, so its hub joins the trail.
-			expect(trail.length).toBe(s.n >= 25 ? 4 : s.n >= 8 ? 3 : 2);
+			// Military Time Chart is in Time Conversion: once that group reaches 9 tools (depends on
+			// how many sample tools the seed adds), its hub joins the trail.
+			const tcHub = s.n >= 8 && (await request.get('/tools/time-conversion/')).status() === 200;
+			expect(trail.length).toBe(tcHub ? 4 : s.n >= 8 ? 3 : 2);
 		}
 		if (s.hub) {
 			const trail = await crumbs(page, '/hours-calculator/');
