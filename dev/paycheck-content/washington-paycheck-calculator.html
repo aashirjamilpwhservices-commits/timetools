@@ -1,6 +1,7 @@
 <p>[paycheck_calculator]</p>
 
-<p>This Washington paycheck calculator works out your 2026 take-home pay after federal income tax, Social Security, Medicare and the two payroll premiums only Washington workers pay: WA Cares (0.58%) and Paid Family and Medical Leave (about 0.81% of gross pay for most employees). It's a free Washington state paycheck calculator for hourly or salary pay, and a paycheck tax calculator that lists every federal tax and state premium separately. Washington has no state income tax, so those premiums are the only state deductions on a normal paycheck.</p>
+<p><strong>Washington has no state income tax</strong>, but two state payroll premiums come out of most paychecks along with federal income tax, Social Security and Medicare: WA Cares (0.58%) and your share of Paid Family and Medical Leave (about 0.807% of gross pay). <strong>Worked example:</strong> enter $25 an hour, 40 regular hours a week, Biweekly and Single in the Washington paycheck calculator above. Of the {{calc:rate=25|gross}} paycheck, {{calc:rate=25|federal}} goes to federal income tax, {{calc:rate=25|ss}} to Social Security, {{calc:rate=25|medicare}} to Medicare, {{calc:rate=25|waCares}} to WA Cares and {{calc:rate=25|waPaidLeave}} to Paid Leave, so you take home <strong>{{calc:rate=25|net}}</strong>, or {{calc:rate=25|netYear}} a year.</p>
+<p>It's a free Washington state paycheck calculator for hourly or salary pay, and a paycheck tax calculator that lists every federal tax and state premium separately. In states without these premiums, such as Texas and Florida, the same pay takes home more: compare with the <a href="/texas-paycheck-calculator/">Texas paycheck calculator</a> or the <a href="/florida-paycheck-calculator/">Florida paycheck calculator</a>.</p>
 
 <h2>What each line of your Washington result means</h2>
 <p>Each amount is shown for this paycheck and for a full year of paychecks like it.</p>
@@ -13,7 +14,9 @@
 <li><strong>WA Cares Fund</strong>: 0.58% of your gross wages, with no yearly cap. It pays for the state's long-term care benefit, and the employee pays all of it. If you have an approved exemption, check the box in the calculator and the line drops to $0.00.</li>
 <li><strong>WA Paid Leave</strong>: your share of the Paid Family and Medical Leave premium. The total 2026 premium is 1.13% of gross wages up to $184,500, and employees pay 71.43% of it, or about 0.807% of pay. If your employer has chosen to pay your share, check that box.</li>
 <li><strong>Your deductions</strong>: 401(k)/403(b), pre-tax health, HSA or FSA, and after-tax deductions, each on its own line.</li>
-<li><strong>Take-home pay</strong>: what's left, with your effective tax rate (federal income tax, Social Security and Medicare over gross pay; the two state premiums aren't taxes and aren't counted) and the share of gross pay you keep.</li>
+<li><strong>Extra withholding and bonus withholding</strong>: W-4 Step 4(c) extra withholding, and the 22% federal withholding on a bonus, each on their own line.</li>
+<li><strong>Total deductions</strong>: every line above added together, so gross pay minus total deductions is your take-home pay.</li>
+<li><strong>Take-home pay</strong>: what's left. Under the table, four shares of your yearly gross pay add up to 100%: Federal + FICA (federal income tax, Social Security and Medicare), WA premiums (WA Cares and Paid Leave), your own deductions, and what you keep.</li>
 </ul>
 <p>A $25-an-hour worker in Washington, full time, paid every two weeks and filing single, earns {{calc:rate=25|gross}} a paycheck. Out come {{calc:rate=25|federal}} federal income tax, {{calc:rate=25|ss}} Social Security, {{calc:rate=25|medicare}} Medicare, {{calc:rate=25|waCares}} WA Cares and {{calc:rate=25|waPaidLeave}} WA Paid Leave, leaving {{calc:rate=25|net}}, or {{calc:rate=25|netYear}} a year.</p>
 
@@ -35,7 +38,7 @@
 <h2>How to use the Washington paycheck calculator</h2>
 <ol>
 <li><strong>Choose hourly or salary</strong> and enter your rate and weekly hours, or your yearly salary. Overtime hours (over 40 in a week) go in their own box with a 1.5× or 2× multiplier.</li>
-<li><strong>Pick your pay frequency and filing status</strong> from your W-4.</li>
+<li><strong>Pick your pay frequency and filing status</strong> from your W-4. Married filing separately is withheld the same way as single.</li>
 <li><strong>Set the two Washington options.</strong> Check "My employer pays my WA Paid Leave premium" only if your pay stub shows no Paid Leave deduction or your employer told you they cover it. Check "I have an approved WA Cares exemption" only if the Employment Security Department approved your exemption.</li>
 <li><strong>Open Optional details</strong> for the rest of your W-4, retirement and health deductions, after-tax deductions, and your year-to-date gross pay. The year-to-date figure matters if you earn near $184,500, because both Social Security and Paid Leave stop at that cap.</li>
 </ol>
@@ -64,7 +67,7 @@
 <li>With $180,000 already earned this year, this paycheck's {{calc:salary=250000,ytd=180000|gross}} only partly fits under the cap: Social Security is {{calc:salary=250000,ytd=180000|ss}} and Paid Leave is {{calc:salary=250000,ytd=180000|waPaidLeave}}. WA Cares, with no cap, is the full {{calc:salary=250000,ytd=180000|waCares}}.</li>
 <li>With $190,000 already earned, both Social Security and Paid Leave are {{calc:salary=250000,ytd=190000|ss}}, while WA Cares stays at {{calc:salary=250000,ytd=190000|waCares}}.</li>
 </ul>
-<p>Enter your year-to-date gross pay under Optional details to see your own paycheck at the cap. Without it, the calculator spreads the yearly amounts evenly and labels the result an annualised estimate.</p>
+<p>Enter your year-to-date gross pay under Optional details to see your own paycheck at the cap. Without it, the calculator spreads the yearly amounts evenly and labels the result an annualized estimate.</p>
 
 <h2>Washington pay frequency comparison</h2>
 <p>Changing your pay schedule changes how big each paycheck is, not your year. Washington employers must pay at least once a month.</p>
@@ -162,8 +165,8 @@
 </section>
 
 <h2>Method, sources and updates</h2>
-<p>Federal income tax follows the percentage method tables for automated payroll systems in <a href="https://www.irs.gov/pub/irs-prior/p15t--2026.pdf" target="_blank" rel="noopener">IRS Publication 15-T (2026)</a> for a 2020-or-later W-4. Federal taxable wages exclude 401(k)/403(b) and cafeteria-plan deductions; Social Security and Medicare wages exclude cafeteria-plan deductions only. WA Cares and Paid Leave use gross wages, as the Employment Security Department's 2026 employer toolkit defines them. Social Security and Paid Leave stop at $184,500. Without year-to-date pay, every paycheck is assumed equal and capped amounts are averaged over the year (an annualised estimate). Every table and example on this page is produced by the same calculation as the tool.</p>
-<p>Figures checked December 26, 2026. We change this date only when a figure or rule changes. Spotted something wrong? Tell us through the contact page.</p>
+<p>Federal income tax follows the percentage method tables for automated payroll systems in <a href="https://www.irs.gov/pub/irs-prior/p15t--2026.pdf" target="_blank" rel="noopener">IRS Publication 15-T (2026)</a> for a 2020-or-later W-4. Federal taxable wages exclude 401(k)/403(b) and cafeteria-plan deductions; Social Security and Medicare wages exclude cafeteria-plan deductions only. WA Cares and Paid Leave use gross wages, as the Employment Security Department's 2026 employer toolkit defines them. Social Security and Paid Leave stop at $184,500. Without year-to-date pay, every paycheck is assumed equal and capped amounts are averaged over the year (an annualized estimate). Every table and example on this page is produced by the same calculation as the tool.</p>
+<p>Figures checked December 27, 2026. We change this date only when a figure or rule changes. Spotted something wrong? Tell us through the contact page.</p>
 <ul>
 <li><a href="https://www.irs.gov/pub/irs-prior/p15--2026.pdf" target="_blank" rel="nofollow noopener">IRS Publication 15 (2026): Social Security, Medicare, supplemental wages and FUTA</a></li>
 <li><a href="https://www.irs.gov/taxtopics/tc560" target="_blank" rel="nofollow noopener">IRS Topic 560: Additional Medicare Tax</a></li>

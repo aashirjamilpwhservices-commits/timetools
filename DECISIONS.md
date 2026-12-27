@@ -391,3 +391,18 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
 - **Updating edited pages**: pages edited on a site are never overwritten by an update. Tools →
   Launch content now offers "Update selected pages" so the owner can choose; WordPress keeps the
   old text as a revision.
+- **Paycheck fixes (2026-12-27)**: the state is fixed by the page (no menu). Fields start
+  empty; choice defaults (Hourly, Biweekly, Single) stay selected. Married filing separately
+  uses the single withholding table (2026 Form W-4 Step 1c and Pub 15-T group them). A bonus
+  is withheld at the 22% supplemental rate (37% on the part of the year's bonuses above
+  $1 million) and counted once in the year; capped items without year-to-date pay are shared
+  over the year in proportion to wages, which equals the old per-check figure when there is
+  no bonus. Extra withholding (W-4 4c) is its own row, not part of "Federal income tax
+  withholding". Shares of yearly gross use largest-remainder rounding so they always total
+  100.0%. Saved entries use a new storage key (`timetools-paycheck-v2`); the old key is not
+  restored. Paycheck intros may be two sentences (fact + labelled example; owner brief), and
+  Washington's SEO title is 63 characters with the site name (owner wording, test exception).
+  Two figures in the brief were typos (Florida overtime federal $201.15, not $211.15;
+  Florida $60,000 semimonthly federal $209.17, not $209.15); the engine follows Pub 15-T and
+  the brief's own take-home totals confirm it. Texas Workforce Commission pages could not be
+  fetched from the build environment, so Texas content cites the Labor Code text instead.

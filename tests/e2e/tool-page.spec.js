@@ -4,6 +4,7 @@
 // that repeats the H1; thin category/tag archives noindex and out of the sitemap.
 const { test, expect } = require('@playwright/test');
 
+const PAYCHECK = ['/texas-paycheck-calculator/', '/florida-paycheck-calculator/', '/washington-paycheck-calculator/'];
 const TOOL_PAGES = ['/', '/military-time-chart/', '/timesheet-template/', '/time-to-decimal/', '/hours-from-now/', '/hours-calculator/', '/no-tax-on-overtime-calculator/', '/texas-paycheck-calculator/', '/florida-paycheck-calculator/', '/washington-paycheck-calculator/'];
 
 test('tool pages: intro sentence, badges, tool, More tools row, full date at the end', async ({ page }) => {
@@ -12,8 +13,16 @@ test('tool pages: intro sentence, badges, tool, More tools row, full date at the
 		const header = page.locator('.tt-page-header');
 		await expect(header.locator('.tt-page-header__lead'), url).toHaveCount(1);
 		const lead = (await header.locator('.tt-page-header__lead').textContent()).trim();
-		expect(lead.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length, `${url} one sentence`).toBe(1);
-		await expect(header.locator('.tt-badges li'), url).toHaveText(['Free', 'No sign-up', 'Entries stay in your browser']);
+		// The paycheck pages (fixes brief, 2026-12-27) have two sentences: a state tax fact, then a
+		// labelled example. Their badges sit in one line under the tool heading instead.
+		const paycheck = PAYCHECK.includes(url);
+		expect(lead.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length, `${url} sentences`).toBe(paycheck ? 2 : 1);
+		if (paycheck) {
+			await expect(header.locator('.tt-badges'), url).toHaveCount(0);
+			await expect(page.locator('.tt-pc__trust'), url).toHaveText('Free · No sign-up · Entries stay in your browser');
+		} else {
+			await expect(header.locator('.tt-badges li'), url).toHaveText(['Free', 'No sign-up', 'Entries stay in your browser']);
+		}
 		await expect(header.locator('.tt-byline'), url).toHaveCount(0);
 		// The tool's H2 never repeats the H1.
 		const h1 = (await page.locator('h1').textContent()).trim().toLowerCase();

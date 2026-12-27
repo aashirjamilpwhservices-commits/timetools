@@ -11,10 +11,15 @@
 export const TAX_YEAR = 2026;
 
 export const FREQUENCIES = { weekly: 52, biweekly: 26, semimonthly: 24, monthly: 12 };
-export const STATUSES = ['single', 'mfj', 'hoh'];
+export const STATUSES = ['single', 'mfj', 'mfs', 'hoh'];
+
+// Form W-4 Step 1(c) is "Single or Married filing separately", and every Pub 15-T (2026) table
+// has one "Single or Married Filing Separately" column: both statuses use the same figures.
+const TABLE_STATUS = { single: 'single', mfs: 'single', mfj: 'mfj', hoh: 'hoh' };
 
 // Pub 15-T (2026) Worksheet 1A line 1g: subtracted when the Step 2 box is NOT checked.
 const STEP1G = { mfj: 1290000, single: 860000, hoh: 860000 };
+export const OT_MULT_MAX = 10;
 
 // Pub 15-T (2026) annual tables: [at least, tentative amount, percent], dollars.
 // "std" = STANDARD Withholding Rate Schedules; "step2" = Form W-4, Step 2, Checkbox schedules.
@@ -61,7 +66,7 @@ export const STATES = {
 	},
 };
 
-const LIMITS = { rate: 100000, hours: 168, otHours: 128, salary: 100000000, perCheck: 100000000, annual: 100000000 };
+const LIMITS = { bonus: 100000000, rate: 100000, hours: 168, otHours: 128, salary: 100000000, perCheck: 100000000, annual: 100000000 };
 
 /** Parses a dollar amount to cents. '' -> null. Returns { error } when invalid. */
 export function parseMoney(value, maxDollars) {
@@ -107,9 +112,10 @@ function tableTax(adjustedAnnualCents, table) {
 export function federalWithholding(taxableWagesCents, periods, status, w4 = {}) {
 	const annual = taxableWagesCents * periods; // 1c
 	const line1e = annual + (w4.otherIncome || 0); // 1d, 1e
-	const line1h = (w4.deductions || 0) + (w4.step2 ? 0 : STEP1G[status]); // 1f, 1g, 1h
+	const ts = TABLE_STATUS[status] || 'single';
+	const line1h = (w4.deductions || 0) + (w4.step2 ? 0 : STEP1G[ts]); // 1f, 1g, 1h
 	const adjusted = Math.max(0, line1e - line1h); // 1i
-	const tentativeAnnual = tableTax(adjusted, TABLES[w4.step2 ? 'step2' : 'std'][status]); // 2g
+	const tentativeAnnual = tableTax(adjusted, TABLES[w4.step2 ? 'step2' : 'std'][ts]); // 2g
 	const tentative = tentativeAnnual / periods; // 2h
 	const afterCredits = Math.max(0, tentative - (w4.dependents || 0) / periods); // 3c
 	return Math.round(afterCredits) + (w4.extra || 0); // 4b
@@ -135,8 +141,18 @@ export function parseInput(input) {
 		take('rate', parseMoney(input.rate, LIMITS.rate), true);
 		take('hours', parseHours(input.hours, LIMITS.hours), true);
 		take('otHours', parseHours(input.otHours, LIMITS.otHours), false);
-		const mult = parseFloat(input.otMult);
-		v.otMult = [1.5, 2].includes(mult) ? mult : 1.5;
+		if (input.otMult === 'other') {
+			// Custom multiplier, e.g. 1.25: a number above zero, up to OT_MULT_MAX, 2 decimals.
+			const s = String(input.otMultCustom ?? '').trim();
+			if (s === '') errors.otMultCustom = 'required';
+			else if (!/^\d+(\.\d{0,2})?$|^\.\d{1,2}$/.test(s)) errors.otMultCustom = 'invalid';
+			else if (parseFloat(s) <= 0) errors.otMultCustom = 'zero';
+			else if (parseFloat(s) > OT_MULT_MAX) errors.otMultCustom = 'range';
+			else v.otMult = parseFloat(s);
+		} else {
+			const mult = parseFloat(input.otMult);
+			v.otMult = Number.isFinite(mult) && mult > 0 && mult <= OT_MULT_MAX ? mult : 1.5;
+		}
 		if (!errors.hours && !errors.otHours && v.hours + v.otHours > 168) errors.otHours = 'week';
 		if (!errors.rate && v.rate === 0) errors.rate = 'zero';
 	} else {
@@ -150,6 +166,7 @@ export function parseInput(input) {
 	take('k401', parseMoney(input.k401, LIMITS.perCheck), false);
 	take('cafeteria', parseMoney(input.cafeteria, LIMITS.perCheck), false);
 	take('postTax', parseMoney(input.postTax, LIMITS.perCheck), false);
+	take('bonus', parseMoney(input.bonus, LIMITS.bonus), false);
 	const ytd = parseMoney(input.ytd, LIMITS.annual);
 	if (ytd && ytd.error) errors.ytd = ytd.error;
 	else v.ytd = ytd; // null = not given: annualised estimate
@@ -159,7 +176,7 @@ export function parseInput(input) {
 	return { errors, values: v };
 }
 
-/** Gross pay for one paycheck (cents). */
+/** Regular gross pay for one paycheck (cents), without a bonus. */
 export function grossPerCheck(v) {
 	const periods = FREQUENCIES[v.frequency];
 	if (v.payType === 'salary') return Math.round(v.salary / periods);
@@ -176,37 +193,55 @@ export function calculate(input) {
 	if (Object.keys(errors).length) return { ok: false, errors };
 	const periods = FREQUENCIES[v.frequency];
 	const state = STATES[v.state];
-	const gross = grossPerCheck(v);
+	const regular = grossPerCheck(v);
+	const bonus = v.bonus || 0;
+	const gross = regular + bonus;
 	const preTax = v.k401 + v.cafeteria;
 	if (preTax + v.postTax > gross) return { ok: false, errors: { deductionsTotal: 'tooHigh' } };
 
+	// The year: this paycheck (with any bonus) plus periods - 1 regular paychecks like it.
+	// Every per-year figure below follows that one assumption.
 	const hasYtd = v.ytd !== null;
 	const ytd = hasYtd ? v.ytd : 0;
-	const annualGross = gross * periods;
+	const annualGross = regular * periods + bonus;
+	const yearOf = (regularCheck, thisCheck) => regularCheck * (periods - 1) + thisCheck;
 	const lines = [];
 	const add = (key, perCheck, perYear, extra = {}) => lines.push({ key, perCheck, perYear, ...extra });
 
-	// Federal income tax: 401(k)/403(b) and cafeteria (section 125) deductions reduce taxable wages.
-	const fitWages = gross - preTax;
-	const fit = federalWithholding(fitWages, periods, v.status, v);
+	// Federal income tax: 401(k)/403(b) and cafeteria (section 125) deductions reduce taxable
+	// wages. Regular wages use Pub 15-T; a bonus listed separately uses the flat supplemental
+	// rate (Pub 15: 22%, and 37% on supplemental wages over $1 million).
+	const w4 = { ...v, extra: 0 };
+	const fit = federalWithholding(Math.max(0, regular - preTax), periods, v.status, w4);
 	add('federal', fit, fit * periods);
+	if (bonus) {
+		const million = 100000000;
+		const fb = Math.round((Math.min(bonus, million) * FEDERAL.supplementalRate) / 100 + (Math.max(0, bonus - million) * FEDERAL.supplementalHighRate) / 100);
+		add('federalBonus', fb, fb);
+	}
+	if (v.extra) add('extraWithholding', v.extra, v.extra * periods);
 
 	// FICA wages: cafeteria deductions are excluded, 401(k) deferrals are not.
 	const fica = gross - v.cafeteria;
-	const annualFica = fica * periods;
+	const ficaRegular = regular - v.cafeteria;
+	const annualFica = yearOf(ficaRegular, fica);
+	// Capped items without year-to-date pay: the yearly amount is shared across the year's
+	// paychecks in proportion to wages (with no bonus this is the yearly amount / periods).
+	const share = (yearAmount, wages, annualWages) => (annualWages > 0 ? Math.round((yearAmount * wages) / annualWages) : 0);
+
 	const ssYear = Math.round(Math.min(annualFica, FEDERAL.ssWageBase) * FEDERAL.ssRate);
 	const ssCheck = hasYtd
 		? Math.round(Math.min(fica, Math.max(0, FEDERAL.ssWageBase - ytd)) * FEDERAL.ssRate)
-		: Math.round(ssYear / periods);
+		: share(ssYear, fica, annualFica);
 	add('socialSecurity', ssCheck, ssYear, { capped: annualFica > FEDERAL.ssWageBase });
 
 	const med = Math.round(fica * FEDERAL.medicareRate);
-	add('medicare', med, med * periods);
+	add('medicare', med, yearOf(Math.round(ficaRegular * FEDERAL.medicareRate), med));
 
 	const addlYear = Math.round(Math.max(0, annualFica - FEDERAL.addlMedicareThreshold) * FEDERAL.addlMedicareRate);
 	const addlCheck = hasYtd
 		? Math.round(Math.max(0, Math.min(fica, ytd + fica - FEDERAL.addlMedicareThreshold)) * FEDERAL.addlMedicareRate)
-		: Math.round(addlYear / periods);
+		: share(addlYear, fica, annualFica);
 	add('addlMedicare', addlCheck, addlYear, { applies: addlYear > 0 || addlCheck > 0 });
 
 	add('stateIncomeTax', 0, 0, { noIncomeTax: state.incomeTax === null });
@@ -214,12 +249,15 @@ export function calculate(input) {
 	for (const p of state.premiums) {
 		const off = !!v[p.offWhen];
 		const amount = (wagesCents) => Math.round((wagesCents * p.num) / p.den);
-		let perYear = amount(p.cap ? Math.min(annualGross, p.cap) : annualGross);
 		let perCheck;
-		if (!p.cap) perCheck = amount(gross);
-		else if (hasYtd) perCheck = amount(Math.min(gross, Math.max(0, p.cap - ytd)));
-		else perCheck = Math.round(perYear / periods);
-		if (!p.cap) perYear = perCheck * periods;
+		let perYear;
+		if (!p.cap) {
+			perCheck = amount(gross);
+			perYear = yearOf(amount(regular), perCheck);
+		} else {
+			perYear = amount(Math.min(annualGross, p.cap));
+			perCheck = hasYtd ? amount(Math.min(gross, Math.max(0, p.cap - ytd))) : share(perYear, gross, annualGross);
+		}
 		if (off) {
 			perCheck = 0;
 			perYear = 0;
@@ -231,12 +269,26 @@ export function calculate(input) {
 	if (v.cafeteria) add('cafeteria', v.cafeteria, v.cafeteria * periods, { deduction: true });
 	if (v.postTax) add('postTax', v.postTax, v.postTax * periods, { deduction: true });
 
-	const sum = (k) => lines.reduce((s, l) => s + l[k], 0);
-	const netCheck = gross - sum('perCheck');
-	const netYear = annualGross - sum('perYear');
-	const taxKeys = ['federal', 'socialSecurity', 'medicare', 'addlMedicare', 'stateIncomeTax'];
-	const taxesCheck = lines.filter((l) => taxKeys.includes(l.key)).reduce((s, l) => s + l.perCheck, 0);
-	const taxesYear = lines.filter((l) => taxKeys.includes(l.key)).reduce((s, l) => s + l.perYear, 0);
+	const total = (keys, k) => lines.filter((l) => keys.includes(l.key)).reduce((s, l) => s + l[k], 0);
+	const all = lines.map((l) => l.key);
+	const federalKeys = ['federal', 'federalBonus', 'extraWithholding', 'socialSecurity', 'medicare', 'addlMedicare', 'stateIncomeTax'];
+	const premiumKeys = state.premiums.map((p) => p.key);
+	const deductionKeys = ['k401', 'cafeteria', 'postTax'];
+	const deductionsCheck = total(all, 'perCheck');
+	const deductionsYear = total(all, 'perYear');
+	const netCheck = gross - deductionsCheck;
+	const netYear = annualGross - deductionsYear;
+	const taxesCheck = total(federalKeys, 'perCheck');
+	const taxesYear = total(federalKeys, 'perYear');
+
+	// Shares of yearly gross that add up to 100%: taxes + premiums + deductions + take-home.
+	const parts = {
+		taxes: taxesYear,
+		premiums: total(premiumKeys, 'perYear'),
+		deductions: total(deductionKeys, 'perYear'),
+		keep: netYear,
+	};
+	const shares = splitPercent(parts, annualGross);
 
 	return {
 		ok: true,
@@ -248,13 +300,42 @@ export function calculate(input) {
 		payType: v.payType,
 		annualised: !hasYtd,
 		values: v,
+		regular: { perCheck: regular, perYear: regular * periods },
+		bonus,
 		gross: { perCheck: gross, perYear: annualGross },
+		// Salary: the salary as entered (plus any bonus); per-check rounding can make
+		// periods x paycheck differ from it by a few cents.
+		statedYear: v.payType === 'salary' ? v.salary + bonus : annualGross,
 		lines,
+		totalDeductions: { perCheck: deductionsCheck, perYear: deductionsYear },
 		net: { perCheck: netCheck, perYear: netYear },
 		taxes: { perCheck: taxesCheck, perYear: taxesYear },
+		shares,
+		// Annualized wages above the Social Security wage base with no year-to-date pay given.
+		ssCapSpread: !hasYtd && annualFica > FEDERAL.ssWageBase,
 		effectiveTaxRate: annualGross ? taxesYear / annualGross : 0,
 		takeHomeShare: annualGross ? netYear / annualGross : 0,
 	};
+}
+
+/**
+ * Percentages (0.1% steps) of a whole that always add up to exactly 100.0%: each part is
+ * rounded down to tenths, then the leftover tenths go to the parts with the largest remainders.
+ * Returns { key: number of percent, e.g. 15.5 }.
+ */
+export function splitPercent(parts, whole) {
+	const keys = Object.keys(parts);
+	if (!whole) return Object.fromEntries(keys.map((k) => [k, 0]));
+	const raw = keys.map((k) => ({ k, t: (Math.max(0, parts[k]) * 1000) / whole }));
+	const out = raw.map((r) => ({ k: r.k, t: Math.floor(r.t), rem: r.t - Math.floor(r.t) }));
+	let left = 1000 - out.reduce((s, r) => s + r.t, 0);
+	[...out].sort((a, b) => b.rem - a.rem).forEach((r) => {
+		if (left > 0 && r.rem > 0) {
+			r.t += 1;
+			left -= 1;
+		}
+	});
+	return Object.fromEntries(out.map((r) => [r.k, r.t / 10]));
 }
 
 /**

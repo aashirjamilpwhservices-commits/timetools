@@ -5,6 +5,57 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-27
+### Changed — paycheck calculator (Texas, Florida, Washington)
+- No state menu: each page always calculates for its own state.
+- Fields start empty with grey "e.g." examples. Hourly, Biweekly and Single stay selected.
+  The result says "Enter your pay to see your take-home pay." until your pay is in; rows
+  show "—", never $0.00. The result updates as you type and never shows an old figure.
+- Labels name their units (for example "Hourly rate ($ per hour)", "Yearly salary ($ per
+  year, before taxes)"). "Regular hours per week (up to 40)" with a visible, announced
+  warning above 40 hours; hours are never capped.
+- A line under the heading says which fields are required. Errors are linked to their
+  fields and listed above the result.
+- Optional details: "From your W-4 (yearly amounts)" and "Per paycheck deductions", each
+  field with help text. W-4 Step 2 reads "Two jobs, or spouse works too (W-4 Step 2c)".
+- Result: extra withholding (W-4 Step 4c) on its own row, a Total deductions row, and shares
+  of yearly gross pay that always add up to 100%. A $60,000 salary shows $60,000 a year.
+  US spelling ("annualized").
+- Social Security cap note when year-to-date pay is empty and the cap is reached.
+- Reset is now Clear: it empties every field, restores the defaults and forgets saved
+  entries. Saved entries show "Showing your last entries" with a Clear button.
+- The screen-reader summary waits for typing to pause and always matches the result.
+- Phones: a result bar at the bottom shows take-home pay while the result is off screen;
+  44px tap targets; 16px inputs; dollar signs and commas accepted.
+- The disclaimer names Paid Leave only on the Washington page.
+- Trust line moved under the tool heading (no badge row above the tool); smaller page title
+  and two-line intro so the form starts higher.
+
+### Added — paycheck calculator
+- Married filing separately (withheld like single, as the 2026 Form W-4 and Publication 15-T
+  group them).
+- Overtime multiplier "Other" (for example 1.25).
+- Optional bonus in this paycheck, withheld at the 22% federal supplemental rate (37% above
+  $1 million), shown on its own row.
+
+### Content — needs Tools → Launch content → "Update selected pages" for the three pages
+- SEO titles: "Texas Paycheck Calculator 2026: Take-Home Pay", "Florida Paycheck Calculator
+  2026: Take-Home Pay", "Washington Paycheck Calculator 2026: Take-Home Pay" (the site name
+  follows).
+- Meta descriptions rewritten and unique; Washington's names WA Cares and Paid Leave, Texas
+  and Florida say there is no state income tax.
+- Intros (under the title): two sentences, a state tax fact and a labelled example with the
+  same inputs on all three pages ($25 an hour, 40 hours, biweekly, single).
+- Page text: the first paragraph states the tax fact and walks through the same example;
+  "how to read the result" covers the new rows and shares; links to the other two states
+  near the top.
+- Texas: no state withholding form; paydays (Labor Code §61.011, §61.012); allowed
+  deductions (§61.018); 180-day wage claims (§61.051).
+- Florida: Article VII, Section 5 of the Florida Constitution explained; $15.00 minimum wage
+  in effect from September 30, 2026 through December 31, 2027 (FloridaCommerce); the former
+  $60,000 example is kept as a second example.
+- "Last checked" date: December 27, 2026.
+
 ## [1.3.0] - 2026-12-26
 ### Added
 - Paycheck Calculator: one engine (`tools/paycheck/`) used on three new pages,
