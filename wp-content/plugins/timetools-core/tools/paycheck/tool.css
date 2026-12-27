@@ -554,6 +554,13 @@
 		margin-bottom: var(--tt-space-1);
 		font-size: 1.75rem;
 	}
+	.tt-tool-page .tt-page-header__lead {
+		font-size: var(--tt-fs-sm);
+		line-height: var(--tt-lh-snug);
+	}
+	.tt-pc__head .tt-tool__title {
+		font-size: 1.25rem;
+	}
 	.tt-tool--paycheck {
 		margin-top: var(--tt-space-3);
 		padding-top: var(--tt-space-3);

@@ -280,6 +280,7 @@ for (const [w, h] of [[360, 740], [390, 844], [430, 932], [856, 473]]) {
 		await open(page, PAGES.WA);
 		expect((await page.locator('label[for="tt-pc-hourly"]').boundingBox()).y).toBeLessThan(h);
 		if (w === 856) {
+			await page.evaluate(() => document.fonts.ready);
 			// The first two rows of fields (pay type and schedule, then rate and hours).
 			const hours = await page.locator('#tt-pc-hours').boundingBox();
 			expect(hours.y + hours.height).toBeLessThanOrEqual(h);
