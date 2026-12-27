@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.4.0] - 2026-12-27
 ### Changed — paycheck calculator (Texas, Florida, Washington)
 - No state menu: each page always calculates for its own state.
 - Fields start empty with grey "e.g." examples. Hourly, Biweekly and Single stay selected.

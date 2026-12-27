@@ -6,8 +6,8 @@
 - 2026-12-27: Paycheck fixes brief (all three pages): no state menu, empty fields with
   examples, Total deductions and 100% shares, extra withholding and bonus rows, married filing
   separately, custom overtime multiplier, Clear and saved-entries notice, phone result bar,
-  new titles, meta, intros and Texas/Florida-specific content. Plugin only; awaiting the
-  owner's release yes. After the update the owner runs Launch content → Update selected
+  new titles, meta, intros and Texas/Florida-specific content. Plugin only; released as
+  plugin v1.4.0 on the owner's yes. After the update the owner runs Launch content → Update selected
   pages for the three pages.
 - 2026-12-26: Paycheck Calculator for Texas, Florida and Washington (one engine, three pages,
   2026 federal + state rules verified from official sources, page tables generated from the
