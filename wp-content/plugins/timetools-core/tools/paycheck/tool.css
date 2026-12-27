@@ -439,14 +439,13 @@
 }
 .tt-pc__rates {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+	gap: 0 var(--tt-space-3);
 	margin: 0;
+	padding: var(--tt-space-2) var(--tt-space-5);
 }
 .tt-pc__rates div {
-	padding: var(--tt-space-2) var(--tt-space-3);
-}
-.tt-pc__rates div:first-child {
-	padding-left: var(--tt-space-5);
+	padding: var(--tt-space-1) 0;
 }
 .tt-pc__shares-note {
 	margin: 0;
@@ -456,6 +455,7 @@
 	line-height: var(--tt-lh-snug);
 }
 .tt-pc__rates dt {
+	overflow-wrap: normal;
 	color: var(--tt-text-muted);
 	font-size: var(--tt-fs-xs);
 }
