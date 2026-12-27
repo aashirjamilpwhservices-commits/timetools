@@ -189,7 +189,7 @@ describe('input checks never produce NaN', () => {
 		assert.deepEqual(pc.parseMoney('1.234'), { error: 'invalid' });
 	});
 	test('unknown state, frequency and status fall back to safe defaults', () => {
-		const r = pc.calculate({ ...tx25, state: 'ZZ', frequency: 'daily', status: 'mfs' });
+		const r = pc.calculate({ ...tx25, state: 'ZZ', frequency: 'daily', status: 'qw' });
 		assert.equal(r.state, 'TX');
 		assert.equal(r.frequency, 'biweekly');
 		assert.equal(r.status, 'single');
@@ -203,5 +203,130 @@ describe('bonus (optional flat 22%, Pub 15 2026)', () => {
 		const w = pc.bonusWithholding(100000, 'WA');
 		assert.deepEqual(w.premiums.map((p) => p.amount), [580, 807]);
 		assert.equal(w.kept, 70350 - 580 - 807);
+	});
+});
+
+const money = (c) => pc.formatMoney(c);
+const cents = (r, k) => (r.lines.find((l) => l.key === k) || { perCheck: 0 }).perCheck;
+const H = { payType: 'hourly', rate: '25', hours: '40', frequency: 'biweekly', status: 'single' };
+const S = { payType: 'salary', salary: '60000', frequency: 'biweekly', status: 'single' };
+
+describe('owner acceptance cases (2026-12-27 fixes brief)', () => {
+	test('hourly $25, 40 h, biweekly, single: Texas and Florida identical', () => {
+		for (const state of ['TX', 'FL']) {
+			const r = pc.calculate({ ...H, state });
+			assert.deepEqual([r.gross.perCheck, cents(r, 'federal'), cents(r, 'socialSecurity'), cents(r, 'medicare'), cents(r, 'stateIncomeTax'), r.net.perCheck, r.net.perYear], [200000, 15615, 12400, 2900, 0, 169085, 4396210]);
+		}
+	});
+	test('hourly $25 in Washington, and with both exemptions', () => {
+		const r = pc.calculate({ ...H, state: 'WA' });
+		assert.deepEqual([cents(r, 'waCares'), cents(r, 'waPaidLeave'), r.net.perCheck, r.net.perYear], [1160, 1614, 166311, 4324078]);
+		assert.equal(pc.calculate({ ...H, state: 'WA', waCaresExempt: true, paidLeaveEmployerPays: true }).net.perCheck, 169085);
+	});
+	test('salary $60,000 biweekly, single', () => {
+		const r = pc.calculate({ ...S, state: 'TX' });
+		assert.deepEqual([r.gross.perCheck, cents(r, 'federal'), cents(r, 'socialSecurity'), cents(r, 'medicare'), r.net.perCheck, r.net.perYear], [230769, 19308, 14308, 3346, 193807, 5038990]);
+		assert.equal(r.statedYear, 6000000); // shown as the yearly gross (C3)
+		const w = pc.calculate({ ...S, state: 'WA' });
+		assert.deepEqual([cents(w, 'waCares'), cents(w, 'waPaidLeave'), w.net.perCheck, w.net.perYear], [1338, 1863, 190606, 4955773]);
+	});
+	test('overtime 40 + 5 at 1.5x biweekly (federal $201.15 by Pub 15-T; take-home as briefed)', () => {
+		const f = pc.calculate({ ...H, state: 'FL', otHours: '5', otMult: '1.5' });
+		assert.deepEqual([f.gross.perCheck, cents(f, 'federal'), cents(f, 'socialSecurity'), cents(f, 'medicare'), f.net.perCheck], [237500, 20115, 14725, 3444, 199216]);
+		assert.equal(pc.calculate({ ...H, state: 'WA', otHours: '5', otMult: '1.5' }).net.perCheck, 195921);
+	});
+	test('Florida $60,000 semimonthly single (federal $209.17 by Pub 15-T; take-home as briefed)', () => {
+		const r = pc.calculate({ ...S, state: 'FL', frequency: 'semimonthly' });
+		assert.deepEqual([r.gross.perCheck, cents(r, 'federal'), cents(r, 'socialSecurity'), cents(r, 'medicare'), r.net.perCheck], [250000, 20917, 15500, 3625, 209958]);
+	});
+	test('deductions and extra withholding: separate lines that add up to the old combined figure', () => {
+		const r = pc.calculate({ ...S, state: 'TX', k401: '100', cafeteria: '50', postTax: '25', extra: '10' });
+		assert.equal(cents(r, 'federal'), 17508);
+		assert.equal(cents(r, 'extraWithholding'), 1000);
+		assert.equal(cents(r, 'federal') + cents(r, 'extraWithholding'), pc.federalWithholding(230769 - 15000, 26, 'single', { extra: 1000 }));
+		assert.deepEqual([cents(r, 'socialSecurity'), cents(r, 'medicare'), r.net.perCheck], [13998, 3274, 177489]);
+		assert.equal(r.lines.some((l) => l.key === 'extraWithholding'), true);
+		assert.equal(pc.calculate({ ...S, state: 'TX' }).lines.some((l) => l.key === 'extraWithholding'), false);
+	});
+	test('gross − total deductions = take-home, to the cent, per paycheck and per year', () => {
+		for (const input of [{ ...H, state: 'WA', bonus: '750', k401: '80', extra: '15', ytd: '20000' }, { ...S, state: 'TX', salary: '250000' }, { ...H, state: 'FL', otHours: '7.5', otMult: '2' }]) {
+			const r = pc.calculate(input);
+			const sum = (k) => r.lines.reduce((s, l) => s + l[k], 0);
+			assert.equal(r.totalDeductions.perCheck, sum('perCheck'));
+			assert.equal(r.gross.perCheck - r.totalDeductions.perCheck, r.net.perCheck);
+			assert.equal(r.gross.perYear - r.totalDeductions.perYear, r.net.perYear);
+		}
+	});
+	test('shown percentages always add up to 100.0%', () => {
+		for (const input of [{ ...H, state: 'WA' }, { ...S, state: 'WA', k401: '200', postTax: '33' }, { ...H, state: 'TX', rate: '17.37', hours: '33.5' }]) {
+			const s = pc.calculate(input).shares;
+			assert.equal(Math.round((s.taxes + s.premiums + s.deductions + s.keep) * 10), 1000);
+		}
+		assert.deepEqual(pc.calculate({ ...H, state: 'WA' }).shares, { taxes: 15.5, premiums: 1.4, deductions: 0, keep: 83.1 });
+	});
+	test('Social Security cap spread is flagged without year-to-date pay', () => {
+		const r = pc.calculate({ ...S, state: 'TX', salary: '10000000' });
+		assert.equal(cents(r, 'socialSecurity'), 43996);
+		assert.equal(r.ssCapSpread, true);
+		assert.equal(pc.calculate({ ...S, state: 'TX', salary: '10000000', ytd: '0' }).ssCapSpread, false);
+		assert.equal(pc.calculate({ ...S, state: 'TX' }).ssCapSpread, false);
+	});
+});
+
+describe('married filing separately (Pub 15-T 2026: "Single or Married Filing Separately" column)', () => {
+	test('uses the single figures, with and without the Step 2 box', () => {
+		for (const w4 of [{}, { step2: true }, { dependents: 50000, deductions: 100000 }]) {
+			assert.equal(pc.federalWithholding(230769, 26, 'mfs', w4), pc.federalWithholding(230769, 26, 'single', w4));
+		}
+		const r = pc.calculate({ ...S, state: 'TX', status: 'mfs' });
+		assert.equal(r.status, 'mfs');
+		assert.equal(cents(r, 'federal'), 19308);
+	});
+});
+
+describe('custom overtime multiplier', () => {
+	test('1.25x is accepted and used', () => {
+		const r = pc.calculate({ ...H, state: 'TX', otHours: '5', otMult: 'other', otMultCustom: '1.25' });
+		assert.equal(r.gross.perCheck, Math.round(((2500 * 40 + 2500 * 1.25 * 5) * 52) / 26));
+	});
+	test('empty, zero, text or too large is an error', () => {
+		const err = (v) => pc.calculate({ ...H, state: 'TX', otMult: 'other', otMultCustom: v }).errors;
+		assert.deepEqual(err(''), { otMultCustom: 'required' });
+		assert.deepEqual(err('0'), { otMultCustom: 'zero' });
+		assert.deepEqual(err('abc'), { otMultCustom: 'invalid' });
+		assert.deepEqual(err('11'), { otMultCustom: 'range' });
+	});
+});
+
+describe('bonus in this paycheck', () => {
+	test('$1,000 bonus: added to gross, 22% federal on the bonus only, FICA and premiums on all wages', () => {
+		const base = pc.calculate({ ...H, state: 'WA' });
+		const r = pc.calculate({ ...H, state: 'WA', bonus: '1000' });
+		assert.equal(r.gross.perCheck, 300000);
+		assert.equal(cents(r, 'federal'), cents(base, 'federal'));
+		assert.equal(cents(r, 'federalBonus'), 22000);
+		assert.equal(cents(r, 'socialSecurity'), 18600);
+		assert.equal(cents(r, 'medicare'), 4350);
+		assert.equal(cents(r, 'waCares'), 1740);
+		// The year counts the bonus once.
+		assert.equal(r.gross.perYear, 200000 * 26 + 100000);
+		assert.equal(r.lines.find((l) => l.key === 'federalBonus').perYear, 22000);
+	});
+	test('supplemental wages over $1 million: 37% on the excess', () => {
+		const r = pc.calculate({ ...S, state: 'TX', salary: '100000', bonus: '1500000' });
+		assert.equal(cents(r, 'federalBonus'), 22000000 + 18500000);
+	});
+	test('no bonus line without a bonus', () => {
+		assert.equal(pc.calculate({ ...H, state: 'TX' }).lines.some((l) => l.key === 'federalBonus'), false);
+	});
+});
+
+describe('splitPercent', () => {
+	test('largest remainders get the leftover tenths', () => {
+		assert.deepEqual(pc.splitPercent({ a: 1, b: 1, c: 1 }, 3), { a: 33.4, b: 33.3, c: 33.3 });
+		assert.deepEqual(pc.splitPercent({ a: 0 }, 0), { a: 0 });
+	});
+	test('money values stay displayable', () => {
+		assert.equal(money(193807), '$1,938.07');
 	});
 });

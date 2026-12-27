@@ -21,12 +21,13 @@ const phase1 = new Set(['/', '/military-time-chart/', '/what-is-a-timesheet/', '
 
 // Values the owner set word for word in a brief (2026-12-22): the exact SEO title and the ten
 // FAQ questions of the No Tax on Overtime page.
-// The state paycheck briefs (2026-12-26) ask for 12–15 FAQs per page.
+// The state paycheck briefs (2026-12-26) ask for 12–15 FAQs per page; the fixes brief
+// (2026-12-27) sets their titles word for word ("<State> Paycheck Calculator 2026: Take-Home Pay").
 const OWNER_SET = {
 	'no-tax-on-overtime-calculator': { titleMax: 61, faqMax: 10 },
 	'texas-paycheck-calculator': { faqMin: 12, faqMax: 15 },
 	'florida-paycheck-calculator': { faqMin: 12, faqMax: 15 },
-	'washington-paycheck-calculator': { faqMin: 12, faqMax: 15 },
+	'washington-paycheck-calculator': { titleMax: 63, faqMin: 12, faqMax: 15 },
 };
 // Official state sources the state paycheck pages cite (government domains only).
 const STATE_GOV = /(^|\.)texas\.gov$|(^|\.)capitol\.texas\.gov$|(^|\.)flsenate\.gov$|(^|\.)floridajobs\.org$|(^|\.)floridarevenue\.com$|(^|\.)wa\.gov$|(^|\.)seattle\.gov$/;

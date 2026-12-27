@@ -45,3 +45,17 @@ add_action(
 	},
 	5
 );
+
+/**
+ * Paycheck pages: no separate trust-badge row above the tool. The same three statements sit
+ * in one small line under the tool's heading (template.php), so the first fields start higher.
+ */
+add_filter(
+	'timetools_trust_badges',
+	static function ( $badges ) {
+		if ( is_singular( 'timetools_tool' ) && 'paycheck' === get_post_meta( get_queried_object_id(), '_timetools_tool_key', true ) ) {
+			return array();
+		}
+		return $badges;
+	}
+);

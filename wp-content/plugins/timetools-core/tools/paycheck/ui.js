@@ -1,66 +1,86 @@
 /**
  * Paycheck calculator: browser controller. Recalculates on every change (no Calculate button).
- * Inputs stay in this browser (localStorage only). The page's state comes from data-state;
- * saved entries never override it. bin/build-assets.mjs bundles this file with engine.js.
+ * Fields open empty (placeholders are examples only); no result shows until the required
+ * fields are filled in. Inputs stay in this browser (localStorage only) and carry over between
+ * the state pages; the state itself always comes from the page (data-state).
+ * bin/build-assets.mjs bundles this file with engine.js.
  */
-import { calculate, formatMoney, formatPercent, STATES } from './engine.js';
+import { calculate, formatMoney, STATES } from './engine.js';
 
-const STORE = 'timetools-paycheck-v1';
-const TEXT = ['payType', 'rate', 'hours', 'otHours', 'otMult', 'salary', 'frequency', 'status', 'dependents', 'otherIncome', 'deductions', 'extra', 'k401', 'cafeteria', 'postTax', 'ytd'];
+const STORE = 'timetools-paycheck-v2'; // v1 held the old pre-filled example; it is not restored.
+const TEXT = ['rate', 'hours', 'otHours', 'otMultCustom', 'salary', 'frequency', 'status', 'dependents', 'otherIncome', 'deductions', 'extra', 'k401', 'cafeteria', 'postTax', 'bonus', 'ytd'];
+const RADIOS = ['payType', 'otMult'];
 const CHECKS = ['step2', 'paidLeaveEmployerPays', 'waCaresExempt'];
-const DEFAULTS = { payType: 'hourly', rate: '25', hours: '40', otHours: '', otMult: '1.5', salary: '60000', frequency: 'biweekly', status: 'single' };
+const DEFAULTS = { payType: 'hourly', otMult: '1.5', frequency: 'biweekly', status: 'single' };
+const LIVE_DELAY = 900;
+const pct = (n) => `${n.toFixed(1)}%`;
 
 function initPaycheck(root) {
 	const t = JSON.parse(root.getAttribute('data-i18n') || '{}');
 	const fill = (s, ...a) => a.reduce((str, v, i) => str.replace(`%${i + 1}$s`, v), s).replace('%s', a[0]);
 	const form = root.querySelector('form');
+	const state = STATES[root.getAttribute('data-state')] ? root.getAttribute('data-state') : 'TX';
 	const el = (name) => form.elements[name];
-	const live = root.querySelector('[data-live]');
-	const rows = root.querySelector('[data-rows]');
+	const q = (sel) => root.querySelector(sel);
+	const live = q('[data-live]');
+	const rows = q('[data-rows]');
+	const status = q('[data-status]');
+	const bar = q('[data-bar]');
+	const result = q('[data-result]');
 	const out = (k, v) => {
-		const n = root.querySelector(`[data-out="${k}"]`);
+		const n = q(`[data-out="${k}"]`);
 		if (n) n.textContent = v;
 	};
 	let last = null;
+	let updateBar = () => {};
 	let liveTimer = 0;
+	let liveText = '';
 
+	const radio = (name) => (form.querySelector(`[name="${name}"]:checked`) || {}).value || DEFAULTS[name];
 	const read = () => {
-		const d = { state: el('state').value };
-		TEXT.forEach((f) => {
-			d[f] = f === 'payType' ? form.querySelector('[name="payType"]:checked').value : el(f).value;
-		});
-		CHECKS.forEach((f) => (d[f] = el(f).checked));
+		const d = { state };
+		RADIOS.forEach((f) => (d[f] = radio(f)));
+		TEXT.forEach((f) => (d[f] = el(f) ? el(f).value : ''));
+		CHECKS.forEach((f) => (d[f] = el(f) ? el(f).checked : false));
 		return d;
 	};
 	const write = (d) => {
+		RADIOS.forEach((f) => {
+			const r = d[f] !== undefined && form.querySelector(`[name="${f}"][value="${CSS.escape(String(d[f]))}"]`);
+			if (r) r.checked = true;
+		});
 		TEXT.forEach((f) => {
-			if (d[f] === undefined) return;
-			if (f === 'payType') {
-				const r = form.querySelector(`[name="payType"][value="${d[f] === 'salary' ? 'salary' : 'hourly'}"]`);
-				r.checked = true;
-			} else if (el(f)) el(f).value = d[f];
+			if (d[f] !== undefined && el(f)) el(f).value = String(d[f]);
 		});
 		CHECKS.forEach((f) => {
-			if (d[f] !== undefined) el(f).checked = !!d[f];
+			if (d[f] !== undefined && el(f)) el(f).checked = !!d[f];
 		});
 	};
+	// Anything the visitor typed or changed from the defaults.
+	const hasEntries = (d) => TEXT.some((f) => !(f in DEFAULTS) && String(d[f] || '').trim() !== '')
+		|| CHECKS.some((f) => d[f])
+		|| Object.keys(DEFAULTS).some((f) => d[f] !== undefined && d[f] !== DEFAULTS[f]);
 	const save = () => {
 		try {
 			const d = read();
-			delete d.state; // each page opens on its own state
-			localStorage.setItem(STORE, JSON.stringify(d));
+			delete d.state; // each page keeps its own state
+			if (hasEntries(d)) localStorage.setItem(STORE, JSON.stringify(d));
+			else localStorage.removeItem(STORE);
 		} catch (e) {
 			/* Storage off or full: the calculator still works. */
 		}
 	};
 
 	const updateModes = () => {
-		const type = form.querySelector('[name="payType"]:checked').value;
+		const type = radio('payType');
 		root.querySelectorAll('[data-mode]').forEach((g) => (g.hidden = g.getAttribute('data-mode') !== type));
-		const state = STATES[el('state').value];
-		root.querySelector('[data-wa]').hidden = !state || !state.premiums.length;
+		q('[data-custom-mult]').hidden = radio('otMult') !== 'other';
+		q('[data-required]').textContent = t.required[type];
 	};
 
+	// Field errors. "required" is never shown as an error while typing: an empty required
+	// field is the empty state, not a mistake.
+	const shown = (errors) => Object.fromEntries(Object.entries(errors).filter(([, code]) => code !== 'required'));
 	const showErrors = (errors) => {
 		root.querySelectorAll('[data-error]').forEach((p) => {
 			const key = p.getAttribute('data-error');
@@ -77,8 +97,17 @@ function initPaycheck(root) {
 			}
 		});
 		// An error inside the closed "Optional details" box opens it, so it can be seen.
-		const more = root.querySelector('[data-more]');
+		const more = q('[data-more]');
 		if (Object.keys(errors).some((k) => more.querySelector(`[data-error="${k}"]`))) more.open = true;
+	};
+
+	// Regular hours over 40: warn, keep calculating, never move the hours.
+	const warnHours = () => {
+		const w = q('[data-warn="hours"]');
+		const h = parseFloat(String(el('hours').value).trim());
+		const msg = radio('payType') === 'hourly' && h > 40 ? w.getAttribute('data-text') : '';
+		if (w.textContent !== msg) w.textContent = msg;
+		w.classList.toggle('is-on', !!msg);
 	};
 
 	const lineLabel = (l, r) => (l.key === 'stateIncomeTax' ? fill(t.lines.stateIncomeTax, r.stateName) : t.lines[l.key]);
@@ -90,6 +119,7 @@ function initPaycheck(root) {
 		return '';
 	};
 	const visible = (r) => r.lines.filter((l) => l.key !== 'addlMedicare' || l.applies);
+	const roundNote = (r) => (r.statedYear !== r.gross.perYear ? fill(t.roundNote, String(r.periods), formatMoney(r.regular.perCheck), formatMoney(r.regular.perYear)) : '');
 
 	const row = (label, a, b, cls, note) => {
 		const tr = document.createElement('tr');
@@ -110,42 +140,112 @@ function initPaycheck(root) {
 		tr.append(th, c1, c2);
 		return tr;
 	};
+	const dashes = () => rows.querySelectorAll('td').forEach((td) => (td.textContent = '—'));
+
+	// One polite announcement after typing pauses; always the latest state, never a stale one.
+	const announce = (text) => {
+		clearTimeout(liveTimer);
+		liveTimer = setTimeout(() => {
+			if (text !== liveText) {
+				liveText = text;
+				live.textContent = text;
+			}
+		}, LIVE_DELAY);
+	};
+
+	const setBar = (r) => {
+		q('[data-bar-net]').textContent = r ? formatMoney(r.net.perCheck) : '';
+		q('[data-bar-year]').textContent = r ? `${formatMoney(r.net.perYear)} ${t.perYear.toLowerCase()}` : '';
+		bar.classList.toggle('has-result', !!r);
+		updateBar();
+	};
+
+	const setActions = (ok) => {
+		root.querySelectorAll('[data-action="print"], [data-action="copy"]').forEach((b) => (b.disabled = !ok));
+	};
+
+	// Result area without numbers: the empty state, or a short list of what to fix.
+	const showStatus = (errors) => {
+		status.replaceChildren();
+		const keys = Object.keys(errors);
+		if (!keys.length) {
+			status.textContent = t.empty;
+			return t.empty;
+		}
+		if (errors.deductionsTotal) {
+			status.textContent = t.fixDeductions;
+			return t.fixDeductions;
+		}
+		const p = document.createElement('p');
+		p.textContent = t.fixErrors;
+		const ul = document.createElement('ul');
+		keys.forEach((k) => {
+			const li = document.createElement('li');
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'tt-pc__link';
+			b.textContent = t.fieldNames[k] || k;
+			b.addEventListener('click', () => el(k) && el(k).focus());
+			li.append(b);
+			ul.append(li);
+		});
+		status.append(p, ul);
+		return `${t.fixErrors} ${keys.map((k) => t.fieldNames[k] || k).join(', ')}.`;
+	};
+
+	const clearResult = () => {
+		last = null;
+		out('net', '—');
+		out('netYear', '\u00a0'); // keeps its line so nothing below moves
+		out('basis', '');
+		root.querySelectorAll('[data-share]').forEach((d) => (d.textContent = '—'));
+		q('[data-warn-cap]').hidden = true;
+		dashes();
+		setBar(null);
+		setActions(false);
+	};
 
 	const render = () => {
 		updateModes();
+		warnHours();
 		const r = calculate(read());
-		showErrors(r.ok ? {} : r.errors);
-		const fix = root.querySelector('[data-fix]');
-		root.querySelector('[data-result]').classList.toggle('is-invalid', !r.ok);
 		if (!r.ok) {
-			last = null;
-			fix.textContent = t.fixErrors;
-			fix.hidden = false;
-			out('net', '—');
-			out('netYear', '\u00a0'); // keeps its line so nothing below moves
-			out('effective', '—');
-			out('keep', '—');
-			rows.replaceChildren();
+			const errs = shown(r.errors);
+			showErrors(errs);
+			result.classList.toggle('is-invalid', Object.keys(errs).length > 0);
+			result.classList.add('is-empty');
+			status.hidden = false;
+			clearResult();
+			announce(showStatus(errs));
 			return r;
 		}
-		fix.hidden = true;
+		showErrors({});
+		result.classList.remove('is-invalid', 'is-empty');
+		status.hidden = true;
 		last = r;
 		const minus = (c) => (c ? `−${formatMoney(c)}` : formatMoney(0));
 		const frag = document.createDocumentFragment();
-		frag.append(row(t.lines.gross, formatMoney(r.gross.perCheck), formatMoney(r.gross.perYear), 'tt-pc__gross'));
+		if (r.bonus) {
+			frag.append(row(t.lines.regular, formatMoney(r.regular.perCheck), formatMoney(r.regular.perYear)));
+			frag.append(row(t.lines.bonus, formatMoney(r.bonus), formatMoney(r.bonus), '', t.bonusNote));
+		}
+		frag.append(row(t.lines.gross, formatMoney(r.gross.perCheck), formatMoney(r.statedYear), 'tt-pc__gross', roundNote(r)));
 		visible(r).forEach((l) => frag.append(row(lineLabel(l, r), minus(l.perCheck), minus(l.perYear), l.key === 'stateIncomeTax' ? 'tt-pc__state' : '', lineNote(l, r))));
+		frag.append(row(t.lines.total, minus(r.totalDeductions.perCheck), minus(r.totalDeductions.perYear), 'tt-pc__total'));
 		frag.append(row(t.lines.net, formatMoney(r.net.perCheck), formatMoney(r.net.perYear), 'tt-pc__net'));
 		rows.replaceChildren(frag);
 		out('net', formatMoney(r.net.perCheck));
 		out('netYear', `${formatMoney(r.net.perYear)} ${t.perYear.toLowerCase()}`);
 		out('freq', `${r.stateName} · ${t.freq[r.frequency]}`);
-		out('effective', formatPercent(r.effectiveTaxRate));
-		out('keep', formatPercent(r.takeHomeShare));
-		out('basis', r.annualised ? t.annualised : t.ytdNote);
-		clearTimeout(liveTimer);
-		liveTimer = setTimeout(() => {
-			if (last) live.textContent = fill(t.live, formatMoney(last.net.perCheck), formatMoney(last.gross.perCheck));
-		}, 1200);
+		Object.entries(r.shares).forEach(([k, v]) => {
+			const d = q(`[data-share="${k}"]`);
+			if (d) d.textContent = pct(v);
+		});
+		out('basis', r.annualised ? t.annualized : t.ytdNote);
+		q('[data-warn-cap]').hidden = !r.ssCapSpread;
+		setBar(r);
+		setActions(true);
+		announce(fill(t.live, r.stateName, formatMoney(r.net.perCheck), formatMoney(r.gross.perCheck), t.freq[r.frequency]));
 		return r;
 	};
 
@@ -155,29 +255,34 @@ function initPaycheck(root) {
 		const pay = v.payType === 'hourly'
 			? fill(t.hourlyLine, formatMoney(v.rate), String(v.hours), String(v.otHours || 0), String(v.otMult))
 			: fill(t.salaryLine, formatMoney(v.salary));
-		const lines = [
-			t.summaryTitle,
-			`${r.stateName} · ${pay} · ${t.freq[r.frequency]} · ${t.status[r.status]}`,
-			'',
-			`${t.lines.gross}: ${formatMoney(r.gross.perCheck)} (${formatMoney(r.gross.perYear)} ${t.perYear.toLowerCase()})`,
-		];
+		const y = t.perYear.toLowerCase();
+		const lines = [t.summaryTitle, `${r.stateName} · ${pay} · ${t.freq[r.frequency]} · ${t.status[r.status]}`, ''];
+		if (r.bonus) lines.push(`${t.lines.bonus}: ${formatMoney(r.bonus)}`);
+		lines.push(`${t.lines.gross}: ${formatMoney(r.gross.perCheck)} (${formatMoney(r.statedYear)} ${y})`);
+		if (roundNote(r)) lines.push(roundNote(r));
 		visible(r).forEach((l) => {
 			const note = lineNote(l, r);
-			lines.push(`${lineLabel(l, r)}: ${formatMoney(l.perCheck)} (${formatMoney(l.perYear)} ${t.perYear.toLowerCase()})${note ? ` - ${note}` : ''}`);
+			lines.push(`${lineLabel(l, r)}: ${formatMoney(l.perCheck)} (${formatMoney(l.perYear)} ${y})${note ? ` - ${note}` : ''}`);
 		});
+		const shares = Object.entries(r.shares).filter(([k]) => k !== 'premiums' || STATES[state].premiums.length).map(([k, n]) => `${t.shares[k]}: ${pct(n)}`);
 		lines.push(
-			`${t.lines.net}: ${formatMoney(r.net.perCheck)} (${formatMoney(r.net.perYear)} ${t.perYear.toLowerCase()})`,
-			`${t.effective}: ${formatPercent(r.effectiveTaxRate)} · ${t.keepShare}: ${formatPercent(r.takeHomeShare)}`,
+			`${t.lines.total}: ${formatMoney(r.totalDeductions.perCheck)} (${formatMoney(r.totalDeductions.perYear)} ${y})`,
+			`${t.lines.net}: ${formatMoney(r.net.perCheck)} (${formatMoney(r.net.perYear)} ${y})`,
+			shares.join(' · '),
 			'',
-			r.annualised ? t.annualised : t.ytdNote,
+			r.annualised ? t.annualized : t.ytdNote,
 			t.disclaimer,
 			window.location.href.split('#')[0]
 		);
+		if (r.ssCapSpread) lines.splice(lines.length - 3, 0, t.ssCapWarn);
 		return lines.join('\n');
 	};
 
 	const copyText = (text) => {
-		const done = (ok) => (live.textContent = ok ? t.copied : t.copyFailed);
+		const done = (ok) => {
+			liveText = ok ? t.copied : t.copyFailed;
+			live.textContent = liveText;
+		};
 		const fallback = () => {
 			const ta = document.createElement('textarea');
 			ta.className = 'screen-reader-text';
@@ -197,16 +302,14 @@ function initPaycheck(root) {
 		else fallback();
 	};
 
-	const focusFirstError = (r) => {
-		const key = Object.keys(r.errors)[0];
-		if (key && el(key) && el(key).focus) el(key).focus();
+	const showRestored = (on) => {
+		q('[data-restored]').hidden = !on;
 	};
 
 	const actions = {
 		print() {
-			const r = render();
-			if (!r.ok) return focusFirstError(r);
-			const sheet = root.querySelector('[data-print]');
+			if (!render().ok) return;
+			const sheet = q('[data-print]');
 			sheet.textContent = summaryText();
 			document.documentElement.classList.add('tt-pc-printing');
 			const restore = () => {
@@ -217,44 +320,70 @@ function initPaycheck(root) {
 			window.print();
 		},
 		copy() {
-			const r = render();
-			if (!r.ok) return focusFirstError(r);
-			copyText(summaryText());
+			if (render().ok) copyText(summaryText());
 		},
-		reset() {
-			const state = el('state').value;
-			form.reset();
-			el('state').value = state;
+		clear() {
+			form.reset(); // the markup's own defaults: empty fields, Hourly, 1.5×, Biweekly, Single
 			write(DEFAULTS);
-			render();
 			try {
 				localStorage.removeItem(STORE);
 			} catch (e) {
 				/* ignore */
 			}
-			live.textContent = t.reset;
+			showRestored(false);
+			render();
+			clearTimeout(liveTimer);
+			liveText = t.cleared;
+			live.textContent = t.cleared;
+			const first = radio('payType') === 'salary' ? el('salary') : el('rate');
+			if (first) first.focus({ preventScroll: true });
 		},
 	};
 
 	form.addEventListener('submit', (e) => e.preventDefault()); // Enter never reloads the page.
-	form.addEventListener('input', () => {
+	const onEdit = () => {
 		render();
 		save();
-	});
-	form.addEventListener('change', () => {
-		render();
-		save();
-	});
+	};
+	form.addEventListener('input', onEdit);
+	form.addEventListener('change', onEdit);
 	root.addEventListener('click', (e) => {
 		const btn = e.target.closest('[data-action]');
-		if (btn && actions[btn.getAttribute('data-action')]) actions[btn.getAttribute('data-action')]();
+		if (btn && !btn.disabled && actions[btn.getAttribute('data-action')]) actions[btn.getAttribute('data-action')]();
 	});
 
-	const pageState = root.getAttribute('data-state');
-	if (STATES[pageState]) el('state').value = pageState;
+	// Narrow screens: the mini result bar shows while the form is on screen and the full result
+	// is not, and only with a result (never an empty or stale amount). Where the result sits
+	// beside the form the bar is hidden by CSS.
+	const seen = { form: false, result: false };
+	updateBar = () => bar.classList.toggle('is-shown', !!last && seen.form && !seen.result);
+	if ('IntersectionObserver' in window) {
+		const io = new IntersectionObserver((entries) => {
+			entries.forEach((e) => (seen[e.target === result ? 'result' : 'form'] = e.isIntersecting));
+			updateBar();
+		}, { threshold: [0, 0.2] });
+		io.observe(q('.tt-pc__inputs'));
+		io.observe(result);
+	}
+	// A focused field is never left under the bar.
+	// Measured a frame later, after the browser's own scroll to the focused field.
+	const clearOfBar = (e) => {
+		const field = e.target;
+		if (!field.matches('input, select')) return;
+		requestAnimationFrame(() => {
+			if (!bar.classList.contains('is-shown')) return;
+			const gap = field.getBoundingClientRect().bottom - bar.getBoundingClientRect().top + 12;
+			if (gap > 0) window.scrollBy(0, gap);
+		});
+	};
+	form.addEventListener('focusin', clearOfBar);
+
 	try {
 		const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-		if (saved && typeof saved === 'object') write(saved);
+		if (saved && typeof saved === 'object' && hasEntries(saved)) {
+			write(saved);
+			showRestored(true);
+		}
 	} catch (e) {
 		/* ignore */
 	}
@@ -264,6 +393,8 @@ function initPaycheck(root) {
 	sheet.setAttribute('aria-hidden', 'true');
 	root.append(sheet);
 	render();
+	clearTimeout(liveTimer); // nothing to announce on page load
+	liveText = live.textContent;
 }
 
 document.querySelectorAll('[data-tt-paycheck]').forEach(initPaycheck);

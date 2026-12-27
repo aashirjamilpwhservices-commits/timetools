@@ -6,6 +6,10 @@
 	display: grid;
 	gap: var(--tt-space-5);
 }
+.tt-pc__inputs {
+	container-type: inline-size;
+	min-width: 0;
+}
 .tt-pc__grid {
 	display: grid;
 	gap: 0 var(--tt-space-4);
@@ -17,15 +21,100 @@
 	display: none;
 }
 
-/* Hourly / Salary: two radio buttons styled as one segmented control. */
-.tt-pc__paytype {
-	margin: 0 0 var(--tt-space-4);
+/* Tool heading with the trust line under it (no separate badge row above the tool). */
+.tt-pc__head {
+	margin: 0 0 var(--tt-space-3);
+}
+.tt-pc__head .tt-tool__title {
+	margin: 0;
+}
+.tt-pc__trust {
+	margin: var(--tt-space-1) 0 0;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+}
+.tt-pc__required {
+	margin: 0 0 var(--tt-space-3);
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
+.tt-pc__restored {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--tt-space-2);
+	margin: 0 0 var(--tt-space-3);
+	padding: var(--tt-space-1) var(--tt-space-3);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-info-soft);
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-sm);
+}
+.tt-pc__restored[hidden] {
+	display: none;
+}
+.tt-pc__restored .tt-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+	color: var(--tt-info);
+}
+/* A text-style button (Clear in the notice, fields in the error list): 44px tall to tap. */
+.tt-pc__link {
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-1);
+	border: 0;
+	background: none;
+	color: var(--tt-accent);
+	font: inherit;
+	font-weight: var(--tt-fw-semibold);
+	text-decoration: underline;
+	cursor: pointer;
+}
+.tt-pc__link:focus-visible {
+	outline: none;
+	box-shadow: var(--tt-focus);
+	border-radius: var(--tt-radius-sm);
+}
+.tt-pc__tag {
+	margin-left: var(--tt-space-1);
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-regular);
+}
+.tt-pc__tag--req {
+	color: var(--tt-accent);
+	font-weight: var(--tt-fw-semibold);
+}
+/* Regular hours over 40: visible next to the field without scrolling. */
+.tt-pc__warn {
+	margin: 0;
+	color: var(--tt-warning);
+	font-size: var(--tt-fs-xs);
+	font-weight: var(--tt-fw-medium);
+}
+.tt-pc__warn:empty {
+	display: none;
+}
+.tt-pc__warn--box {
+	margin: 0;
+	padding: var(--tt-space-2) var(--tt-space-5);
+	background: var(--tt-warning-soft);
+	color: var(--tt-ink);
+	border-block: 1px solid var(--tt-border);
+}
+.tt-pc__warn--box[hidden] {
+	display: none;
+}
+
+/* Radio choices (Hourly / Salary, overtime rate) styled as one segmented control. */
+.tt-pc__choice {
 	padding: 0;
 	border: 0;
 	min-width: 0;
 }
-.tt-pc__paytype legend {
+.tt-pc__choice legend {
 	padding: 0;
+	margin-bottom: var(--tt-space-1);
 }
 .tt-pc__segment {
 	display: grid;
@@ -49,6 +138,9 @@
 	cursor: pointer;
 	background: var(--tt-surface-raised);
 }
+.tt-pc__segment--3 {
+	grid-template-columns: 1fr 1fr 1fr;
+}
 .tt-pc__segment label + input + label {
 	border-left: 1px solid var(--tt-border-control);
 }
@@ -63,7 +155,7 @@
 
 .tt-pc__wa {
 	display: grid;
-	gap: var(--tt-space-2);
+	gap: var(--tt-space-1);
 	margin: 0 0 var(--tt-space-4);
 	padding: var(--tt-space-3) var(--tt-space-4);
 	border: 1px solid var(--tt-accent-100);
@@ -77,20 +169,33 @@
 	font-size: var(--tt-fs-sm);
 	font-weight: var(--tt-fw-semibold);
 }
+/* Checkbox rows: the label is a full 44px touch target; help sits under the label. */
 .tt-pc__check {
-	display: flex;
-	align-items: flex-start;
-	gap: var(--tt-space-2);
-	min-height: 1.75rem;
+	display: grid;
+	grid-template-columns: 1.25rem minmax(0, 1fr);
+	align-items: center;
+	column-gap: var(--tt-space-2);
 	color: var(--tt-ink);
 	font-size: var(--tt-fs-sm);
 }
 .tt-pc__check input {
-	flex: none;
 	width: 1.25rem;
 	height: 1.25rem;
-	margin: 0.125rem 0 0;
+	margin: 0;
 	accent-color: var(--tt-accent);
+}
+.tt-pc__check label {
+	display: flex;
+	align-items: center;
+	min-height: var(--tt-control-height);
+	cursor: pointer;
+}
+.tt-pc__check label {
+	padding-block: var(--tt-space-1);
+}
+.tt-pc__check .tt-field__help {
+	grid-column: 2;
+	margin: 0 0 var(--tt-space-2);
 }
 
 .tt-pc__more {
@@ -129,7 +234,11 @@
 	box-shadow: var(--tt-focus);
 	border-radius: var(--tt-radius-md);
 }
+.tt-pc__more-title {
+	flex: none;
+}
 .tt-pc__more-hint {
+	flex: 1 1 12rem;
 	color: var(--tt-text-muted);
 	font-size: var(--tt-fs-xs);
 	font-weight: var(--tt-fw-regular);
@@ -138,19 +247,85 @@
 	padding: var(--tt-space-3) var(--tt-space-4) var(--tt-space-1);
 	border-top: 1px solid var(--tt-border);
 }
+.tt-pc__group {
+	margin: 0 0 var(--tt-space-2);
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
 .tt-pc__more-group {
-	margin: var(--tt-space-2) 0 var(--tt-space-3);
+	padding: 0;
+	margin: var(--tt-space-2) 0 var(--tt-space-2);
 	color: var(--tt-ink);
 	font-size: var(--tt-fs-sm);
 	font-weight: var(--tt-fw-semibold);
 }
-.tt-pc__more-body > .tt-pc__check {
-	margin-bottom: var(--tt-space-3);
+
+/* Phones and narrow screens: a mini result bar fixed to the bottom of the screen while the form
+   is on screen and the full result is not (ui.js sets .is-shown). It takes no space in the page,
+   so it never leaves a gap or moves anything; it respects the safe area, and focused fields are
+   scrolled clear of it. Hidden where the result panel sits beside the form. Visual copy only:
+   screen readers get the live summary. */
+.tt-pc__bar {
+	position: fixed;
+	left: var(--tt-space-2);
+	right: var(--tt-space-2);
+	bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tt-space-2));
+	z-index: 20;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--tt-space-3);
+	padding: var(--tt-space-2) var(--tt-space-4);
+	border: 1px solid var(--tt-accent-200);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-accent-50);
+	box-shadow: var(--tt-shadow-lg);
+	color: var(--tt-ink);
+	font-variant-numeric: tabular-nums;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(0.5rem);
+	transition: opacity var(--tt-duration) ease, transform var(--tt-duration) ease, visibility 0s linear var(--tt-duration);
+}
+.tt-pc__bar.is-shown {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition: opacity var(--tt-duration) ease, transform var(--tt-duration) ease;
+}
+.tt-pc__bar-label {
+	flex-basis: 100%;
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+}
+.tt-pc__bar-value {
+	font-size: var(--tt-fs-lg);
+	font-weight: var(--tt-fw-semibold);
+}
+.tt-pc__bar-year {
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+	.tt-pc__bar {
+		transform: none;
+	}
+}
+/* Focused fields scroll clear of the bar. */
+.tt-tool--paycheck .tt-input,
+.tt-tool--paycheck .tt-select {
+	scroll-margin-bottom: 5rem;
 }
 
 /* Result */
+.tt-pc .tt-result__header {
+	flex-wrap: wrap;
+	gap: var(--tt-space-1) var(--tt-space-3);
+}
 .tt-pc .tt-result__title {
 	margin: 0;
+	white-space: nowrap;
 }
 .tt-pc__badge {
 	padding: 0.125rem var(--tt-space-2);
@@ -173,9 +348,34 @@
 	color: var(--tt-text-muted);
 	font-size: var(--tt-fs-sm);
 }
-.tt-pc__fix {
+.tt-pc__status {
 	margin: 0;
 	padding: var(--tt-space-3) var(--tt-space-5);
+	border-bottom: 1px solid var(--tt-border);
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-sm);
+}
+.tt-pc__status[hidden] {
+	display: none;
+}
+.tt-pc__result.is-invalid .tt-pc__status {
+	color: var(--tt-danger);
+}
+.tt-pc__status p,
+.tt-pc__status ul {
+	margin: 0;
+}
+.tt-pc__status ul {
+	padding-left: var(--tt-space-5);
+}
+.tt-pc__status .tt-pc__link {
+	min-height: 2rem;
+	color: inherit;
+}
+@media (pointer: coarse) {
+	.tt-pc__status .tt-pc__link {
+		min-height: var(--tt-control-height);
+	}
 }
 .tt-pc__table {
 	width: 100%;
@@ -224,22 +424,36 @@
 	color: var(--tt-ink) !important;
 	font-weight: var(--tt-fw-semibold) !important;
 }
+.tt-pc__total th,
+.tt-pc__total td {
+	border-top: 1px solid var(--tt-border-strong);
+	font-weight: var(--tt-fw-medium) !important;
+}
 .tt-pc__net th,
 .tt-pc__net td {
 	border-bottom: 0;
 	background: var(--tt-surface-soft);
 }
-.tt-pc__rates {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	margin: 0;
+.tt-pc__shares {
 	border-top: 1px solid var(--tt-border);
 }
-.tt-pc__rates div {
-	padding: var(--tt-space-3) var(--tt-space-5);
+.tt-pc__rates {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+	margin: 0;
 }
-.tt-pc__rates div + div {
-	border-left: 1px solid var(--tt-border);
+.tt-pc__rates div {
+	padding: var(--tt-space-2) var(--tt-space-3);
+}
+.tt-pc__rates div:first-child {
+	padding-left: var(--tt-space-5);
+}
+.tt-pc__shares-note {
+	margin: 0;
+	padding: 0 var(--tt-space-5) var(--tt-space-3);
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-xs);
+	line-height: var(--tt-lh-snug);
 }
 .tt-pc__rates dt {
 	color: var(--tt-text-muted);
@@ -285,6 +499,7 @@
 	display: none;
 }
 
+/* Two input columns only where both columns fit their longest choice without cutting it off. */
 @container (min-width: 30rem) {
 	.tt-pc__grid {
 		grid-template-columns: 1fr 1fr;
@@ -301,6 +516,60 @@
 	.tt-pc__side {
 		position: sticky;
 		top: var(--tt-space-4);
+	}
+	.tt-pc__bar {
+		display: none;
+	}
+}
+
+/* Paycheck pages: a compact title area so the tool starts high on the first screen (the
+   trust line moved into the tool card). This file loads only on the paycheck pages. */
+.tt-tool-page .tt-page-header {
+	margin-bottom: var(--tt-space-3);
+}
+.tt-tool-page .tt-page-header__title {
+	margin-bottom: var(--tt-space-2);
+	font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+}
+.tt-tool-page .tt-page-header__lead {
+	max-width: none;
+	font-size: var(--tt-fs-base);
+}
+.tt-tool--paycheck {
+	margin-top: var(--tt-space-4);
+}
+/* Short, wide windows (for example a laptop browser 473px tall): tighter spacing above the
+   form so the first two rows of fields are on the first screen. */
+@media (min-width: 48rem) and (max-height: 37.5rem) {
+	.tt-main:has(.tt-tool--paycheck) {
+		padding-top: var(--tt-space-3);
+	}
+	.tt-tool-page .tt-breadcrumb {
+		margin-bottom: var(--tt-space-2);
+	}
+	.tt-tool-page .tt-page-header {
+		margin-bottom: var(--tt-space-2);
+	}
+	.tt-tool-page .tt-page-header__title {
+		margin-bottom: var(--tt-space-1);
+		font-size: 1.75rem;
+	}
+	.tt-tool--paycheck {
+		margin-top: var(--tt-space-3);
+		padding-top: var(--tt-space-3);
+	}
+	.tt-pc__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--tt-space-3);
+		margin-bottom: var(--tt-space-2);
+	}
+	.tt-pc__trust {
+		margin: 0;
+	}
+	.tt-pc__required {
+		margin-bottom: var(--tt-space-2);
 	}
 }
 
