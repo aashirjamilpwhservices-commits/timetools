@@ -4,6 +4,41 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed — paycheck calculators
+- Regular hours over 40 are counted as overtime ("Hours over 40 are calculated as overtime
+  below."); on leaving the field the form shows the split (for example 40 + 5).
+- Saved entries are kept per state; a first visit to another state's page starts empty.
+  "Showing your last entries" appears only when something was restored.
+- "Other" overtime multiplier is marked required and shows an inline error when empty.
+- Social Security cap note: "Spread evenly across the year. Enter year-to-date pay for an
+  accurate single paycheck." Rounding note only when the yearly total differs.
+- Sticky result bar is fully opaque, keeps focused fields visible, hides while the
+  Clear/Copy/Print buttons are on screen and respects the phone's safe area.
+- Optional details hint names bonus too. Disabled Print/Copy look disabled.
+- New "Copy link": the entries travel in the link's # part (never sent to the server);
+  a link for another state is ignored.
+### Changed — other tools
+- Time card: "Showing your last entries" banner with Clear; a note when the week has not
+  started yet; a break longer than the shift says so; Copy link; export buttons look
+  disabled until there are hours; the screen-reader summary mentions entries to fix.
+- Hours calculator: errors at the row and at the total (no row is dropped silently);
+  90 minutes become 1:30; a total bar on narrow screens; guidance when empty.
+- Military time converter: converting either way fills both boxes; one spoken summary.
+- Time to decimal: "e.g. 8:20" / "e.g. 8.33" placeholders and an instruction when empty.
+- Timesheet template: "Print a timesheet to fill in by hand" with a link to the time card
+  calculator for typed hours.
+### Added
+- `[timetools_tool_list]` (every published tool, built from the tool entries) and
+  `[timetools_authors]` (names and WordPress profile bios of the people who publish).
+- Shared notice component for restored entries (theme `.tt-tool-notice`).
+- Two guides: "How to Read a Pay Stub" and "No Tax on Overtime Explained".
+### Changed — SEO and content
+- Every category and tag archive is noindex, follow and left out of the sitemap.
+- Launch content (applied only with Tools → Launch content → Update selected pages):
+  homepage, Texas, Florida, Washington, no tax on overtime, overtime guide, military time
+  chart (title "Military Time Chart & Converter 0000–2359", two new FAQs), About, Terms;
+  new posts how-to-read-a-pay-stub and no-tax-on-overtime-explained. The privacy policy file
+  is updated but never offered by the updater: it needs the owner's approval.
 
 ## [1.4.0] - 2026-12-27
 ### Changed — paycheck calculator (Texas, Florida, Washington)

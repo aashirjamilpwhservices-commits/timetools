@@ -406,3 +406,18 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
   Florida $60,000 semimonthly federal $209.17, not $209.15); the engine follows Pub 15-T and
   the brief's own take-home totals confirm it. Texas Workforce Commission pages could not be
   fetched from the build environment, so Texas content cites the Labor Code text instead.
+- **Complete fixes (2026-12-28)**: share links for the time card and the paycheck pages put
+  the entries in the URL's `#` part (like the no-tax tool), not a query string as the brief
+  worded it: a query string reaches the server and its logs, which breaks "calculator inputs
+  never leave the browser". The link is only made when Copy link is clicked; opening it shows
+  a notice with Clear and does not overwrite saved entries until the visitor edits. Paycheck
+  links carry the state and are ignored on another state's page; the time card link leaves
+  out the employee name. Regular hours over 40 are moved into overtime (owner brief A5). The
+  timesheet template is honest about printing ("fill in by hand") rather than editable cells.
+  All category and tag archives are noindex (filter `timetools_core_term_archive_min`). The
+  footer lists every tool. The privacy policy file is rewritten (analytics actually on the
+  live site disclosed, ads described for when they are switched on) but is never applied by
+  the updater: the owner pastes it after approving (`docs/privacy-policy-update-2026-12-28.md`).
+  The live About page was edited by the owner; the new About file replaces it only if the
+  owner selects it in Update selected pages.
+

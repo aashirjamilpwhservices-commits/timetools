@@ -4,6 +4,13 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- The footer lists every published tool (plus "All tools"), not only the popular ones.
+- Search results and cards label tool pages "Tool" instead of "Guide".
+- Disabled buttons look disabled (muted colours, no shadow, not-allowed cursor).
+### Added
+- `.tt-tool-notice`: the shared notice for restored or shared entries, with a 44px action
+  button, in light and dark mode.
 
 ## [1.2.1] - 2026-12-26
 ### Fixed

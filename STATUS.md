@@ -3,6 +3,12 @@
 **Current phase:** Phase 6 — Handover. Checkpoint 4 approved 2026-12-17.
 
 ## Done
+- 2026-12-28: Complete fixes brief: accessibility and result fixes on every tool, regular
+  hours over 40 moved to overtime, per-state saved paycheck entries, share links (# part),
+  footer lists every tool, trust pages rewritten (privacy awaits the owner's approval),
+  archives noindex, link map, two new guides. On branch `claude/site-fixes-1798441026`;
+  release awaits the owner's yes. Owner items: author biography, AdSense publisher ID,
+  consent message for analytics, approval of the privacy text.
 - 2026-12-27: Paycheck fixes brief (all three pages): no state menu, empty fields with
   examples, Total deductions and 100% shares, extra withholding and bonus rows, married filing
   separately, custom overtime multiplier, Clear and saved-entries notice, phone result bar,
