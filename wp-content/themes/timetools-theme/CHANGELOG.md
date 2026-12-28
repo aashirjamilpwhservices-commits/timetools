@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.3.1] - 2026-12-28
 ### Added
 - Byline shows "Reviewed by" when the Tools plugin supplies a reviewer name
   (`timetools_byline_reviewer` filter); nothing is shown otherwise.

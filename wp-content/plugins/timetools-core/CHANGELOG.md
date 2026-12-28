@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.6.0] - 2026-12-28
 ### Added
 - Content sync on plugin update: the first admin page an administrator opens after an update
   brings every page, tool page and guide up to the shipped version (text, intro under the H1,
@@ -30,6 +32,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Content: About adds the No Tax on Overtime method (IRS FS-2026-13), a disclaimer and the
   reviewer line; the No Tax intro says that for 2026 only the W-2 box 12 code TT amount counts;
   privacy and terms SEO titles are "Privacy Policy" and "Terms of Use"; shorter homepage intro.
+### Fixed
+- Pages WordPress saved again without changes are no longer counted as owner-edited: content
+  comparisons and fingerprints use WordPress's block serialization and post filter.
 
 ## [1.5.0] - 2026-12-28
 ### Changed — paycheck calculators
