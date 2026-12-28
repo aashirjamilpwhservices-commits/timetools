@@ -77,10 +77,11 @@ function timetools_core_rank_math_front_tool_tests( $tests, $type ) {
 add_filter( 'rank_math/researches/tests', 'timetools_core_rank_math_front_tool_tests', 20, 2 );
 
 /**
- * Thin category and tag archives: an archive with fewer published posts than this is
- * noindex (links still followed) and left out of the sitemap, so search engines and ad
- * reviewers only see archives with real content. Raise or lower with the filter; 0 indexes
- * every archive again.
+ * Category and tag archives: an archive with fewer published posts than this is noindex
+ * (links still followed) and left out of the sitemap. Since 2026-12-28 (owner) every category
+ * and tag archive is noindex: the guides are reached from the blog, the footer and the tool
+ * pages, and the archives only repeat them. The filter can set a real minimum again (for
+ * example 5); 0 indexes every archive.
  *
  * @return int
  */
@@ -88,9 +89,9 @@ function timetools_core_term_archive_min() {
 	/**
 	 * Filters the number of posts a category or tag archive needs to be indexed.
 	 *
-	 * @param int $min Default 5.
+	 * @param int $min Default PHP_INT_MAX (never indexed).
 	 */
-	return max( 0, (int) apply_filters( 'timetools_core_term_archive_min', 5 ) );
+	return max( 0, (int) apply_filters( 'timetools_core_term_archive_min', PHP_INT_MAX ) );
 }
 
 /**

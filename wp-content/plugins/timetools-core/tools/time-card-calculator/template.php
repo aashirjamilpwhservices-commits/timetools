@@ -136,6 +136,12 @@ $timetools_tc_config = array(
 		'summary'         => __( 'Total %1$s hours (%2$s), %3$s regular, %4$s overtime.', 'timetools-core' ),
 		/* translators: %s: gross pay amount. */
 		'summaryPay'      => __( 'Gross pay estimate %s.', 'timetools-core' ),
+		'summaryFix1'     => __( '1 entry needs fixing and is not counted.', 'timetools-core' ),
+		/* translators: %d: number of entries with an error. */
+		'summaryFix'      => __( '%d entries need fixing and are not counted.', 'timetools-core' ),
+		'restoredNotice'  => __( 'Showing your last entries', 'timetools-core' ),
+		'sharedNotice'    => __( 'Showing a shared time card', 'timetools-core' ),
+		'linkCopied'      => __( 'Link copied. It holds the times you entered (not the name); anyone with it can see them.', 'timetools-core' ),
 		/* translators: %s: hourly rate. */
 		'hintRate'        => __( '%s an hour', 'timetools-core' ),
 		'hintNoRate'      => __( 'add an hourly rate for pay', 'timetools-core' ),
@@ -160,6 +166,7 @@ $timetools_tc_config = array(
 			'missing-lunch-in'    => __( 'Lunch-in time is missing.', 'timetools-core' ),
 			'lunch-outside-shift' => __( 'Lunch must start and end inside a shift.', 'timetools-core' ),
 			'break-too-long'      => __( 'The break is as long as the time worked.', 'timetools-core' ),
+			'break-longer'        => __( 'The break is longer than the shift.', 'timetools-core' ),
 			'break-invalid'       => __( 'Enter the break in minutes, like 30.', 'timetools-core' ),
 			'long-shift'          => __( 'Over 16 hours. Check AM and PM.', 'timetools-core' ),
 			'break-without-shift' => __( 'Break entered without a shift.', 'timetools-core' ),
@@ -209,6 +216,7 @@ $timetools_tc_config = array(
 	<span class="screen-reader-text" id="tt-tc-ampm"><?php esc_html_e( 'AM or PM', 'timetools-core' ); ?></span>
 	<h2 class="tt-tool__title tt-no-anchor" id="tt-tool-title"><?php esc_html_e( 'Weekly or biweekly time card', 'timetools-core' ); ?></h2>
 
+	<p class="tt-tool-notice" data-restored hidden><?php timetools_core_tc_icon( 'history' ); ?><span data-restored-text></span> <button type="button" class="tt-tool-notice__action" data-action="restored-clear"><?php esc_html_e( 'Clear', 'timetools-core' ); ?></button></p>
 	<form class="tt-tc" novalidate aria-describedby="tt-tc-privacy">
 		<div class="tt-tc-settings">
 			<div class="tt-field">
@@ -222,7 +230,8 @@ $timetools_tc_config = array(
 			</div>
 			<div class="tt-field">
 				<label class="tt-field__label" for="tt-tc-start"><?php esc_html_e( 'First day of the workweek', 'timetools-core' ); ?></label>
-				<input class="tt-input" type="date" id="tt-tc-start" data-setting="startDate">
+				<input class="tt-input" type="date" id="tt-tc-start" data-setting="startDate" aria-describedby="tt-tc-future">
+				<p class="tt-field__help tt-tc-future" id="tt-tc-future" data-future-note hidden><?php esc_html_e( 'This week has not started yet. Check the date if you are entering past hours.', 'timetools-core' ); ?></p>
 			</div>
 		</div>
 
@@ -362,6 +371,7 @@ $timetools_tc_config = array(
 			<button type="button" class="tt-button" data-action="print"><?php timetools_core_tc_icon( 'print' ); ?><?php esc_html_e( 'Print or save as PDF', 'timetools-core' ); ?></button>
 			<button type="button" class="tt-button tt-button--secondary" data-action="csv"><?php timetools_core_tc_icon( 'download' ); ?><?php esc_html_e( 'Download CSV', 'timetools-core' ); ?></button>
 			<button type="button" class="tt-button tt-button--secondary" data-action="copy"><?php timetools_core_tc_icon( 'content_copy' ); ?><span data-copy-label><?php esc_html_e( 'Copy for Excel or Sheets', 'timetools-core' ); ?></span></button>
+			<button type="button" class="tt-button tt-button--secondary" data-action="share"><?php timetools_core_tc_icon( 'link' ); ?><?php esc_html_e( 'Copy link', 'timetools-core' ); ?></button>
 			<button type="button" class="tt-button tt-button--danger" data-action="clear" aria-expanded="false" aria-controls="tt-tc-confirm"><?php timetools_core_tc_icon( 'delete' ); ?><?php esc_html_e( 'Clear all', 'timetools-core' ); ?></button>
 		</div>
 		<div class="tt-tc-confirm" id="tt-tc-confirm" data-confirm role="group" aria-labelledby="tt-tc-confirm-text" hidden>

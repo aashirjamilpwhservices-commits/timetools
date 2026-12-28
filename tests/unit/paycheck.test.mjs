@@ -330,3 +330,26 @@ describe('splitPercent', () => {
 		assert.equal(money(193807), '$1,938.07');
 	});
 });
+
+describe('regular hours over 40 (2026-12-28 brief A5)', () => {
+	test('45 regular hours are paid as 40 regular + 5 overtime, never straight time', () => {
+		const r = pc.calculate({ ...H, state: 'FL', hours: '45' });
+		assert.equal(r.ok, true);
+		assert.equal(r.movedToOvertime, 5);
+		assert.equal(r.values.hours, 40);
+		assert.equal(r.values.otHours, 5);
+		assert.equal(r.gross.perCheck, 237500);
+		const same = pc.calculate({ ...H, state: 'FL', hours: '40', otHours: '5' });
+		assert.equal(r.net.perCheck, same.net.perCheck);
+		assert.equal(r.net.perCheck, 199216);
+	});
+	test('existing overtime hours are added to, at the chosen multiplier', () => {
+		const r = pc.calculate({ ...H, hours: '42.5', otHours: '2', otMult: '2' });
+		assert.equal(r.movedToOvertime, 2.5);
+		assert.equal(r.values.otHours, 4.5);
+		assert.equal(r.gross.perCheck, Math.round(((25 * 40 + 25 * 2 * 4.5) * 52) / 26 * 100));
+	});
+	test('40 or fewer regular hours move nothing', () => {
+		assert.equal(pc.calculate({ ...H }).movedToOvertime, 0);
+	});
+});

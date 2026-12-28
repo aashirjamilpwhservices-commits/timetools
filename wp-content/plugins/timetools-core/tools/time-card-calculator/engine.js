@@ -376,7 +376,7 @@ export function calculateDay(day, opts) {
 
 	const deducted = breakMinutes + autoBreak;
 	if (gross > 0 && deducted >= gross) {
-		errors.push({ field: breakSource === 'punches' ? 'lunch-in' : 'break', code: 'break-too-long' });
+		errors.push({ field: breakSource === 'punches' ? 'lunch-in' : 'break', code: deducted > gross ? 'break-longer' : 'break-too-long' });
 	}
 	if (gross === 0 && breakMinutes > 0 && breakSource === 'minutes') {
 		warnings.push({ field: 'break', code: 'break-without-shift' });

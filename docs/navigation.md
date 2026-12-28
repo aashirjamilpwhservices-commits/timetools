@@ -15,7 +15,7 @@ filterable with `timetools_core_nav_config`:
 | `archive_search_min` | 12 | Search box on `/tools/` |
 | `header_search_min` | 20 | Search icon in the header (first row of the mobile menu) |
 | `hub_min` | 8 | A group's own page `/tools/<group>/` goes live at this many tools in it |
-| `footer_popular_max` | 8 | Popular tools in the footer (from `archive_min`) |
+| `footer_popular_max` | 8 | Not used by the footer since 2026-12-28: the footer lists every tool (plus "All tools" from `archive_min`) |
 | `home_popular_max` | 8 | Popular tools on the homepage |
 | `related_max` | 6 | Related tools under a tool (same group first) |
 | `archive_no_pagination_max` | 60 | Beyond this, groups with their own page show 8 cards + a link |
@@ -30,7 +30,7 @@ add_filter( 'timetools_core_nav_config', function ( $c ) { $c['archive_min'] = 1
 |---|---|---|---|
 | 1 | Direct link to the tool | Same link | The tool |
 | 2–7 | "Tools" menu button (all tools, grouped when 2+ groups) | "Tools" accordion row | Every tool |
-| 8–19 | "Tools" link to `/tools/` | "Tools" link row | Popular (max 8) + "All tools" |
+| 8–19 | "Tools" link to `/tools/` | "Tools" link row | Every tool + "All tools" |
 | 20+ | + search icon (quick tool search) | + "Search tools" first row | Same |
 
 Then Blog and About, the colour-mode toggle; at most 5 top-level items. The `primary` menu

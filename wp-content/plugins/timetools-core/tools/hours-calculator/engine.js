@@ -12,11 +12,13 @@ export function emptyRow(sign = 1) {
 
 /**
  * Parses one number field. Hours may be decimal ("1.5" = 1 h 30 min); minutes are whole.
- * @returns {{minutes:number}|{error:'invalid'}|null}
+ * A minus sign is its own error: subtracting is done with the row's Subtract option.
+ * @returns {{minutes:number}|{error:'invalid'|'negative'}|null}
  */
 export function parseField(text, unit) {
 	const raw = String(text == null ? '' : text).trim().replace(',', '.');
 	if (raw === '') return null;
+	if (/^[-−–]\s*\d/.test(raw)) return { error: 'negative' };
 	if (unit === 'hours') {
 		if (!/^\d{0,5}(\.\d{1,4})?$/.test(raw) || raw === '.') return { error: 'invalid' };
 		return { minutes: Math.round(Number(raw) * 60) };
@@ -27,12 +29,15 @@ export function parseField(text, unit) {
 
 /**
  * Totals the rows. Minutes over 59 are allowed in a row and carry into hours.
+ * A row with an error is not counted; `errors` lists those rows and `codes` says why
+ * (the interface shows the total as not available until they are fixed).
  * @param {{sign:number, hours:string, minutes:string}[]} rows
- * @returns {{total:number, rows:{minutes:number, error:boolean}[], errors:number[], hasData:boolean}}
+ * @returns {{total:number, rows:{minutes:number, error:string|false}[], errors:number[], codes:object, hasData:boolean}}
  */
 export function calculate(rows) {
 	const out = [];
 	const errors = [];
+	const codes = {};
 	let total = 0;
 	let hasData = false;
 	rows.forEach((r, i) => {
@@ -41,7 +46,8 @@ export function calculate(rows) {
 		const bad = (h && h.error) || (m && m.error);
 		if (bad) {
 			errors.push(i);
-			out.push({ minutes: 0, error: true });
+			codes[i] = bad;
+			out.push({ minutes: 0, error: bad });
 			return;
 		}
 		const mins = (h ? h.minutes : 0) + (m ? m.minutes : 0);
@@ -49,7 +55,20 @@ export function calculate(rows) {
 		total += (r.sign < 0 ? -1 : 1) * mins;
 		out.push({ minutes: mins, error: false });
 	});
-	return { total, rows: out, errors, hasData };
+	return { total, rows: out, errors, codes, hasData };
+}
+
+/**
+ * Whole hours and 0-59 minutes for one row, for showing "90 minutes" as 1 h 30 min.
+ * Only when the hours field is empty or a whole number (a decimal hours entry is left alone).
+ * @returns {{hours:string, minutes:string, moved:number}|null} null when nothing changes.
+ */
+export function normalizeRow(row) {
+	const h = String(row.hours == null ? '' : row.hours).trim();
+	const m = parseField(row.minutes, 'minutes');
+	if (!m || m.error || m.minutes < 60 || !/^\d{0,5}$/.test(h)) return null;
+	const carry = Math.floor(m.minutes / 60);
+	return { hours: String((h === '' ? 0 : Number(h)) + carry), minutes: String(m.minutes % 60), moved: carry * 60 };
 }
 
 /** "-3:05" style text for signed minutes. */

@@ -1,18 +1,24 @@
 /**
  * Paycheck calculator: browser controller. Recalculates on every change (no Calculate button).
  * Fields open empty (placeholders are examples only); no result shows until the required
- * fields are filled in. Inputs stay in this browser (localStorage only) and carry over between
- * the state pages; the state itself always comes from the page (data-state).
+ * fields are filled in. Inputs stay in this browser (localStorage only), saved per state page,
+ * so entries made on one state's page never appear on another's. A share link carries the
+ * inputs after the # of the URL, only when the visitor asks for one: browsers never send that
+ * part to the server, so the entries still never leave the browser.
  * bin/build-assets.mjs bundles this file with engine.js.
  */
 import { calculate, formatMoney, STATES } from './engine.js';
 
-const STORE = 'timetools-paycheck-v2'; // v1 held the old pre-filled example; it is not restored.
+// One key per state page. v1 held the old pre-filled example and v2 was shared by all three
+// pages; neither is restored (a Texas entry must never look like a Florida result).
+const STORE_PREFIX = 'timetools-paycheck-v3-';
+const OLD_STORES = ['timetools-paycheck', 'timetools-paycheck-v2'];
+const SHARE_PARAM = 'pay';
 const TEXT = ['rate', 'hours', 'otHours', 'otMultCustom', 'salary', 'frequency', 'status', 'dependents', 'otherIncome', 'deductions', 'extra', 'k401', 'cafeteria', 'postTax', 'bonus', 'ytd'];
 const RADIOS = ['payType', 'otMult'];
 const CHECKS = ['step2', 'paidLeaveEmployerPays', 'waCaresExempt'];
 const DEFAULTS = { payType: 'hourly', otMult: '1.5', frequency: 'biweekly', status: 'single' };
-const LIVE_DELAY = 900;
+const LIVE_DELAY = 600;
 const pct = (n) => `${n.toFixed(1)}%`;
 
 function initPaycheck(root) {
@@ -20,6 +26,7 @@ function initPaycheck(root) {
 	const fill = (s, ...a) => a.reduce((str, v, i) => str.replace(`%${i + 1}$s`, v), s).replace('%s', a[0]);
 	const form = root.querySelector('form');
 	const state = STATES[root.getAttribute('data-state')] ? root.getAttribute('data-state') : 'TX';
+	const STORE = STORE_PREFIX + state;
 	const el = (name) => form.elements[name];
 	const q = (sel) => root.querySelector(sel);
 	const live = q('[data-live]');
@@ -35,6 +42,8 @@ function initPaycheck(root) {
 	let updateBar = () => {};
 	let liveTimer = 0;
 	let liveText = '';
+	let movedNote = ''; // "Moved 5 hours over 40 to Overtime hours." until the next edit there
+	const initialRows = rows.innerHTML; // the dash rows, restored on Clear (no stale notes)
 
 	const radio = (name) => (form.querySelector(`[name="${name}"]:checked`) || {}).value || DEFAULTS[name];
 	const read = () => {
@@ -80,7 +89,8 @@ function initPaycheck(root) {
 
 	// Field errors. "required" is never shown as an error while typing: an empty required
 	// field is the empty state, not a mistake.
-	const shown = (errors) => Object.fromEntries(Object.entries(errors).filter(([, code]) => code !== 'required'));
+	// The one exception is the custom overtime multiplier: choosing "Other" asks for it.
+	const shown = (errors) => Object.fromEntries(Object.entries(errors).filter(([k, code]) => code !== 'required' || k === 'otMultCustom'));
 	const showErrors = (errors) => {
 		root.querySelectorAll('[data-error]').forEach((p) => {
 			const key = p.getAttribute('data-error');
@@ -101,13 +111,21 @@ function initPaycheck(root) {
 		if (Object.keys(errors).some((k) => more.querySelector(`[data-error="${k}"]`))) more.open = true;
 	};
 
-	// Regular hours over 40: warn, keep calculating, never move the hours.
+	// Regular hours over 40 are calculated as overtime (engine). While typing, a note says so;
+	// when the field is left, the form shows the split (40 regular, the rest overtime).
 	const warnHours = () => {
 		const w = q('[data-warn="hours"]');
 		const h = parseFloat(String(el('hours').value).trim());
-		const msg = radio('payType') === 'hourly' && h > 40 ? w.getAttribute('data-text') : '';
+		const msg = radio('payType') === 'hourly' && h > 40 ? w.getAttribute('data-text') : movedNote;
 		if (w.textContent !== msg) w.textContent = msg;
 		w.classList.toggle('is-on', !!msg);
+	};
+	const applySplit = (r) => {
+		if (!r || !r.ok || !r.movedToOvertime) return false;
+		el('hours').value = '40';
+		el('otHours').value = String(r.values.otHours);
+		movedNote = fill(t.movedNote, String(r.movedToOvertime));
+		return true;
 	};
 
 	const lineLabel = (l, r) => (l.key === 'stateIncomeTax' ? fill(t.lines.stateIncomeTax, r.stateName) : t.lines[l.key]);
@@ -116,9 +134,11 @@ function initPaycheck(root) {
 		if (l.key === 'waCares' && l.off) return t.exemptNote;
 		if (l.key === 'waPaidLeave' && l.off) return t.employerPay;
 		if (l.key === 'waPaidLeave' && l.capped) return t.capNote;
+		if (l.key === 'socialSecurity' && r.ssCapSpread) return t.ssSpread;
 		return '';
 	};
 	const visible = (r) => r.lines.filter((l) => l.key !== 'addlMedicare' || l.applies);
+	// Only when per-paycheck rounding makes the paychecks add up to a different yearly figure.
 	const roundNote = (r) => (r.statedYear !== r.gross.perYear ? fill(t.roundNote, String(r.periods), formatMoney(r.regular.perCheck), formatMoney(r.regular.perYear)) : '');
 
 	const row = (label, a, b, cls, note) => {
@@ -140,17 +160,22 @@ function initPaycheck(root) {
 		tr.append(th, c1, c2);
 		return tr;
 	};
-	const dashes = () => rows.querySelectorAll('td').forEach((td) => (td.textContent = '—'));
 
-	// One polite announcement after typing pauses; always the latest state, never a stale one.
-	const announce = (text) => {
+	// One polite announcement after typing pauses (or at once for a menu, button or leaving a
+	// field); every render replaces the pending text, so the last word is always current.
+	const say = (text) => {
 		clearTimeout(liveTimer);
-		liveTimer = setTimeout(() => {
-			if (text !== liveText) {
-				liveText = text;
-				live.textContent = text;
-			}
-		}, LIVE_DELAY);
+		liveText = text;
+		if (live.textContent !== text) live.textContent = text;
+	};
+	let pending = '';
+	const announce = (text) => {
+		pending = text;
+		clearTimeout(liveTimer);
+		liveTimer = setTimeout(() => say(pending), LIVE_DELAY);
+	};
+	const flush = () => {
+		if (pending) say(pending);
 	};
 
 	const setBar = (r) => {
@@ -161,7 +186,10 @@ function initPaycheck(root) {
 	};
 
 	const setActions = (ok) => {
-		root.querySelectorAll('[data-action="print"], [data-action="copy"]').forEach((b) => (b.disabled = !ok));
+		root.querySelectorAll('[data-action="print"], [data-action="copy"], [data-action="share"]').forEach((b) => {
+			b.disabled = !ok;
+			b.setAttribute('aria-disabled', ok ? 'false' : 'true');
+		});
 	};
 
 	// Result area without numbers: the empty state, or a short list of what to fix.
@@ -198,9 +226,10 @@ function initPaycheck(root) {
 		out('net', '—');
 		out('netYear', '\u00a0'); // keeps its line so nothing below moves
 		out('basis', '');
+		out('freq', `${STATES[state].name} · ${t.freq[el('frequency').value] || ''}`);
 		root.querySelectorAll('[data-share]').forEach((d) => (d.textContent = '—'));
 		q('[data-warn-cap]').hidden = true;
-		dashes();
+		rows.innerHTML = initialRows;
 		setBar(null);
 		setActions(false);
 	};
@@ -257,6 +286,7 @@ function initPaycheck(root) {
 			: fill(t.salaryLine, formatMoney(v.salary));
 		const y = t.perYear.toLowerCase();
 		const lines = [t.summaryTitle, `${r.stateName} · ${pay} · ${t.freq[r.frequency]} · ${t.status[r.status]}`, ''];
+		if (r.movedToOvertime) lines.push(fill(t.movedNote, String(r.movedToOvertime)));
 		if (r.bonus) lines.push(`${t.lines.bonus}: ${formatMoney(r.bonus)}`);
 		lines.push(`${t.lines.gross}: ${formatMoney(r.gross.perCheck)} (${formatMoney(r.statedYear)} ${y})`);
 		if (roundNote(r)) lines.push(roundNote(r));
@@ -278,11 +308,8 @@ function initPaycheck(root) {
 		return lines.join('\n');
 	};
 
-	const copyText = (text) => {
-		const done = (ok) => {
-			liveText = ok ? t.copied : t.copyFailed;
-			live.textContent = liveText;
-		};
+	const copyText = (text, okText = t.copied) => {
+		const done = (ok) => say(ok ? okText : t.copyFailed);
 		const fallback = () => {
 			const ta = document.createElement('textarea');
 			ta.className = 'screen-reader-text';
@@ -302,8 +329,51 @@ function initPaycheck(root) {
 		else fallback();
 	};
 
-	const showRestored = (on) => {
-		q('[data-restored]').hidden = !on;
+	// One notice, two wordings: saved entries restored, or values opened from a share link.
+	const showRestored = (kind) => {
+		const n = q('[data-restored]');
+		n.hidden = !kind;
+		if (kind) n.querySelector('span').textContent = kind === 'shared' ? t.sharedNotice : t.restoredNotice;
+	};
+	// Share link: this page's URL with the entries after "#pay=". Built only when the visitor
+	// clicks "Copy link"; the # part is never sent to the server.
+	const shareUrl = () => {
+		const d = read();
+		const p = new URLSearchParams();
+		p.set('st', state);
+		Object.entries(d).forEach(([k, v]) => {
+			if (k === 'state') return;
+			if (typeof v === 'boolean') {
+				if (v) p.set(k, '1');
+			} else if (String(v).trim() !== '') p.set(k, String(v).trim());
+		});
+		const url = new URL(window.location.href);
+		url.hash = `${SHARE_PARAM}=${encodeURIComponent(p.toString())}`;
+		return url.toString();
+	};
+	const readShared = () => {
+		try {
+			const prefix = `#${SHARE_PARAM}=`;
+			if (!window.location.hash.startsWith(prefix)) return null;
+			const p = new URLSearchParams(decodeURIComponent(window.location.hash.slice(prefix.length)));
+			if (p.get('st') !== state) return null; // another state's link: ignore it here
+			const d = {};
+			RADIOS.concat(TEXT).forEach((f) => {
+				if (p.has(f)) d[f] = p.get(f).slice(0, 40);
+			});
+			CHECKS.forEach((f) => (d[f] = p.get(f) === '1'));
+			return d;
+		} catch (e) {
+			return null;
+		}
+	};
+	const dropShareParam = () => {
+		try {
+			if (!window.location.hash.startsWith(`#${SHARE_PARAM}=`)) return;
+			window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+		} catch (e) {
+			/* ignore */
+		}
 	};
 
 	const actions = {
@@ -322,6 +392,9 @@ function initPaycheck(root) {
 		copy() {
 			if (render().ok) copyText(summaryText());
 		},
+		share() {
+			if (render().ok) copyText(shareUrl(), t.linkCopied);
+		},
 		clear() {
 			form.reset(); // the markup's own defaults: empty fields, Hourly, 1.5×, Biweekly, Single
 			write(DEFAULTS);
@@ -330,20 +403,25 @@ function initPaycheck(root) {
 			} catch (e) {
 				/* ignore */
 			}
+			dropShareParam();
+			movedNote = '';
 			showRestored(false);
 			render();
-			clearTimeout(liveTimer);
-			liveText = t.cleared;
-			live.textContent = t.cleared;
+			pending = '';
+			say(t.cleared);
 			const first = radio('payType') === 'salary' ? el('salary') : el('rate');
 			if (first) first.focus({ preventScroll: true });
 		},
 	};
 
 	form.addEventListener('submit', (e) => e.preventDefault()); // Enter never reloads the page.
-	const onEdit = () => {
-		render();
+	const onEdit = (e) => {
+		if (e.target === el('hours') || e.target === el('otHours')) movedNote = '';
+		const r = render();
+		// Leaving the hours field (a change event) shows the overtime split in the form.
+		if (e.type === 'change' && applySplit(r)) render();
 		save();
+		if (e.type === 'change') flush();
 	};
 	form.addEventListener('input', onEdit);
 	form.addEventListener('change', onEdit);
@@ -355,15 +433,25 @@ function initPaycheck(root) {
 	// Narrow screens: the mini result bar shows while the form is on screen and the full result
 	// is not, and only with a result (never an empty or stale amount). Where the result sits
 	// beside the form the bar is hidden by CSS.
-	const seen = { form: false, result: false };
-	updateBar = () => bar.classList.toggle('is-shown', !!last && seen.form && !seen.result);
+	// It also hides while the Clear, Copy and Print buttons are on screen, so it never covers them.
+	const seen = { form: false, result: false, actions: false };
+	const actionsBox = q('.tt-pc__actions');
+	updateBar = () => {
+		const on = !!last && seen.form && !seen.result && !seen.actions;
+		bar.classList.toggle('is-shown', on);
+		document.documentElement.classList.toggle('tt-pc-bar-on', on);
+	};
 	if ('IntersectionObserver' in window) {
 		const io = new IntersectionObserver((entries) => {
-			entries.forEach((e) => (seen[e.target === result ? 'result' : 'form'] = e.isIntersecting));
+			entries.forEach((e) => {
+				const key = e.target === result ? 'result' : e.target === actionsBox ? 'actions' : 'form';
+				seen[key] = e.isIntersecting;
+			});
 			updateBar();
 		}, { threshold: [0, 0.2] });
 		io.observe(q('.tt-pc__inputs'));
 		io.observe(result);
+		if (actionsBox) io.observe(actionsBox);
 	}
 	// A focused field is never left under the bar.
 	// Measured a frame later, after the browser's own scroll to the focused field.
@@ -379,21 +467,35 @@ function initPaycheck(root) {
 	form.addEventListener('focusin', clearOfBar);
 
 	try {
-		const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-		if (saved && typeof saved === 'object' && hasEntries(saved)) {
-			write(saved);
-			showRestored(true);
-		}
+		OLD_STORES.forEach((k) => localStorage.removeItem(k));
 	} catch (e) {
 		/* ignore */
+	}
+	// A share link for this state wins over saved entries for this visit (it is saved only
+	// once the visitor edits something); otherwise this state page's own saved entries.
+	const shared = readShared();
+	if (shared && hasEntries(shared)) {
+		write(shared);
+		showRestored('shared');
+	} else {
+		try {
+			const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+			if (saved && typeof saved === 'object' && hasEntries(saved)) {
+				write(saved);
+				showRestored('saved');
+			}
+		} catch (e) {
+			/* ignore */
+		}
 	}
 	const sheet = document.createElement('pre');
 	sheet.className = 'tt-pc__print';
 	sheet.setAttribute('data-print', '');
 	sheet.setAttribute('aria-hidden', 'true');
 	root.append(sheet);
-	render();
+	if (applySplit(render())) render();
 	clearTimeout(liveTimer); // nothing to announce on page load
+	pending = '';
 	liveText = live.textContent;
 }
 

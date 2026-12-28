@@ -77,3 +77,25 @@ function timetools_core_get_post_tool_key( $post = null ) {
 	$key = (string) get_post_meta( $post->ID, '_timetools_tool_key', true );
 	return timetools_core_get_tool( $key ) ? $key : '';
 }
+
+/**
+ * Permalink of the published tool entry that shows a tool, or '' when there is none.
+ *
+ * @param string $key Tool key.
+ * @return string
+ */
+function timetools_core_tool_url( $key ) {
+	$ids = get_posts(
+		array(
+			'post_type'        => 'timetools_tool',
+			'post_status'      => 'publish',
+			'posts_per_page'   => 1,
+			'fields'           => 'ids',
+			'no_found_rows'    => true,
+			'suppress_filters' => false,
+			'meta_key'         => '_timetools_tool_key', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one small, cached lookup.
+			'meta_value'       => $key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		)
+	);
+	return $ids ? (string) get_permalink( $ids[0] ) : '';
+}

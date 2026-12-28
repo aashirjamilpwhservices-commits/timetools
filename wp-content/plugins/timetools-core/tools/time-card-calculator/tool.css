@@ -579,3 +579,44 @@
 		color: var(--tt-print-muted);
 	}
 }
+
+/* Short, wide screens (e.g. 856x473): the first day's clock-in field on the first screen. */
+@media (min-width: 48rem) and (max-height: 37.5rem) {
+	.tt-main:has(.tt-tool--time-card) {
+		padding-top: var(--tt-space-2);
+	}
+	.tt-tool-page:has(.tt-tool--time-card) .tt-page-header {
+		margin-bottom: var(--tt-space-2);
+	}
+	.tt-tool-page:has(.tt-tool--time-card) .tt-page-header__title {
+		margin-bottom: 0;
+		font-size: 1.625rem;
+	}
+	.tt-tool-page:has(.tt-tool--time-card) .tt-page-header__lead {
+		font-size: var(--tt-fs-sm);
+		line-height: var(--tt-lh-snug);
+	}
+	.tt-tool-page:has(.tt-tool--time-card) .tt-badges {
+		margin-top: var(--tt-space-1);
+	}
+	.tt-tool--time-card {
+		margin-top: var(--tt-space-3);
+		padding-top: var(--tt-space-3);
+	}
+	.tt-tool--time-card .tt-tool__title {
+		margin-bottom: var(--tt-space-1);
+		font-size: 1.25rem;
+	}
+	.tt-tool--time-card .tt-tc > .tt-tc-settings .tt-field {
+		margin-bottom: var(--tt-space-2);
+	}
+	.tt-tc-more {
+		margin-bottom: var(--tt-space-2);
+	}
+	.tt-tc-hint {
+		margin-bottom: var(--tt-space-1);
+	}
+	.tt-tc-days > .tt-tc-day:first-of-type {
+		padding-top: var(--tt-space-1);
+	}
+}
