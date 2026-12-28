@@ -6,8 +6,8 @@
 - 2026-12-28: Complete fixes brief: accessibility and result fixes on every tool, regular
   hours over 40 moved to overtime, per-state saved paycheck entries, share links (# part),
   footer lists every tool, trust pages rewritten (privacy awaits the owner's approval),
-  archives noindex, link map, two new guides. On branch `claude/site-fixes-1798441026`;
-  release awaits the owner's yes. Owner items: author biography, AdSense publisher ID,
+  archives noindex, link map, two new guides. Released as theme v1.3.0
+  and plugin v1.5.0 on the owner's yes (owner also approved the privacy text). Owner items: author biography, AdSense publisher ID,
   consent message for analytics, approval of the privacy text.
 - 2026-12-27: Paycheck fixes brief (all three pages): no state menu, empty fields with
   examples, Total deductions and 100% shares, extra withholding and bonus rows, married filing

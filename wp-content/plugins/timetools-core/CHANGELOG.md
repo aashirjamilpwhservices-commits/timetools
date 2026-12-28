@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.5.0] - 2026-12-28
 ### Changed — paycheck calculators
 - Regular hours over 40 are counted as overtime ("Hours over 40 are calculated as overtime
   below."); on leaving the field the form shows the split (for example 40 + 5).

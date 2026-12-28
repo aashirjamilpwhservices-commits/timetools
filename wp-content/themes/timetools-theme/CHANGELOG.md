@@ -4,6 +4,8 @@ All notable changes to this package are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.3.0] - 2026-12-28
 ### Changed
 - The footer lists every published tool (plus "All tools"), not only the popular ones.
 - Search results and cards label tool pages "Tool" instead of "Guide".
