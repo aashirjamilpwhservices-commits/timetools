@@ -57,6 +57,8 @@ add_action(
 						'military_seo_title'  => get_post_meta( (int) get_page_by_path( 'military-time-chart', OBJECT, array( 'page', 'timetools_tool' ) )?->ID, 'rank_math_title', true ),
 					),
 					'fatal_errors'   => file_exists( $log ) ? substr_count( (string) file_get_contents( $log ), 'PHP Fatal error' ) : 0, // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+					// The fatal error lines themselves, so a failing test says what broke.
+					'fatal_log'      => file_exists( $log ) ? implode( "\n", preg_grep( '/PHP Fatal error/', file( $log ) ) ) : '',
 				)
 			);
 		}

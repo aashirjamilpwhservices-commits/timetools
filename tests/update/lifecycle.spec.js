@@ -22,7 +22,7 @@ async function pagesRender({ tool }) {
 	}
 	const home = await (await page.request.get('/')).text();
 	if (tool) expect(home).toContain('timetools-time-card');
-	expect((await state()).fatal_errors).toBe(0);
+	{ const st = await state(); expect(st.fatal_errors, st.fatal_log).toBe(0); }
 }
 
 test.beforeAll(async ({ browser }) => {
@@ -31,7 +31,7 @@ test.beforeAll(async ({ browser }) => {
 	await page.fill('#user_login', 'admin');
 	await page.fill('#user_pass', 'password');
 	await page.click('#wp-submit');
-	await page.waitForURL(/wp-admin/);
+	await page.waitForURL(/wp-admin/, { waitUntil: 'domcontentloaded' });
 	before = await state();
 });
 
