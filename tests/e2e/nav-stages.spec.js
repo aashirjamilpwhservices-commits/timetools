@@ -89,13 +89,12 @@ for (const s of STAGES) {
 		await page.screenshot({ path: shot(`nav-stage-${s.n}-drawer-390.png`) });
 		await page.keyboard.press('Escape');
 
-		// Footer: every tool while there are 1–7; from 8, Popular (max 8) + "All tools".
+		// Footer: every tool at every stage (owner, 2026-12-28); from 8, plus "All tools".
 		const footerTools = page.locator('.tt-footer nav[aria-label="Tools"] a');
 		if (s.n < 8) {
 			await expect(footerTools).toHaveCount(s.n);
 		} else {
-			const count = await footerTools.count();
-			expect(count).toBeLessThanOrEqual(9);
+			await expect(footerTools).toHaveCount(s.n + 1);
 			await expect(footerTools.last()).toHaveText('All tools');
 			await expect(footerTools.last()).toHaveAttribute('href', /\/tools\/$/);
 		}

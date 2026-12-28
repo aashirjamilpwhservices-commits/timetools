@@ -66,10 +66,20 @@
 		min-height: 2.75rem;
 	}
 }
+/* Disabled buttons look disabled in every variant: grey, flat, no hover change. */
 .tt-button:disabled,
-.tt-button[aria-disabled="true"] {
-	opacity: 0.5;
+.tt-button[aria-disabled="true"],
+.tt-button:disabled:hover,
+.tt-button[aria-disabled="true"]:hover {
+	background: var(--tt-surface-sunken);
+	color: var(--tt-text-subtle);
+	border-color: var(--tt-border);
+	box-shadow: none;
 	cursor: not-allowed;
+}
+.tt-button:disabled .tt-icon,
+.tt-button[aria-disabled="true"] .tt-icon {
+	opacity: 0.6;
 }
 
 /* Form field */
@@ -695,6 +705,9 @@
 	line-height: var(--tt-lh-tight);
 	overflow-wrap: anywhere;
 }
+.tt-convert__value:empty {
+	display: none;
+}
 .tt-convert__sub {
 	font-size: var(--tt-fs-sm);
 	color: var(--tt-text-muted);
@@ -1190,4 +1203,37 @@
 }
 .tt-article-footer .tt-byline {
 	margin: 0;
+}
+
+/* Tool notice: one line above a tool, e.g. "Showing your last entries" with a Clear button. */
+.tt-tool-notice {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 var(--tt-space-2);
+	margin: 0 0 var(--tt-space-3);
+	padding: var(--tt-space-1) var(--tt-space-3);
+	border-radius: var(--tt-radius-md);
+	background: var(--tt-info-soft);
+	color: var(--tt-ink);
+	font-size: var(--tt-fs-sm);
+}
+.tt-tool-notice[hidden] {
+	display: none;
+}
+.tt-tool-notice .tt-icon {
+	width: 1.125rem;
+	height: 1.125rem;
+	color: var(--tt-info);
+}
+.tt-tool-notice__action {
+	min-height: var(--tt-control-height);
+	padding: 0 var(--tt-space-1);
+	border: 0;
+	background: none;
+	color: var(--tt-accent);
+	font: inherit;
+	font-weight: var(--tt-fw-semibold);
+	text-decoration: underline;
+	cursor: pointer;
 }

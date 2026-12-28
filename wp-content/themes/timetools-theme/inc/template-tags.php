@@ -113,6 +113,8 @@ function timetools_card( $post = null, $modifier = '', $heading = 'h2' ) {
 	if ( 'post' === $post->post_type ) {
 		$cats    = get_the_category( $post->ID );
 		$eyebrow = $cats ? $cats[0]->name : '';
+	} elseif ( 'timetools_tool' === $post->post_type ) {
+		$eyebrow = __( 'Tool', 'timetools-theme' );
 	} else {
 		$eyebrow = __( 'Guide', 'timetools-theme' );
 	}
@@ -130,7 +132,7 @@ function timetools_card( $post = null, $modifier = '', $heading = 'h2' ) {
 					)
 				);
 			} else {
-				echo timetools_icon( 'page' === $post->post_type ? 'description' : 'article' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
+				echo timetools_icon( 'timetools_tool' === $post->post_type ? 'calculate' : ( 'page' === $post->post_type ? 'description' : 'article' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in helper.
 			}
 			?>
 		</div>

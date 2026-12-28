@@ -3,6 +3,8 @@
  *
  * Reads the form into a card object, runs the pure engine, and writes the results back.
  * Data is saved to localStorage on this device only; nothing is ever sent over the network.
+ * "Copy link" puts the card after the # of the page URL, only when the visitor clicks it;
+ * browsers never send that part to the server (the employee name is left out of links).
  * bin/build-assets.mjs bundles this file with engine.js into calculator.min.js.
  */
 import {
@@ -11,6 +13,7 @@ import {
 } from './engine.js';
 
 const STORAGE_KEY = 'timetools-time-card-v1';
+const SHARE_PARAM = 'card';
 const TIME_FIELDS = ['in', 'out', 'lunchOut', 'lunchIn'];
 
 function sprintf(str, ...args) {
@@ -74,13 +77,44 @@ function sanitizeCard(raw) {
 	return card;
 }
 
+/** { card, from: 'link' | 'saved' | null } — a card from a share link wins over a saved one. */
 function loadCard() {
 	try {
-		const raw = window.localStorage.getItem(STORAGE_KEY);
-		return (raw && sanitizeCard(JSON.parse(raw))) || freshCard();
+		const prefix = `#${SHARE_PARAM}=`;
+		const raw = window.location.hash.startsWith(prefix) ? window.location.hash.slice(prefix.length) : '';
+		const shared = raw && sanitizeCard(JSON.parse(fromBase64Url(raw)));
+		if (shared) return { card: shared, from: 'link' };
 	} catch (e) {
-		return freshCard();
+		// A broken or edited link: ignore it.
 	}
+	try {
+		const raw = window.localStorage.getItem(STORAGE_KEY);
+		const saved = raw && sanitizeCard(JSON.parse(raw));
+		if (saved && JSON.stringify(saved) !== JSON.stringify(freshCard())) return { card: saved, from: 'saved' };
+	} catch (e) {
+		// Storage blocked: start empty.
+	}
+	return { card: freshCard(), from: null };
+}
+
+const toBase64Url = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function fromBase64Url(b64) {
+	const bin = atob(b64.replace(/-/g, '+').replace(/_/g, '/'));
+	return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+
+function dropShareParam() {
+	try {
+		if (!window.location.hash.startsWith(`#${SHARE_PARAM}=`)) return;
+		window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+	} catch (e) {
+		// Old browser: the link stays in the address bar, the card is still cleared.
+	}
+}
+
+function todayIso() {
+	const d = new Date();
+	return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 function debounce(fn, ms) {
@@ -118,11 +152,16 @@ function initTimeCard(root) {
 		if (node) node.textContent = text;
 	};
 
-	let card = loadCard();
+	const loaded = loadCard();
+	let card = loaded.card;
 	let result = null;
+	// A card opened from a share link is not saved over this browser's own card until the
+	// visitor changes something.
+	let holdSave = loaded.from === 'link';
 
 	// An untouched card is not stored at all, so a cleared card leaves nothing behind.
 	const save = debounce(() => {
+		if (holdSave) return;
 		try {
 			const json = JSON.stringify(card);
 			if (json === JSON.stringify(freshCard())) window.localStorage.removeItem(STORAGE_KEY);
@@ -132,23 +171,33 @@ function initTimeCard(root) {
 		}
 	}, 300);
 
-	/** The spoken summary of the totals shown on screen (same numbers, same rounding). */
+	/**
+	 * The spoken summary of what is on screen: the same totals, plus the entries to fix.
+	 * An entry with an error counts as 0:00 on screen, so it is never "no hours entered".
+	 */
 	function summaryText() {
-		if (!result || !result.hasData) return t.noEntries || '';
+		if (!result) return '';
+		const errs = result.errors.length;
+		if (!result.hasData && !errs) return t.noEntries || '';
 		const tot = result.totals;
 		let text = sprintf(t.summary, formatHM(tot.worked), formatDecimal(tot.worked), formatDecimal(tot.regular), formatDecimal(tot.overtime + tot.double));
 		if (result.pay) text += ` ${sprintf(t.summaryPay, formatMoney(result.pay.total, currency, locale))}`;
+		if (errs) text += ` ${sprintf(errs === 1 ? t.summaryFix1 : t.summaryFix, errs)}`;
 		return text;
 	}
-	// Short pause so a screen reader is not interrupted on every keystroke; the text
-	// always ends up equal to the visible totals.
+	// Short pause so a screen reader is not interrupted on every keystroke; the text always
+	// ends up equal to the visible totals. It changes only when the totals change, so a
+	// "Copied" or "CSV downloaded" message is not talked over by the same totals.
 	let lastSummary = '';
 	const announce = debounce(() => {
 		const text = summaryText();
-		if (text === lastSummary && live.textContent === text) return;
+		if (text === lastSummary) return;
 		lastSummary = text;
 		live.textContent = text;
 	}, 600);
+	const say = (text) => {
+		live.textContent = text;
+	};
 
 	/* ---------------------------------------------------------- structure */
 
@@ -357,6 +406,12 @@ function initTimeCard(root) {
 		});
 		out('breaks-hm', formatHM(tot.breaks));
 		out('days', String(tot.daysWorked));
+		const future = q('[data-future-note]');
+		if (future) future.hidden = !(card.startDate && card.startDate > todayIso());
+		// Print, CSV and copy need at least one shift: they look disabled until then (still
+		// focusable, so a click explains what is missing instead of doing nothing).
+		root.querySelectorAll('.tt-tc-actions [data-action="print"], .tt-tc-actions [data-action="csv"], .tt-tc-actions [data-action="copy"], .tt-tc-actions [data-action="share"]')
+			.forEach((b) => b.setAttribute('aria-disabled', result.hasData ? 'false' : 'true'));
 		q('[data-row="double"]').hidden = card.overtimeRule !== 'california' && tot.double === 0;
 		q('[data-result-rule]').textContent = (t.rules || {})[card.overtimeRule] || '';
 
@@ -477,6 +532,10 @@ function initTimeCard(root) {
 			focusFirst(dayNode);
 		},
 		print() {
+			if (!result.hasData) {
+				say(t.nothingToExport);
+				return;
+			}
 			render();
 			document.body.append(sheet);
 			document.documentElement.classList.add('tt-tc-printing');
@@ -487,6 +546,38 @@ function initTimeCard(root) {
 			};
 			window.addEventListener('afterprint', restore);
 			window.print();
+		},
+		share() {
+			if (!result.hasData) {
+				say(t.nothingToExport);
+				return;
+			}
+			// Days with nothing entered are sent as 0 (rebuilt as empty days), to keep links short.
+			const blank = JSON.stringify(emptyDay());
+			const shared = { ...card, employee: '', days: card.days.map((d) => (JSON.stringify(d) === blank ? 0 : d)) };
+			const url = new URL(window.location.href);
+			url.hash = `${SHARE_PARAM}=${toBase64Url(JSON.stringify(shared))}`;
+			const text = url.toString();
+			const done = (ok) => say(ok ? t.linkCopied : t.copyFailed);
+			const fallback = () => {
+				const ta = el('textarea', { class: 'screen-reader-text', readonly: '', 'aria-hidden': 'true' });
+				ta.value = text;
+				document.body.append(ta);
+				ta.select();
+				let ok = false;
+				try {
+					ok = document.execCommand('copy');
+				} catch (e) {
+					ok = false;
+				}
+				ta.remove();
+				done(ok);
+			};
+			if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done(true), fallback);
+			else fallback();
+		},
+		'restored-clear'() {
+			actions['clear-confirm']();
 		},
 		csv() {
 			if (!result.hasData) {
@@ -556,14 +647,25 @@ function initTimeCard(root) {
 				// Nothing saved to remove.
 			}
 			card = freshCard();
+			holdSave = false;
+			dropShareParam();
+			showRestored(null);
 			writeDom();
 			render();
 			q('.tt-tc-more').open = false;
-			lastSummary = t.cleared;
+			lastSummary = summaryText(); // the empty totals are not announced over "cleared"
 			live.textContent = t.cleared;
 			q('#tt-tc-weeks').focus();
 		},
 	};
+
+	// "Showing your last entries" / "Showing a shared time card", with its own Clear button.
+	function showRestored(from) {
+		const n = q('[data-restored]');
+		if (!n) return;
+		n.hidden = !from;
+		if (from) n.querySelector('[data-restored-text]').textContent = from === 'link' ? t.sharedNotice : t.restoredNotice;
+	}
 
 	function closeConfirm(refocus = true) {
 		const box = q('[data-confirm]');
@@ -577,11 +679,13 @@ function initTimeCard(root) {
 
 	form.addEventListener('submit', (e) => e.preventDefault());
 	form.addEventListener('input', (e) => {
+		holdSave = false;
 		if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') return; // handled on change
 		readField(e.target);
 		render();
 	});
 	form.addEventListener('change', (e) => {
+		holdSave = false;
 		const target = e.target;
 		if (target.classList.contains('tt-tc-time__input')) normalizeTime(target);
 		else readField(target);
@@ -620,7 +724,11 @@ function initTimeCard(root) {
 	});
 
 	writeDom();
+	showRestored(loaded.from);
 	render();
+	// The live text matches the visible totals from the start (set once, before any change).
+	lastSummary = summaryText();
+	live.textContent = lastSummary;
 	root.classList.add('is-ready');
 }
 

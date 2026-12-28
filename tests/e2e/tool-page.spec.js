@@ -13,10 +13,10 @@ test('tool pages: intro sentence, badges, tool, More tools row, full date at the
 		const header = page.locator('.tt-page-header');
 		await expect(header.locator('.tt-page-header__lead'), url).toHaveCount(1);
 		const lead = (await header.locator('.tt-page-header__lead').textContent()).trim();
-		// The paycheck pages (fixes brief, 2026-12-27) have two sentences: a state tax fact, then a
-		// labelled example. Their badges sit in one line under the tool heading instead.
+		// One sentence everywhere (the paycheck pages' worked example sits below the tool, 2026-12-28).
+		// The paycheck pages' badges sit in one line under the tool heading instead.
 		const paycheck = PAYCHECK.includes(url);
-		expect(lead.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length, `${url} sentences`).toBe(paycheck ? 2 : 1);
+		expect(lead.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length, `${url} one sentence`).toBe(1);
 		if (paycheck) {
 			await expect(header.locator('.tt-badges'), url).toHaveCount(0);
 			await expect(page.locator('.tt-pc__trust'), url).toHaveText('Free · No sign-up · Entries stay in your browser');
@@ -50,15 +50,16 @@ test('homepage lists the popular tools and all tools; guides keep the byline at 
 	await expect(page.locator('.tt-page-header .tt-byline')).toContainText(/Last updated [A-Z][a-z]+ \d{1,2}, \d{4}/);
 });
 
-test('footer lists every guide, the popular tools and All tools on every page', async ({ page }) => {
+test('footer lists every guide, every tool and All tools on every page', async ({ page }) => {
 	for (const url of ['/', '/about-us/']) {
 		await page.goto(url);
 		const guides = await page.locator('.tt-footer nav[aria-label="Guides"] a').evaluateAll((as) => as.map((a) => new URL(a.href).pathname));
 		for (const p of ['/what-is-a-timesheet/', '/how-to-calculate-overtime-pay/', '/lunch-break-rules/', '/decimal-hours-explained/', '/blog/']) expect(guides, `${url} ${p}`).toContain(p);
-		// 10 tools: Popular (max 8) + "All tools" (docs/navigation.md).
+		for (const p of ['/how-to-read-a-pay-stub/', '/no-tax-on-overtime-explained/']) expect(guides, `${url} ${p}`).toContain(p);
+		// Every published tool (10) + "All tools" (docs/navigation.md).
 		const tools = page.locator('.tt-footer nav[aria-label="Tools"] a');
 		await expect(tools.last(), url).toHaveText('All tools');
-		expect(await tools.count(), url).toBeLessThanOrEqual(9);
+		expect(await tools.count(), url).toBe(11);
 		for (const p of ['/about-us/', '/contact/', '/privacy-policy/', '/terms/']) {
 			await expect(page.locator(`.tt-footer a[href$="${p}"]`).first(), `${url} ${p}`).toBeAttached();
 		}

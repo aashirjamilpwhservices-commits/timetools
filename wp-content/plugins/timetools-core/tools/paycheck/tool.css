@@ -38,26 +38,6 @@
 	color: var(--tt-text-muted);
 	font-size: var(--tt-fs-sm);
 }
-.tt-pc__restored {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0 var(--tt-space-2);
-	margin: 0 0 var(--tt-space-3);
-	padding: var(--tt-space-1) var(--tt-space-3);
-	border-radius: var(--tt-radius-md);
-	background: var(--tt-info-soft);
-	color: var(--tt-ink);
-	font-size: var(--tt-fs-sm);
-}
-.tt-pc__restored[hidden] {
-	display: none;
-}
-.tt-pc__restored .tt-icon {
-	width: 1.125rem;
-	height: 1.125rem;
-	color: var(--tt-info);
-}
 /* A text-style button (Clear in the notice, fields in the error list): 44px tall to tap. */
 .tt-pc__link {
 	min-height: var(--tt-control-height);
@@ -277,9 +257,10 @@
 	align-items: baseline;
 	gap: 0 var(--tt-space-3);
 	padding: var(--tt-space-2) var(--tt-space-4);
-	border: 1px solid var(--tt-accent-200);
+	border: 1px solid var(--tt-border-strong);
+	border-top: 3px solid var(--tt-accent-600);
 	border-radius: var(--tt-radius-md);
-	background: var(--tt-accent-50);
+	background: var(--tt-surface-raised); /* fully opaque: nothing shows through */
 	box-shadow: var(--tt-shadow-lg);
 	color: var(--tt-ink);
 	font-variant-numeric: tabular-nums;
@@ -312,7 +293,10 @@
 		transform: none;
 	}
 }
-/* Focused fields scroll clear of the bar. */
+/* Focused fields scroll clear of the bar (browser focus scrolling honours scroll padding). */
+html.tt-pc-bar-on {
+	scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
 .tt-tool--paycheck .tt-input,
 .tt-tool--paycheck .tt-select {
 	scroll-margin-bottom: 5rem;
@@ -476,7 +460,8 @@
 	padding-inline: var(--tt-space-2);
 	white-space: nowrap;
 }
-.tt-pc__actions .tt-button:first-child {
+.tt-pc__actions .tt-button:first-child,
+.tt-pc__actions .tt-button:last-child {
 	grid-column: 1 / -1;
 }
 .tt-pc__privacy {

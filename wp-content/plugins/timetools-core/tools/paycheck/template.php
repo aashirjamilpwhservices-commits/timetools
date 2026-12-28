@@ -39,7 +39,7 @@ $timetools_pc_wa   = 'WA' === $timetools_pc_state;
 $timetools_pc_caps = $timetools_pc_wa ? __( 'Social Security, Medicare and Paid Leave', 'timetools-core' ) : __( 'Social Security and Medicare', 'timetools-core' );
 
 $timetools_pc_i18n = array(
-	'errors'        => array(
+	'errors'         => array(
 		'rate'            => array(
 			'required' => __( 'Enter your hourly rate, for example 25.', 'timetools-core' ),
 			'invalid'  => __( 'Enter your hourly rate as a number, like 25 or 25.50.', 'timetools-core' ),
@@ -74,14 +74,14 @@ $timetools_pc_i18n = array(
 		),
 		'deductionsTotal' => __( 'Your deductions add up to more than this paycheck. Lower one of them.', 'timetools-core' ),
 	),
-	'empty'         => __( 'Enter your pay to see your take-home pay.', 'timetools-core' ),
-	'fixErrors'     => __( 'Fix this to see your take-home pay:', 'timetools-core' ),
-	'fixDeductions' => __( 'Your deductions add up to more than this paycheck.', 'timetools-core' ),
-	'required'      => array(
+	'empty'          => __( 'Enter your pay to see your take-home pay.', 'timetools-core' ),
+	'fixErrors'      => __( 'Fix this to see your take-home pay:', 'timetools-core' ),
+	'fixDeductions'  => __( 'Your deductions add up to more than this paycheck.', 'timetools-core' ),
+	'required'       => array(
 		'hourly' => __( 'Only your pay and hours are required. Everything else is optional.', 'timetools-core' ),
 		'salary' => __( 'Only your salary is required. Everything else is optional.', 'timetools-core' ),
 	),
-	'fieldNames'    => array(
+	'fieldNames'     => array(
 		'rate'         => __( 'Hourly rate', 'timetools-core' ),
 		'hours'        => __( 'Regular hours per week', 'timetools-core' ),
 		'otHours'      => __( 'Overtime hours per week', 'timetools-core' ),
@@ -97,7 +97,7 @@ $timetools_pc_i18n = array(
 		'bonus'        => __( 'Bonus', 'timetools-core' ),
 		'ytd'          => __( 'Year-to-date gross pay', 'timetools-core' ),
 	),
-	'lines'         => array(
+	'lines'          => array(
 		'regular'          => __( 'Regular pay', 'timetools-core' ),
 		'bonus'            => __( 'Bonus', 'timetools-core' ),
 		'gross'            => __( 'Gross pay', 'timetools-core' ),
@@ -118,48 +118,54 @@ $timetools_pc_i18n = array(
 		'net'              => __( 'Take-home pay', 'timetools-core' ),
 	),
 	/* translators: %s: state name. */
-	'noStateTax'    => __( '%s has no state income tax on wages.', 'timetools-core' ),
-	'exemptNote'    => __( 'Approved exemption: no WA Cares premium.', 'timetools-core' ),
-	'employerPay'   => __( 'Your employer pays this premium for you.', 'timetools-core' ),
-	'capNote'       => __( 'Stops once your wages for the year reach $184,500.', 'timetools-core' ),
+	'noStateTax'     => __( '%s has no state income tax on wages.', 'timetools-core' ),
+	'exemptNote'     => __( 'Approved exemption: no WA Cares premium.', 'timetools-core' ),
+	'employerPay'    => __( 'Your employer pays this premium for you.', 'timetools-core' ),
+	'capNote'        => __( 'Stops once your wages for the year reach $184,500.', 'timetools-core' ),
 	/* translators: 1: number of paychecks, 2: one paycheck, 3: their total. */
-	'roundNote'     => __( 'Yearly figures use %1$s paychecks of %2$s (%3$s), rounded to the cent.', 'timetools-core' ),
+	'roundNote'      => __( '%1$s paychecks of %2$s add up to %3$s because each paycheck is rounded to the cent; the yearly deductions and take-home pay use that total.', 'timetools-core' ),
+	'ssSpread'       => __( 'Spread evenly across the year. Enter year-to-date pay for an accurate single paycheck.', 'timetools-core' ),
+	/* translators: %s: hours moved, e.g. 5. */
+	'movedNote'      => __( 'Moved %s hours over 40 to Overtime hours.', 'timetools-core' ),
+	'restoredNotice' => __( 'Showing your last entries', 'timetools-core' ),
+	'sharedNotice'   => __( 'Showing values from a shared link', 'timetools-core' ),
+	'linkCopied'     => __( 'Link copied. It holds the values you entered; anyone with it can see them.', 'timetools-core' ),
 	/* translators: %s: the capped items in this state, e.g. "Social Security and Medicare". */
-	'annualized'    => sprintf( __( 'Annualized estimate: every paycheck this year is assumed to match this one. Add your year-to-date pay under Optional details for an exact %s figure on a high paycheck.', 'timetools-core' ), $timetools_pc_caps ),
+	'annualized'     => sprintf( __( 'Annualized estimate: every paycheck this year is assumed to match this one. Add your year-to-date pay under Optional details for an exact %s figure on a high paycheck.', 'timetools-core' ), $timetools_pc_caps ),
 	/* translators: %s: the capped items in this state. */
-	'ytdNote'       => sprintf( __( 'This paycheck uses your year-to-date pay for the %s caps. The yearly column assumes every other paycheck this year matches this one.', 'timetools-core' ), $timetools_pc_caps ),
-	'bonusNote'     => __( 'The yearly column counts the bonus once.', 'timetools-core' ),
-	'ssCapWarn'     => __( 'Enter year-to-date pay for an accurate single paycheck; without it the yearly Social Security cap is spread evenly across the year.', 'timetools-core' ),
-	'freq'          => array(
+	'ytdNote'        => sprintf( __( 'This paycheck uses your year-to-date pay for the %s caps. The yearly column assumes every other paycheck this year matches this one.', 'timetools-core' ), $timetools_pc_caps ),
+	'bonusNote'      => __( 'The yearly column counts the bonus once.', 'timetools-core' ),
+	'ssCapWarn'      => __( 'Enter year-to-date pay for an accurate single paycheck; without it the yearly Social Security cap is spread evenly across the year.', 'timetools-core' ),
+	'freq'           => array(
 		'weekly'      => __( 'weekly', 'timetools-core' ),
 		'biweekly'    => __( 'biweekly', 'timetools-core' ),
 		'semimonthly' => __( 'semimonthly', 'timetools-core' ),
 		'monthly'     => __( 'monthly', 'timetools-core' ),
 	),
-	'status'        => array(
+	'status'         => array(
 		'single' => __( 'Single', 'timetools-core' ),
 		'mfj'    => __( 'Married filing jointly', 'timetools-core' ),
 		'mfs'    => __( 'Married filing separately', 'timetools-core' ),
 		'hoh'    => __( 'Head of household', 'timetools-core' ),
 	),
-	'summaryTitle'  => __( 'Paycheck estimate (2026)', 'timetools-core' ),
-	'perYear'       => __( 'Per year', 'timetools-core' ),
-	'shares'        => array(
+	'summaryTitle'   => __( 'Paycheck estimate (2026)', 'timetools-core' ),
+	'perYear'        => __( 'Per year', 'timetools-core' ),
+	'shares'         => array(
 		'taxes'      => __( 'Federal + FICA', 'timetools-core' ),
 		'premiums'   => __( 'WA premiums', 'timetools-core' ),
 		'deductions' => __( 'Your deductions', 'timetools-core' ),
 		'keep'       => __( 'You keep', 'timetools-core' ),
 	),
 	/* translators: 1: hourly rate, 2: hours, 3: overtime hours, 4: multiplier. */
-	'hourlyLine'    => __( '%1$s an hour, %2$s regular hours a week, %3$s overtime hours at %4$s×', 'timetools-core' ),
+	'hourlyLine'     => __( '%1$s an hour, %2$s regular hours a week, %3$s overtime hours at %4$s×', 'timetools-core' ),
 	/* translators: %s: salary. */
-	'salaryLine'    => __( '%s a year', 'timetools-core' ),
-	'copied'        => __( 'Summary copied.', 'timetools-core' ),
-	'copyFailed'    => __( 'Copying did not work in this browser. Select the text and copy it by hand.', 'timetools-core' ),
-	'cleared'       => __( 'Cleared. Enter your pay to see your take-home pay.', 'timetools-core' ),
+	'salaryLine'     => __( '%s a year', 'timetools-core' ),
+	'copied'         => __( 'Summary copied.', 'timetools-core' ),
+	'copyFailed'     => __( 'Copying did not work in this browser. Select the text and copy it by hand.', 'timetools-core' ),
+	'cleared'        => __( 'Cleared. Enter your pay to see your take-home pay.', 'timetools-core' ),
 	/* translators: 1: state name, 2: take-home per paycheck, 3: gross per paycheck, 4: pay frequency. */
-	'live'          => __( '%1$s: take-home pay %2$s per paycheck from %3$s gross, paid %4$s.', 'timetools-core' ),
-	'disclaimer'    => __( 'Estimate for education only, not tax or legal advice. Your actual withholding depends on your employer\'s payroll, your year-to-date pay, your W-4 and elections, and current federal and state law.', 'timetools-core' ),
+	'live'           => __( '%1$s: take-home pay %2$s per paycheck from %3$s gross, paid %4$s.', 'timetools-core' ),
+	'disclaimer'     => __( 'Estimate for education only, not tax or legal advice. Your actual withholding depends on your employer\'s payroll, your year-to-date pay, your W-4 and elections, and current federal and state law.', 'timetools-core' ),
 );
 
 /**
@@ -225,7 +231,7 @@ $timetools_pc_checkbox = static function ( $id, $name, $label, $help ) {
 	<form class="tt-pc" novalidate>
 		<div class="tt-pc__inputs">
 			<p class="tt-pc__required" data-required><?php echo esc_html( $timetools_pc_i18n['required']['hourly'] ); ?></p>
-			<p class="tt-pc__restored" data-restored hidden><?php timetools_core_pc_icon( 'history' ); ?><span><?php esc_html_e( 'Showing your last entries', 'timetools-core' ); ?></span> <button type="button" class="tt-pc__link" data-action="clear"><?php esc_html_e( 'Clear', 'timetools-core' ); ?></button></p>
+			<p class="tt-tool-notice tt-pc__restored" data-restored hidden><?php timetools_core_pc_icon( 'history' ); ?><span><?php esc_html_e( 'Showing your last entries', 'timetools-core' ); ?></span> <button type="button" class="tt-tool-notice__action" data-action="clear"><?php esc_html_e( 'Clear', 'timetools-core' ); ?></button></p>
 
 			<div class="tt-pc__grid">
 				<fieldset class="tt-field tt-pc__choice">
@@ -266,7 +272,7 @@ $timetools_pc_checkbox = static function ( $id, $name, $label, $help ) {
 						'ph'    => __( 'e.g. 40', 'timetools-core' ),
 						'help'  => __( 'Put hours over 40 in Overtime hours below.', 'timetools-core' ),
 						'req'   => true,
-						'warn'  => __( 'Hours over 40 usually earn overtime — move them to Overtime hours.', 'timetools-core' ),
+						'warn'  => __( 'Hours over 40 are calculated as overtime below.', 'timetools-core' ),
 						'max'   => 6,
 					)
 				);
@@ -297,8 +303,10 @@ $timetools_pc_checkbox = static function ( $id, $name, $label, $help ) {
 					$timetools_pc_field(
 						'otMultCustom',
 						array(
-							'label' => __( 'Your overtime multiplier (× your hourly rate)', 'timetools-core' ),
+							'label' => __( 'Overtime multiplier (× your hourly rate)', 'timetools-core' ),
 							'ph'    => __( 'e.g. 1.25', 'timetools-core' ),
+							'help'  => __( 'A number above zero, e.g. 1.25.', 'timetools-core' ),
+							'req'   => true,
 							'max'   => 5,
 						)
 					);
@@ -344,7 +352,7 @@ $timetools_pc_checkbox = static function ( $id, $name, $label, $help ) {
 			<?php endif; ?>
 
 			<details class="tt-pc__more" data-more>
-				<summary class="tt-pc__more-summary"><span class="tt-pc__more-title"><?php esc_html_e( 'Optional details', 'timetools-core' ); ?></span> <span class="tt-pc__more-hint"><?php esc_html_e( 'Open this if your pay stub shows 401(k), health, or extra withholding.', 'timetools-core' ); ?></span><?php timetools_core_pc_icon( 'keyboard_arrow_down' ); ?></summary>
+				<summary class="tt-pc__more-summary"><span class="tt-pc__more-title"><?php esc_html_e( 'Optional details', 'timetools-core' ); ?></span> <span class="tt-pc__more-hint"><?php esc_html_e( 'Open this if your pay stub shows 401(k), health, bonus, or extra withholding.', 'timetools-core' ); ?></span><?php timetools_core_pc_icon( 'keyboard_arrow_down' ); ?></summary>
 				<div class="tt-pc__more-body">
 					<fieldset class="tt-pc__group">
 						<legend class="tt-pc__more-group"><?php esc_html_e( 'From your W-4 (yearly amounts)', 'timetools-core' ); ?></legend>
@@ -515,6 +523,7 @@ $timetools_pc_checkbox = static function ( $id, $name, $label, $help ) {
 			<div class="tt-pc__actions">
 				<button type="button" class="tt-button tt-button--primary" data-action="print" disabled><?php timetools_core_pc_icon( 'print' ); ?><?php esc_html_e( 'Print or save as PDF', 'timetools-core' ); ?></button>
 				<button type="button" class="tt-button tt-button--secondary" data-action="copy" disabled><?php timetools_core_pc_icon( 'content_copy' ); ?><?php esc_html_e( 'Copy summary', 'timetools-core' ); ?></button>
+				<button type="button" class="tt-button tt-button--secondary" data-action="share" disabled><?php timetools_core_pc_icon( 'link' ); ?><?php esc_html_e( 'Copy link', 'timetools-core' ); ?></button>
 				<button type="button" class="tt-button tt-button--ghost" data-action="clear"><?php esc_html_e( 'Clear', 'timetools-core' ); ?></button>
 			</div>
 			<p class="tt-pc__privacy"><?php timetools_core_pc_icon( 'lock' ); ?><span><?php esc_html_e( 'What you type stays in this browser. It is never sent to a server.', 'timetools-core' ); ?></span></p>

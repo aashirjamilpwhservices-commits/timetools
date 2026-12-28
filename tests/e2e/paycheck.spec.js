@@ -137,19 +137,25 @@ test('4/A5. Washington: salary above $184,500, with and without year-to-date pay
 	await expect(line(page, 'WA Cares')).toContainText('$55.77');
 });
 
-test('A3. hours over 40: visible warning, no cap', async ({ page }) => {
-	await open(page, PAGES.TX);
+test('A3/A5. regular hours over 40 move into overtime', async ({ page }) => {
+	await open(page, PAGES.FL);
 	await expect(page.locator('label[for="tt-pc-hours"]')).toContainText('Regular hours per week (up to 40)');
-	await expect(page.locator('#tt-pc-hours-help')).toContainText('Put hours over 40 in Overtime hours below.');
 	await page.fill('#tt-pc-rate', '25');
 	await page.fill('#tt-pc-hours', '45');
 	const warn = page.locator('#tt-pc-hours-warn');
 	await expect(warn).toBeVisible();
-	await expect(warn).toHaveText('Hours over 40 usually earn overtime — move them to Overtime hours.');
+	await expect(warn).toHaveText('Hours over 40 are calculated as overtime below.');
 	await expect(warn).toHaveAttribute('aria-live', 'polite');
-	await expect(page.locator('#tt-pc-hours')).toHaveValue('45');
-	await expect(line(page, 'Gross pay')).toContainText('$2,250.00');
-	await page.fill('#tt-pc-hours', '40');
+	// The result already treats the 5 extra hours as overtime: same as 40 + 5.
+	await expect(line(page, 'Gross pay')).toContainText('$2,375.00');
+	await expect(net(page)).toHaveText('$1,992.16');
+	// On leaving the field the form shows the split it used.
+	await page.locator('#tt-pc-hours').blur();
+	await expect(page.locator('#tt-pc-hours')).toHaveValue('40');
+	await expect(page.locator('#tt-pc-othours')).toHaveValue('5');
+	await expect(warn).toHaveText('Moved 5 hours over 40 to Overtime hours.');
+	await expect(net(page)).toHaveText('$1,992.16');
+	await page.fill('#tt-pc-hours', '38');
 	await expect(warn).toBeHidden();
 });
 
@@ -356,6 +362,8 @@ test('9/E1/E5/E6. titles, unique meta, FAQ accordion, links, schema, axe', async
 		for (const other of Object.values(PAGES).filter((p) => p !== path)) await expect(page.locator(`.tt-prose a[href$="${other}"]`).first()).toBeAttached();
 		if (code !== 'WA') expect((await page.locator('.tt-prose .tt-callout').allTextContents()).join(' ')).not.toContain('Paid Leave');
 		await example(page);
+		// Let the buttons finish fading from disabled to enabled before checking contrast.
+		await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
 		const results = await new AxeBuilder({ page }).include('[data-tt-paycheck]').analyze();
 		expect(results.violations.map((v) => v.id), code).toEqual([]);
 	}

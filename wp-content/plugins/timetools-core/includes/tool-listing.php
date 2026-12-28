@@ -890,3 +890,59 @@ function timetools_core_archive_text() {
 		'intro' => '' !== $intro ? $intro : __( 'Free calculators, converters and printable templates for work hours, time cards, shifts and pay time. Made for US hourly workers, freelancers and small employers. Everything runs in your browser.', 'timetools-core' ),
 	);
 }
+
+/**
+ * [timetools_tool_list]: every published tool as a linked list with its short description,
+ * so pages such as About never state a tool count that goes out of date.
+ *
+ * @return string
+ */
+function timetools_core_tool_list_shortcode() {
+	$tools = timetools_core_tools();
+	if ( ! $tools ) {
+		return '';
+	}
+	$items = '';
+	foreach ( $tools as $tool ) {
+		$items .= sprintf(
+			'<li><a href="%1$s">%2$s</a>%3$s</li>',
+			esc_url( $tool['url'] ),
+			esc_html( $tool['title'] ),
+			'' !== $tool['description'] ? ': ' . esc_html( $tool['description'] ) : ''
+		);
+	}
+	return '<ul class="tt-tool-list">' . $items . '</ul>';
+}
+add_shortcode( 'timetools_tool_list', 'timetools_core_tool_list_shortcode' );
+
+/**
+ * [timetools_authors]: the people who write the published guides and tool pages, with the
+ * name and biography set in their WordPress profile (Users → Profile). Nothing is made up:
+ * a user with no biography is shown by name only. No links (author archives are noindex).
+ *
+ * @return string
+ */
+function timetools_core_authors_shortcode() {
+	$users   = get_users(
+		array(
+			'has_published_posts' => array( 'post', 'timetools_tool' ),
+			'fields'              => 'ID',
+		)
+	);
+	$authors = array();
+	foreach ( $users as $author ) {
+		$authors[ (int) $author ] = (int) count_user_posts( (int) $author, array( 'post', 'timetools_tool' ), true );
+	}
+	arsort( $authors );
+	$out = '';
+	foreach ( array_keys( $authors ) as $author ) {
+		$name = get_the_author_meta( 'display_name', $author );
+		if ( '' === trim( (string) $name ) ) {
+			continue;
+		}
+		$bio  = trim( (string) get_the_author_meta( 'description', $author ) );
+		$out .= '<p class="tt-author-card"><strong>' . esc_html( $name ) . '</strong>' . ( '' !== $bio ? ' — ' . esc_html( $bio ) : '' ) . '</p>';
+	}
+	return $out;
+}
+add_shortcode( 'timetools_authors', 'timetools_core_authors_shortcode' );

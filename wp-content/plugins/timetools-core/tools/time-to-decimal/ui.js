@@ -22,13 +22,13 @@ function initDecimal(root) {
 
 	const toDec = () => {
 		const r = parseHoursMinutes(hm.value);
-		if (!r) return show(to, '—');
+		if (!r) return show(to, '', t.emptyHM);
 		if (r.error) return show(to, '', '', t.invalidHM);
 		show(to, toDecimal(r.minutes, Number(places.value)), fill(t.mins, String(r.minutes)));
 	};
 	const fromDec = () => {
 		const r = parseDecimalHours(dec.value);
-		if (!r) return show(from, '—');
+		if (!r) return show(from, '', t.emptyDec);
 		if (r.error) return show(from, '', '', t.invalidDec);
 		show(from, toHM(r.minutes), fill(t.hm, String(Math.floor(r.minutes / 60)), String(r.minutes % 60)));
 	};

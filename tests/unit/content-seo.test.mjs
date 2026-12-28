@@ -24,13 +24,15 @@ const phase1 = new Set(['/', '/military-time-chart/', '/what-is-a-timesheet/', '
 // The state paycheck briefs (2026-12-26) ask for 12–15 FAQs per page; the fixes brief
 // (2026-12-27) sets their titles word for word ("<State> Paycheck Calculator 2026: Take-Home Pay").
 const OWNER_SET = {
-	'no-tax-on-overtime-calculator': { titleMax: 61, faqMax: 10 },
+	'no-tax-on-overtime-calculator': { titleMax: 61, faqMax: 12 },
 	'texas-paycheck-calculator': { faqMin: 12, faqMax: 15 },
 	'florida-paycheck-calculator': { faqMin: 12, faqMax: 15 },
 	'washington-paycheck-calculator': { titleMax: 63, faqMin: 12, faqMax: 15 },
 };
 // Official state sources the state paycheck pages cite (government domains only).
 const STATE_GOV = /(^|\.)texas\.gov$|(^|\.)capitol\.texas\.gov$|(^|\.)flsenate\.gov$|(^|\.)floridajobs\.org$|(^|\.)floridarevenue\.com$|(^|\.)wa\.gov$|(^|\.)seattle\.gov$/;
+
+const PRIVACY_HOSTS = /(^|\.)google\.com$|(^|\.)microsoft\.com$|^optout\.aboutads\.info$/;
 
 for (const e of entries) {
 	const own = OWNER_SET[e.slug] || {};
@@ -81,6 +83,8 @@ for (const e of entries) {
 		for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
 			const host = new URL(m[1]).hostname;
 			if (STATE_GOV.test(host)) continue;
+			// The privacy policy must link to the analytics and ad services' own privacy and opt-out pages.
+			if (e.slug === 'privacy-policy' && PRIVACY_HOSTS.test(host)) continue;
 			assert.match(host, /(^|\.)dol\.gov$|(^|\.)irs\.gov$|(^|\.)ssa\.gov$|(^|\.)ca\.gov$|(^|\.)ecfr\.gov$|(^|\.)govinfo\.gov$|(^|\.)uscode\.house\.gov$/, `official sources only: ${m[1]}`);
 		}
 	});

@@ -139,11 +139,8 @@ function timetools_footer_tools() {
 	if ( ! $nav['tools'] ) {
 		return;
 	}
-	if ( 'link' === $nav['stage']['mode'] ) {
-		$tools = timetools_core_popular_tools( timetools_core_nav_config()['footer_popular_max'] );
-	} else {
-		$tools = $nav['tools'];
-	}
+	// Every published tool, always (owner, 2026-12-28): the footer is a crawlable link to each one.
+	$tools = $nav['tools'];
 	echo '<nav aria-label="' . esc_attr__( 'Tools', 'timetools-theme' ) . '">';
 	echo '<p class="tt-footer__title">' . esc_html__( 'Tools', 'timetools-theme' ) . '</p>';
 	echo '<ul class="tt-footer__list">';

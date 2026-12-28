@@ -154,6 +154,13 @@ export function parseInput(input) {
 			v.otMult = Number.isFinite(mult) && mult > 0 && mult <= OT_MULT_MAX ? mult : 1.5;
 		}
 		if (!errors.hours && !errors.otHours && v.hours + v.otHours > 168) errors.otHours = 'week';
+		// Regular hours over 40 are never paid at straight time: the excess counts as overtime
+		// at the chosen rate (FLSA workweek rule), and the result says how many hours moved.
+		if (!errors.hours && !errors.otHours && v.hours > 40) {
+			v.movedToOvertime = Math.round((v.hours - 40) * 100) / 100;
+			v.otHours = Math.round(((v.otHours || 0) + v.movedToOvertime) * 100) / 100;
+			v.hours = 40;
+		}
 		if (!errors.rate && v.rate === 0) errors.rate = 'zero';
 	} else {
 		take('salary', parseMoney(input.salary, LIMITS.salary), true);
@@ -300,6 +307,8 @@ export function calculate(input) {
 		payType: v.payType,
 		annualised: !hasYtd,
 		values: v,
+		// Regular hours over 40 that were counted as overtime instead (0 if none).
+		movedToOvertime: v.movedToOvertime || 0,
 		regular: { perCheck: regular, perYear: regular * periods },
 		bonus,
 		gross: { perCheck: gross, perYear: annualGross },

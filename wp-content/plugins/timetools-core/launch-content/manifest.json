@@ -30,11 +30,11 @@
 			"type": "timetools_tool",
 			"slug": "military-time-chart",
 			"file": "military-time-chart.html",
-			"title": "Military Time Chart",
-			"excerpt": "Convert any time between 24-hour military time and standard AM/PM time, or look it up in the full chart below.",
+			"title": "Military Time Chart and Converter",
+			"excerpt": "Convert military time to standard AM/PM time and back in the converter, or look up any hour from 0000 to 2359 in the chart below.",
 			"seo": {
 				"focus": "military time chart",
-				"title": "Military Time Chart 0000–2359 + Free Converter",
+				"title": "Military Time Chart & Converter 0000–2359",
 				"description": "Military time chart for every hour from 0000 to 2359, with standard time, how each time is said, a free converter, and easy rules to convert by hand."
 			},
 			"schema": "software",
@@ -145,7 +145,7 @@
 			"slug": "no-tax-on-overtime-calculator",
 			"file": "no-tax-on-overtime-calculator.html",
 			"title": "No Tax on Overtime Calculator",
-			"excerpt": "Estimate your federal overtime deduction for 2025 to 2028, the tax it saves and the overtime you keep, using the official IRS rules.",
+			"excerpt": "No tax on overtime is a federal deduction of up to $12,500 a year ($25,000 joint) for the premium part of overtime pay in 2025 to 2028, and from 2026 the amount is on your W-2 in box 12, code TT.",
 			"seo": {
 				"focus": "no tax on overtime calculator",
 				"title": "No Tax on Overtime Calculator 2026 – Free & Easy",
@@ -167,7 +167,7 @@
 			"slug": "texas-paycheck-calculator",
 			"file": "texas-paycheck-calculator.html",
 			"title": "Texas Paycheck Calculator 2026",
-			"excerpt": "Texas has no state income tax, so only federal taxes come out of your pay. Example: $25 an hour, 40 hours a week, biweekly, single takes home $1,690.85 per paycheck.",
+			"excerpt": "Texas has no state income tax, so only federal income tax, Social Security and Medicare come out of your paycheck.",
 			"seo": {
 				"focus": "texas paycheck calculator",
 				"title": "Texas Paycheck Calculator 2026: Take-Home Pay",
@@ -189,7 +189,7 @@
 			"slug": "florida-paycheck-calculator",
 			"file": "florida-paycheck-calculator.html",
 			"title": "Florida Paycheck Calculator 2026",
-			"excerpt": "Florida has no state income tax on wages, so only federal taxes are withheld. Example: $25 an hour, 40 hours a week, biweekly, single takes home $1,690.85 per paycheck.",
+			"excerpt": "Florida's constitution rules out a state income tax on wages, so only federal income tax, Social Security and Medicare are withheld.",
 			"seo": {
 				"focus": "florida paycheck calculator",
 				"title": "Florida Paycheck Calculator 2026: Take-Home Pay",
@@ -211,7 +211,7 @@
 			"slug": "washington-paycheck-calculator",
 			"file": "washington-paycheck-calculator.html",
 			"title": "Washington Paycheck Calculator 2026",
-			"excerpt": "Washington has no income tax, but WA Cares and Paid Leave are withheld too. Example: $25 an hour, 40 hours a week, biweekly, single takes home $1,663.11 per paycheck.",
+			"excerpt": "Washington has no income tax on wages, but WA Cares and Paid Leave premiums come out along with federal taxes.",
 			"seo": {
 				"focus": "washington paycheck calculator",
 				"title": "Washington Paycheck Calculator 2026: Take-Home Pay",
@@ -296,6 +296,42 @@
 			]
 		},
 		{
+			"type": "post",
+			"slug": "how-to-read-a-pay-stub",
+			"file": "how-to-read-a-pay-stub.html",
+			"title": "How to Read a Pay Stub: Every Line Explained",
+			"category": "overtime-pay-rules",
+			"excerpt": "What each part of a pay stub means: hours and gross pay, federal taxes, pre-tax and after-tax deductions, net pay and the year-to-date column, with 2026 figures.",
+			"seo": {
+				"focus": "how to read a pay stub",
+				"title": "How to Read a Pay Stub: Every Line Explained",
+				"description": "How to read a pay stub line by line: hours and gross pay, federal taxes, 401(k) and health deductions, net pay and YTD totals, with the 2026 federal figures."
+			},
+			"tags": [
+				"pay",
+				"overtime"
+			],
+			"image": "pay-stub"
+		},
+		{
+			"type": "post",
+			"slug": "no-tax-on-overtime-explained",
+			"file": "no-tax-on-overtime-explained.html",
+			"title": "No Tax on Overtime Explained: Who Qualifies and How to Claim",
+			"category": "overtime-pay-rules",
+			"excerpt": "The federal overtime deduction for 2025 to 2028: premium pay only, the $12,500 and $25,000 limits, the income phase-out, W-2 box 12 code TT, Form W-2c and Schedule 1-A.",
+			"seo": {
+				"focus": "no tax on overtime explained",
+				"title": "No Tax on Overtime Explained: 2025–2028 Rules",
+				"description": "No tax on overtime explained: the premium-only rule, $12,500 and $25,000 limits, income phase-out, W-2 box 12 code TT, Form W-2c and Schedule 1-A filing."
+			},
+			"tags": [
+				"overtime",
+				"pay"
+			],
+			"image": "no-tax-explained"
+		},
+		{
 			"type": "page",
 			"slug": "about-us",
 			"file": "about-us.html",
@@ -326,8 +362,8 @@
 			"title": "Privacy Policy",
 			"seo": {
 				"focus": "privacy policy",
-				"title": "Privacy Policy: Free Tools With 0 Trackers",
-				"description": "Privacy policy: calculator entries stay in your browser and are never sent to our server. No trackers or ad cookies. How contact messages are handled."
+				"title": "Privacy Policy: Entries Stay in Your Browser",
+				"description": "Privacy policy: calculator entries stay in your browser and never reach our server. Which analytics the site uses, saved entries and contact messages."
 			},
 			"schema": "none"
 		},
@@ -338,8 +374,8 @@
 			"title": "Terms of Use",
 			"seo": {
 				"focus": "terms",
-				"title": "Terms of Use: Free Estimates, Not Legal Advice",
-				"description": "Terms of use for the time card calculator and guides: results are estimates, not payroll or legal advice. Verify your pay with your employer and state."
+				"title": "Terms of Use: Estimates Only, Not Tax Advice",
+				"description": "Terms of use for every calculator and guide: results are estimates, not payroll, tax or legal advice. Verify with your employer, the IRS and your state."
 			},
 			"schema": "none"
 		}
@@ -389,6 +425,16 @@
 			"alt": "Washington paycheck calculator example: $2,000.00 gross, $309.15 federal taxes, $11.60 WA Cares, $16.14 WA Paid Leave, $1,663.11 take-home",
 			"title": "Washington paycheck example for 2026",
 			"caption": "A $25-an-hour Washington paycheck with WA Cares and Paid Leave, paid every two weeks, filing single."
+		},
+		"pay-stub": {
+			"alt": "How to read a pay stub: earnings of $2,000.00, federal income tax, Social Security and Medicare taken out, net pay $1,690.85",
+			"title": "Reading a pay stub",
+			"caption": "Gross pay minus taxes and deductions is your net pay."
+		},
+		"no-tax-explained": {
+			"alt": "No tax on overtime explained: of $300.00 overtime pay, only the $100.00 premium part is deductible, reported in W-2 box 12 code TT",
+			"title": "The premium part of overtime",
+			"caption": "Only the premium part of required overtime pay counts."
 		}
 	},
 	"categories": {

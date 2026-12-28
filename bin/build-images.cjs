@@ -59,6 +59,19 @@ const graphics = {
 		<div class="row"><span class="muted">Regular part (taxed as usual)</span><b>$25.00</b></div>
 		<div class="row"><span>Premium half (deductible)</span><b style="color:#0f766e">$12.50</b></div>
 		<div class="total"><span>Limit 2025–2028</span><span>$12,500 · $25,000 joint</span></div></div>`,
+	'pay-stub': `<div class="card" style="width:900px">
+		<p class="eyebrow">Reading a pay stub: $25/hour, 40 hours, every two weeks</p>
+		<div class="row"><span class="muted">Earnings: 80.00 h × $25.00</span><b>$2,000.00</b></div>
+		<div class="row"><span class="muted">Federal income tax</span><b>−$156.15</b></div>
+		<div class="row"><span class="muted">Social Security 6.2%</span><b>−$124.00</b></div>
+		<div class="row"><span class="muted">Medicare 1.45%</span><b>−$29.00</b></div>
+		<div class="total"><span>Net pay</span><span>$1,690.85</span></div></div>`,
+	'no-tax-explained': `<div class="card" style="width:960px">
+		<p class="eyebrow">No tax on overtime: 10 hours at 1.5 × $20.00</p>
+		<div class="row"><span class="muted">Overtime pay</span><b>$300.00</b></div>
+		<div class="row"><span class="muted">Straight-time part (ordinary wages)</span><b>$200.00</b></div>
+		<div class="row"><span>Premium part (deductible)</span><b style="color:#0f766e">$100.00</b></div>
+		<div class="total"><span>From 2026</span><span>W-2 box 12, code TT</span></div></div>`,
 	'paycheck-texas': `<div class="card" style="width:900px">
 		<p class="eyebrow">Texas paycheck: $25/hour, 40 hours, every two weeks</p>
 		<div class="row"><span class="muted">Gross pay</span><b>$2,000.00</b></div>

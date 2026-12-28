@@ -1,4 +1,9 @@
 /* Printable timesheet template: a paper-like preview on screen, the sheet alone on paper. */
+.tt-ts-howto {
+	margin: 0 0 var(--tt-space-4);
+	color: var(--tt-text-muted);
+	font-size: var(--tt-fs-sm);
+}
 .tt-ts-controls {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
@@ -111,7 +116,8 @@
 		padding: 0;
 	}
 	.tt-tool--template .tt-tool__title,
-	.tt-ts-controls {
+	.tt-ts-controls,
+	.tt-ts-howto {
 		display: none !important;
 	}
 	.tt-ts-preview {

@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+### Changed
+- The footer lists every published tool (plus "All tools"), not only the popular ones.
+- Search results and cards label tool pages "Tool" instead of "Guide".
+- Disabled buttons look disabled (muted colours, no shadow, not-allowed cursor).
+### Added
+- `.tt-tool-notice`: the shared notice for restored or shared entries, with a 44px action
+  button, in light and dark mode.
+
 ## [1.2.1] - 2026-12-26
 ### Fixed
 - "Check again" on Dashboard → Updates now offers a new release on the first click (the

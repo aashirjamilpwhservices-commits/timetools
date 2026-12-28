@@ -13,7 +13,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <section class="tt-tool tt-tool--template" id="template" aria-labelledby="tt-ts-title" data-tt-template>
-	<h2 class="tt-tool__title tt-no-anchor" id="tt-ts-title"><?php esc_html_e( 'Fill in and print your timesheet', 'timetools-core' ); ?></h2>
+	<h2 class="tt-tool__title tt-no-anchor" id="tt-ts-title"><?php esc_html_e( 'Print a timesheet to fill in by hand', 'timetools-core' ); ?></h2>
+	<p class="tt-ts-howto">
+		<?php
+		esc_html_e( 'This sheet prints with empty boxes: add a date and name if you like, print it, then write the times in by hand.', 'timetools-core' );
+		$timetools_ts_calc = timetools_core_tool_url( 'time-card-calculator' );
+		if ( $timetools_ts_calc ) {
+			echo ' ';
+			printf(
+				/* translators: %s: link to the time card calculator. */
+				esc_html__( 'To type your times and get the totals added up, use the %s.', 'timetools-core' ),
+				'<a href="' . esc_url( $timetools_ts_calc ) . '">' . esc_html__( 'time card calculator', 'timetools-core' ) . '</a>'
+			);
+		}
+		?>
+	</p>
 	<form class="tt-ts-controls" novalidate>
 		<div class="tt-field">
 			<label class="tt-field__label" for="tt-ts-weeks"><?php esc_html_e( 'Template', 'timetools-core' ); ?></label>

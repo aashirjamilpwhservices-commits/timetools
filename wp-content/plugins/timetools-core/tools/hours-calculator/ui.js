@@ -2,7 +2,9 @@
  * Hours calculator: browser controller. Nothing is stored or sent anywhere.
  * bin/build-assets.mjs bundles this file with engine.js into calculator.min.js.
  */
-import { MAX_ROWS, calculate, formatHM, formatDecimal, toDaysHM } from './engine.js';
+import { MAX_ROWS, calculate, normalizeRow, formatHM, formatDecimal, toDaysHM } from './engine.js';
+
+const LIVE_DELAY = 600;
 
 function initHc(root) {
 	const t = JSON.parse(root.getAttribute('data-i18n') || '{}');
@@ -11,10 +13,15 @@ function initHc(root) {
 	const list = root.querySelector('[data-rows]');
 	const tpl = root.querySelector('template[data-template="row"]');
 	const errorBox = root.querySelector('[data-error]');
+	const status = root.querySelector('[data-status]');
 	const addBtn = root.querySelector('[data-action="add"]');
-	const live = root.querySelector('.tt-result');
-	const out = (k, v) => (root.querySelector(`[data-out="${k}"]`).textContent = v);
+	const live = root.querySelector('[data-live]');
+	const result = root.querySelector('.tt-result');
+	const bar = root.querySelector('[data-bar]');
+	const out = (k, v) => root.querySelectorAll(`[data-out="${k}"], [data-bar-out="${k}"]`).forEach((n) => (n.textContent = v));
 	let serial = list.children.length;
+	let liveTimer = 0;
+	let current = null;
 
 	const rows = () => [...list.querySelectorAll('[data-row]')];
 	const read = () => rows().map((r) => ({
@@ -33,19 +40,64 @@ function initHc(root) {
 		addBtn.disabled = all.length >= MAX_ROWS;
 	};
 
+	// Polite announcement once typing pauses; always what the total shows at that moment.
+	const announce = (text) => {
+		clearTimeout(liveTimer);
+		liveTimer = setTimeout(() => {
+			if (live.textContent !== text) live.textContent = text;
+		}, LIVE_DELAY);
+	};
+
 	const render = () => {
 		const res = calculate(read());
+		current = res;
 		rows().forEach((r, i) => {
-			const bad = res.errors.includes(i);
-			r.querySelectorAll('input').forEach((inp) => inp.setAttribute('aria-invalid', bad ? 'true' : 'false'));
+			const code = res.codes[i];
+			r.querySelectorAll('input').forEach((inp) => {
+				const field = inp.getAttribute('data-field');
+				const v = inp.value.trim();
+				// Mark only the field that is wrong (the other one may be fine).
+				const bad = !!code && v !== '' && (!/^\d{0,5}([.,]\d{1,4})?$/.test(v) || (field === 'minutes' && !/^\d+$/.test(v)));
+				inp.setAttribute('aria-invalid', bad ? 'true' : 'false');
+			});
+			const msg = r.querySelector('[data-row-error]');
+			msg.textContent = code ? (t.rowErrors[code] || t.rowErrors.invalid) : '';
+			msg.hidden = !code;
+			r.classList.toggle('has-error', !!code);
 		});
-		errorBox.hidden = res.errors.length === 0;
-		errorBox.textContent = res.errors.length ? t.error : '';
-		const d = toDaysHM(res.total);
-		out('hm', formatHM(res.total));
-		out('dec', formatDecimal(res.total));
-		out('mins', String(res.total));
-		out('days', `${res.total < 0 ? '-' : ''}${fill(t.days, String(d.days), String(d.hours), String(d.minutes))}`);
+		const bad = res.errors.length > 0;
+		errorBox.hidden = !bad;
+		errorBox.textContent = bad ? fill(res.errors.length === 1 ? t.error1 : t.error, res.errors.map((i) => String(i + 1)).join(', ')) : '';
+		result.classList.toggle('is-invalid', bad);
+		status.hidden = bad || res.hasData;
+		if (bad) {
+			['hm', 'dec', 'mins', 'days'].forEach((k) => out(k, '—'));
+			announce(errorBox.textContent);
+		} else {
+			const d = toDaysHM(res.total);
+			out('hm', formatHM(res.total));
+			out('dec', formatDecimal(res.total));
+			out('mins', String(res.total));
+			out('days', `${res.total < 0 ? '-' : ''}${fill(t.days, String(d.days), String(d.hours), String(d.minutes))}`);
+			announce(res.hasData ? fill(t.live, formatHM(res.total), formatDecimal(res.total)) : t.empty);
+		}
+		updateBar();
+	};
+
+	// Leaving a minutes field: 90 minutes show as 1 hour 30 minutes (the total is the same).
+	const normalize = (input) => {
+		if (input.getAttribute('data-field') !== 'minutes') return;
+		const r = input.closest('[data-row]');
+		const n = normalizeRow({ hours: r.querySelector('[data-field="hours"]').value, minutes: input.value });
+		const note = r.querySelector('[data-row-note]');
+		if (!n) {
+			note.hidden = true;
+			return;
+		}
+		r.querySelector('[data-field="hours"]').value = n.hours;
+		input.value = n.minutes;
+		note.textContent = fill(t.moved, String(n.moved / 60), String(n.moved));
+		note.hidden = false;
 	};
 
 	const addRow = () => {
@@ -56,9 +108,31 @@ function initHc(root) {
 		rows().at(-1).querySelector('[data-field="hours"]').focus();
 	};
 
+	// Narrow screens: a total bar while the rows are on screen and the result panel is not.
+	const seen = { rows: false, result: false };
+	const updateBar = () => {
+		const on = !!current && seen.rows && !seen.result;
+		bar.classList.toggle('is-shown', on);
+	};
+	if ('IntersectionObserver' in window) {
+		const io = new IntersectionObserver((entries) => {
+			entries.forEach((e) => (seen[e.target === result ? 'result' : 'rows'] = e.isIntersecting));
+			updateBar();
+		}, { threshold: [0, 0.2] });
+		io.observe(list);
+		io.observe(result);
+	}
+
 	form.addEventListener('submit', (e) => e.preventDefault());
-	form.addEventListener('input', render);
-	form.addEventListener('change', render);
+	form.addEventListener('input', (e) => {
+		const note = e.target.closest('[data-row]') && e.target.closest('[data-row]').querySelector('[data-row-note]');
+		if (note) note.hidden = true;
+		render();
+	});
+	form.addEventListener('change', (e) => {
+		normalize(e.target);
+		render();
+	});
 	addBtn.addEventListener('click', addRow);
 	list.addEventListener('click', (e) => {
 		const btn = e.target.closest('[data-action="remove"]');
@@ -75,14 +149,17 @@ function initHc(root) {
 			if (i > 1) r.remove();
 			else r.querySelectorAll('input').forEach((inp) => (inp.value = ''));
 			r.querySelector('[data-field="sign"]').value = '1';
+			r.querySelector('[data-row-note]').hidden = true;
 		});
 		renumber();
 		render();
-		live.setAttribute('aria-label', t.cleared);
+		clearTimeout(liveTimer);
+		live.textContent = t.cleared;
 		rows()[0].querySelector('[data-field="hours"]').focus();
 	});
 	renumber();
 	render();
+	clearTimeout(liveTimer); // nothing to announce on page load
 }
 
 document.querySelectorAll('[data-tt-hc]').forEach(initHc);
