@@ -923,22 +923,15 @@ add_shortcode( 'timetools_tool_list', 'timetools_core_tool_list_shortcode' );
  * @return string
  */
 function timetools_core_authors_shortcode() {
-	$ids     = get_posts(
+	$users   = get_users(
 		array(
-			'post_type'        => array( 'post', 'timetools_tool' ),
-			'post_status'      => 'publish',
-			'posts_per_page'   => 200,
-			'fields'           => 'ids',
-			'no_found_rows'    => true,
-			'suppress_filters' => false,
+			'has_published_posts' => array( 'post', 'timetools_tool' ),
+			'fields'              => 'ID',
 		)
 	);
 	$authors = array();
-	foreach ( $ids as $id ) {
-		$author = (int) get_post_field( 'post_author', $id );
-		if ( $author ) {
-			$authors[ $author ] = ( $authors[ $author ] ?? 0 ) + 1;
-		}
+	foreach ( $users as $author ) {
+		$authors[ (int) $author ] = (int) count_user_posts( (int) $author, array( 'post', 'timetools_tool' ), true );
 	}
 	arsort( $authors );
 	$out = '';
