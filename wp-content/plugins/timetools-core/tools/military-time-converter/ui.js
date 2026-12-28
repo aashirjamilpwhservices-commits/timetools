@@ -3,18 +3,14 @@
  * bin/build-assets.mjs bundles this file with engine.js into calculator.min.js.
  */
 import { parseMilitary, parseStandard, describe } from './engine.js';
+import { liveRegion } from '../shared/live.js';
 
 function initMilitary(root) {
 	const t = JSON.parse(root.getAttribute('data-i18n') || '{}');
 	const live = root.querySelector('[data-live]');
-	let liveTimer = 0;
-	// One announcement for both boxes, once typing pauses.
-	const announce = (text) => {
-		clearTimeout(liveTimer);
-		liveTimer = setTimeout(() => {
-			if (live.textContent !== text) live.textContent = text;
-		}, 600);
-	};
+	// One announcement for both boxes (tools/shared/live.js): never a time no longer shown.
+	const region = liveRegion(live);
+	const announce = (text) => region.update(text);
 	const sayTime = (d) => announce(t.live.replace('%1$s', d.standard).replace('%2$s', d.military).replace('%3$s', `“${d.spoken}”`));
 	const show = (form, value, said, error) => {
 		const out = form.querySelector('output');

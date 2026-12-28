@@ -313,7 +313,7 @@ $timetools_tc_config = array(
 			</div>
 		</details>
 
-		<p class="tt-tc-hint" id="tt-tc-hint"><?php esc_html_e( 'Type times like 9:00 or 930 and pick AM or PM. Grey times are only examples.', 'timetools-core' ); ?></p>
+		<p class="tt-tc-hint" id="tt-tc-hint"><?php esc_html_e( 'Type 9:00 or 930, then pick AM or PM.', 'timetools-core' ); ?> <span class="tt-tc-hint__more"><?php esc_html_e( 'Grey times are only examples.', 'timetools-core' ); ?></span></p>
 		<div class="tt-tc-entry">
 		<div class="tt-tc-days" data-days>
 			<?php

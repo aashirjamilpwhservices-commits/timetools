@@ -3,8 +3,9 @@
  * bin/build-assets.mjs bundles this file with engine.js into calculator.min.js.
  */
 import { MAX_ROWS, calculate, normalizeRow, formatHM, formatDecimal, toDaysHM } from './engine.js';
+import { stickyBar } from '../shared/sticky-bar.js';
+import { liveRegion } from '../shared/live.js';
 
-const LIVE_DELAY = 600;
 
 function initHc(root) {
 	const t = JSON.parse(root.getAttribute('data-i18n') || '{}');
@@ -20,7 +21,6 @@ function initHc(root) {
 	const bar = root.querySelector('[data-bar]');
 	const out = (k, v) => root.querySelectorAll(`[data-out="${k}"], [data-bar-out="${k}"]`).forEach((n) => (n.textContent = v));
 	let serial = list.children.length;
-	let liveTimer = 0;
 	let current = null;
 
 	const rows = () => [...list.querySelectorAll('[data-row]')];
@@ -40,13 +40,9 @@ function initHc(root) {
 		addBtn.disabled = all.length >= MAX_ROWS;
 	};
 
-	// Polite announcement once typing pauses; always what the total shows at that moment.
-	const announce = (text) => {
-		clearTimeout(liveTimer);
-		liveTimer = setTimeout(() => {
-			if (live.textContent !== text) live.textContent = text;
-		}, LIVE_DELAY);
-	};
+	// Screen-reader summary (tools/shared/live.js): never a total that is no longer on screen.
+	const region = liveRegion(live);
+	const announce = (text) => region.update(text);
 
 	const render = () => {
 		const res = calculate(read());
@@ -109,11 +105,14 @@ function initHc(root) {
 	};
 
 	// Narrow screens: a total bar while the rows are on screen and the result panel is not.
+	// Only with a real total (never empty, 0:00 or an error), and never over the first two
+	// rows, the focused field or the buttons (tools/shared/sticky-bar.js).
 	const seen = { rows: false, result: false };
-	const updateBar = () => {
-		const on = !!current && seen.rows && !seen.result;
-		bar.classList.toggle('is-shown', on);
-	};
+	const updateBar = stickyBar({
+		bar,
+		wanted: () => !!current && current.hasData && !current.errors.length && seen.rows && !seen.result,
+		keepClear: () => rows().slice(0, 2).concat([...root.querySelectorAll('[data-action="add"], [data-action="clear"]')]),
+	});
 	if ('IntersectionObserver' in window) {
 		const io = new IntersectionObserver((entries) => {
 			entries.forEach((e) => (seen[e.target === result ? 'result' : 'rows'] = e.isIntersecting));
@@ -153,13 +152,12 @@ function initHc(root) {
 		});
 		renumber();
 		render();
-		clearTimeout(liveTimer);
-		live.textContent = t.cleared;
+		region.say(t.cleared);
 		rows()[0].querySelector('[data-field="hours"]').focus();
 	});
 	renumber();
 	render();
-	clearTimeout(liveTimer); // nothing to announce on page load
+	region.flush(); // the summary matches the screen from the start
 }
 
 document.querySelectorAll('[data-tt-hc]').forEach(initHc);

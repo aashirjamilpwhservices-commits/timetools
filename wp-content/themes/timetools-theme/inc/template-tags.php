@@ -81,6 +81,21 @@ function timetools_byline( $show_published = false ) {
 			'<span class="tt-byline__author">' . esc_html( $author ) . '</span>'
 		);
 	}
+	/**
+	 * Filters the "Reviewed by" name in the byline (the Tools plugin fills it from its
+	 * Settings → Reviewer screen). Empty: no reviewer line.
+	 *
+	 * @param string  $name Reviewer name.
+	 * @param WP_Post $post Post.
+	 */
+	$reviewer = trim( (string) apply_filters( 'timetools_byline_reviewer', '', $post ) );
+	if ( '' !== $reviewer && $reviewer !== $author ) {
+		$parts[] = sprintf(
+			/* translators: %s: reviewer name. */
+			esc_html__( 'Reviewed by %s', 'timetools-theme' ),
+			'<span class="tt-byline__reviewer">' . esc_html( $reviewer ) . '</span>'
+		);
+	}
 	if ( $show_published ) {
 		$parts[] = sprintf(
 			/* translators: %s: date. */

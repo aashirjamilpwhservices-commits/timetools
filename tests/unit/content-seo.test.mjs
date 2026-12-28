@@ -28,6 +28,9 @@ const OWNER_SET = {
 	'texas-paycheck-calculator': { faqMin: 12, faqMax: 15 },
 	'florida-paycheck-calculator': { faqMin: 12, faqMax: 15 },
 	'washington-paycheck-calculator': { titleMax: 63, faqMin: 12, faqMax: 15 },
+	// Owner brief (Dec 28): legal pages use the plain "Privacy Policy - ClockMyPay" pattern.
+	'privacy-policy': { titleMin: 20 },
+	terms: { titleMin: 20 },
 };
 // Official state sources the state paycheck pages cite (government domains only).
 const STATE_GOV = /(^|\.)texas\.gov$|(^|\.)capitol\.texas\.gov$|(^|\.)flsenate\.gov$|(^|\.)floridajobs\.org$|(^|\.)floridarevenue\.com$|(^|\.)wa\.gov$|(^|\.)seattle\.gov$/;
@@ -42,7 +45,7 @@ for (const e of entries) {
 
 	test(`${e.slug}: meta title and description lengths`, () => {
 		const t = e.seo.title.length;
-		assert.ok(t + BRAND_ROOM >= 50 && t + BRAND_ROOM <= (own.titleMax || 60), `title ${t} chars (+${BRAND_ROOM} for " - " and site name)`);
+		assert.ok(t + BRAND_ROOM >= (own.titleMin || 50) && t + BRAND_ROOM <= (own.titleMax || 60), `title ${t} chars (+${BRAND_ROOM} for " - " and site name)`);
 		const d = e.seo.description.length;
 		assert.ok(d >= 140 && d <= 160, `description ${d} chars`);
 	});

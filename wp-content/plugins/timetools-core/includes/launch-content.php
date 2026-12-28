@@ -694,6 +694,14 @@ function timetools_core_launch_page() {
 			$report[] = __( 'Nothing was selected.', 'timetools-core' );
 		}
 	}
+	if ( isset( $_POST['timetools_content_sync'] ) ) {
+		check_admin_referer( 'timetools_content_sync' );
+		$report = timetools_core_content_sync();
+		update_option( 'timetools_core_content_version', TIMETOOLS_CORE_CONTENT_VERSION, false );
+		if ( ! $report ) {
+			$report[] = __( 'Every page was already current.', 'timetools-core' );
+		}
+	}
 	$manifest = timetools_core_launch_manifest();
 	echo '<div class="wrap"><h1>' . esc_html__( 'Launch content', 'timetools-core' ) . '</h1>';
 	if ( $report ) {
@@ -753,6 +761,13 @@ function timetools_core_launch_page() {
 	} else {
 		echo '<p>' . esc_html__( 'Everything is installed.', 'timetools-core' ) . '</p>';
 	}
+	echo '<h2>' . esc_html__( 'Sync all content', 'timetools-core' ) . '</h2>';
+	echo '<p>' . esc_html__( 'Runs by itself once after each plugin update that ships new content. Brings every page, tool page and guide, the privacy policy and terms included, up to the shipped version: text, intro, SEO title and description. Missing guides are published. URLs and statuses do not change, and the old text of each page is kept as a revision. WP-CLI: wp timetools content-sync', 'timetools-core' ) . '</p>';
+	echo '<form method="post">';
+	wp_nonce_field( 'timetools_content_sync' );
+	echo '<input type="hidden" name="timetools_content_sync" value="1">';
+	submit_button( __( 'Sync all content now', 'timetools-core' ), 'secondary', 'submit', false );
+	echo '</form>';
 	echo '</div>';
 }
 
@@ -769,7 +784,7 @@ function timetools_core_launch_is_outdated( array $entry, $post, array $manifest
 	if ( empty( $entry['file'] ) || 'privacy-policy' === $entry['slug'] ) {
 		return false;
 	}
-	return trim( (string) $post->post_content ) !== trim( timetools_core_launch_body( $entry, $manifest ) );
+	return timetools_core_content_differs( $entry, $post, $manifest );
 }
 
 /**

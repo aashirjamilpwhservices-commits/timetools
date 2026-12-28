@@ -124,7 +124,8 @@ $timetools_pc_i18n = array(
 	'capNote'        => __( 'Stops once your wages for the year reach $184,500.', 'timetools-core' ),
 	/* translators: 1: number of paychecks, 2: one paycheck, 3: their total. */
 	'roundNote'      => __( '%1$s paychecks of %2$s add up to %3$s because each paycheck is rounded to the cent; the yearly deductions and take-home pay use that total.', 'timetools-core' ),
-	'ssSpread'       => __( 'Spread evenly across the year. Enter year-to-date pay for an accurate single paycheck.', 'timetools-core' ),
+	'ssSpread'       => __( 'Spread evenly across the year up to the $184,500 cap. Enter year-to-date pay for an accurate single paycheck.', 'timetools-core' ),
+	'ssHint'         => __( 'On 2026 wages up to $184,500.', 'timetools-core' ),
 	/* translators: %s: hours moved, e.g. 5. */
 	'movedNote'      => __( 'Moved %s hours over 40 to Overtime hours.', 'timetools-core' ),
 	'restoredNotice' => __( 'Showing your last entries', 'timetools-core' ),

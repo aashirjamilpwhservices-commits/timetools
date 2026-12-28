@@ -33,6 +33,7 @@ require_once TIMETOOLS_CORE_DIR . 'includes/admin.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/class-timetools-core-updater.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/contact.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/launch-content.php';
+require_once TIMETOOLS_CORE_DIR . 'includes/site-content.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/upgrade.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/rank-math.php';
 require_once TIMETOOLS_CORE_DIR . 'includes/llms-txt.php';

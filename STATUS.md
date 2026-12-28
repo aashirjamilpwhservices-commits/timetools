@@ -3,6 +3,12 @@
 **Current phase:** Phase 6 — Handover. Checkpoint 4 approved 2026-12-17.
 
 ## Done
+- 2026-12-28: Remaining 11 fixes: shared sticky-bar and live-region helpers (no stale bar or
+  announcement), Social Security cap note, first-day row on the first screen, automatic content
+  sync on plugin update (About, terms, privacy, No Tax intro, new guides reach the live site),
+  Settings → Reviewer, Consent Mode defaults. Awaiting the owner's release yes. Owner items:
+  reviewer name (and whether "Aashir Jamil" is the right public author name), AdSense
+  publisher ID.
 - 2026-12-28: Complete fixes brief: accessibility and result fixes on every tool, regular
   hours over 40 moved to overtime, per-state saved paycheck entries, share links (# part),
   footer lists every tool, trust pages rewritten (privacy awaits the owner's approval),

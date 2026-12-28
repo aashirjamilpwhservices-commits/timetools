@@ -1,8 +1,9 @@
-# Privacy policy update (2026-12-28) — needs the owner's approval
+# Privacy policy update (2026-12-28) — approved by the owner
 
-The privacy policy is never changed automatically (CLAUDE.md). The new text is in
-`wp-content/plugins/timetools-core/launch-content/privacy-policy.html`. Tools → Launch content
-→ Update selected pages never offers it. It reaches the live site only when the owner pastes it.
+The owner approved this text on 2026-12-28 ("all things are approved"). It is in
+`wp-content/plugins/timetools-core/launch-content/privacy-policy.html` and reaches the live
+site through the automatic content sync after the plugin update (old text kept as a revision).
+Any later change to the policy needs the owner's approval again before it ships.
 
 ## Why it changed
 - The live site loads **Google Analytics** and **Microsoft Clarity** on every page, set up

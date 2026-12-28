@@ -15,6 +15,26 @@
 .tt-tc-settings .tt-field {
 	align-content: start;
 }
+/* Phones: Pay period and First day side by side, so the first day row comes up sooner. */
+@media (max-width: 29.99rem) {
+	.tt-tc > .tt-tc-settings {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 var(--tt-space-2);
+	}
+	.tt-tc > .tt-tc-settings .tt-field__label {
+		font-size: var(--tt-fs-sm);
+	}
+	.tt-tc > .tt-tc-settings .tt-input {
+		padding-inline: var(--tt-space-2);
+	}
+	/* One-line tool title and hint (the grey placeholders explain themselves). */
+	.tt-tool--time-card .tt-tool__title {
+		font-size: 1.125rem;
+	}
+	.tt-tc-hint__more {
+		display: none;
+	}
+}
 .tt-tc-more {
 	margin: 0 0 var(--tt-space-4);
 	border: 1px solid var(--tt-border);
@@ -127,6 +147,15 @@
 	background: var(--tt-accent-50);
 	box-shadow: var(--tt-shadow-md);
 	font-variant-numeric: tabular-nums;
+}
+/* With JavaScript the bar shows only with real totals and never over the first day row, the
+   focused field or the action buttons (ui.js, tools/shared/sticky-bar.js). It keeps its space
+   while hidden, so nothing moves; shown and hidden at once, never half transparent. */
+.js .tt-tc-bar {
+	visibility: hidden;
+}
+.js .tt-tc-bar.is-shown {
+	visibility: visible;
 }
 .tt-tc-bar__item {
 	display: grid;
@@ -348,8 +377,11 @@
 	.tt-tc-shift__name {
 		flex-basis: 100%;
 	}
+	/* In and Out side by side even where the shifts column is narrow (768px): each cell
+	   may shrink to 8.5rem and grows to 11rem at most. */
 	.tt-tc-cell {
-		flex: 0 1 11rem;
+		flex: 1 1 8.5rem;
+		max-width: 11rem;
 	}
 }
 
