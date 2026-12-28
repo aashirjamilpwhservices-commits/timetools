@@ -38,7 +38,7 @@ const TIMETOOLS_CORE_CONTENT_VERSION = '2026-12-28.2';
  * @return bool
  */
 function timetools_core_content_differs( array $entry, WP_Post $post, array $manifest ) {
-	if ( ! empty( $entry['file'] ) && trim( (string) $post->post_content ) !== trim( timetools_core_launch_body( $entry, $manifest ) ) ) {
+	if ( ! empty( $entry['file'] ) && ! timetools_core_launch_same( $post->post_content, timetools_core_launch_body( $entry, $manifest ) ) ) {
 		return true;
 	}
 	if ( trim( (string) $post->post_excerpt ) !== trim( isset( $entry['excerpt'] ) ? (string) $entry['excerpt'] : '' ) ) {

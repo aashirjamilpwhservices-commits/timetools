@@ -426,6 +426,8 @@ function initPaycheck(root) {
 	const actionsBox = q('.tt-pc__actions');
 	// The bar never covers the first field rows, the focused field or the action buttons
 	// (tools/shared/sticky-bar.js).
+	// The first four fields: pay type, frequency, rate or salary and hours. These are the first
+	// two rows on a wide form and the required inputs on a phone; the bar never covers them.
 	const firstRows = () => [...q('.tt-pc__inputs').querySelectorAll('.tt-field')].filter((f) => f.getClientRects().length).slice(0, 4);
 	updateBar = stickyBar({
 		bar,

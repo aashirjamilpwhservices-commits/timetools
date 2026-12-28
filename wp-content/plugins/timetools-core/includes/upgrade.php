@@ -192,7 +192,7 @@ function timetools_core_refresh_unedited_tools() {
 		$body = timetools_core_launch_body( $entry, $manifest );
 		$hash = (string) get_post_meta( $post->ID, '_timetools_launch_hash', true );
 		if ( '' !== $hash ) {
-			$unedited = md5( $post->post_content ) === $hash;
+			$unedited = timetools_core_launch_matches_hash( $post, $hash );
 		} else {
 			$unedited = abs( strtotime( $post->post_modified_gmt ) - strtotime( $post->post_date_gmt ) ) <= 120;
 		}
@@ -207,7 +207,7 @@ function timetools_core_refresh_unedited_tools() {
 				)
 			);
 		}
-		if ( $body === $post->post_content ) {
+		if ( timetools_core_launch_same( $post->post_content, $body ) ) {
 			timetools_core_launch_remember( $post->ID );
 			continue;
 		}
