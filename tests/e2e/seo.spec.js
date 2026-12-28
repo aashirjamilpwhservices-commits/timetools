@@ -52,7 +52,9 @@ test('every sitemap URL: meta, canonical, robots, H1, schema, images, links', as
 		const html = await res.text();
 
 		const title = decode(html.match(/<title>([^<]*)<\/title>/)[1]);
-		expect(title.length, `${p} title "${title}"`).toBeGreaterThanOrEqual(50);
+		// Owner brief (Dec 28): the legal pages use the plain "Privacy Policy - ClockMyPay" pattern.
+		const titleMin = { '/privacy-policy/': 20, '/terms/': 20 }[p] || 50;
+		expect(title.length, `${p} title "${title}"`).toBeGreaterThanOrEqual(titleMin);
 		// The owner set these titles word for word (61 and 63 characters with the site name).
 		const titleMax = { '/no-tax-on-overtime-calculator/': 61, '/washington-paycheck-calculator/': 63 }[p] || 60;
 		expect(title.length, `${p} title "${title}"`).toBeLessThanOrEqual(titleMax);

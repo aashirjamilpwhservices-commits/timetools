@@ -102,16 +102,11 @@
 	border-radius: var(--tt-radius-md);
 	background: var(--tt-surface-raised);
 	box-shadow: var(--tt-shadow-lg);
-	opacity: 0;
+	/* Shown and hidden at once, never half transparent (no opacity fade). */
 	visibility: hidden;
-	transform: translateY(0.5rem);
-	transition: opacity var(--tt-duration) ease, transform var(--tt-duration) ease, visibility 0s linear var(--tt-duration);
 }
 .tt-hc-bar.is-shown {
-	opacity: 1;
 	visibility: visible;
-	transform: none;
-	transition: opacity var(--tt-duration) ease, transform var(--tt-duration) ease;
 }
 .tt-hc-bar__label,
 .tt-hc-bar__dec {
@@ -125,11 +120,6 @@
 @media (min-width: 64rem) {
 	.tt-hc-bar {
 		display: none;
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.tt-hc-bar {
-		transform: none;
 	}
 }
 @media print {

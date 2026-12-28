@@ -8,6 +8,8 @@
  * bin/build-assets.mjs bundles this file with engine.js.
  */
 import { calculate, formatMoney, STATES } from './engine.js';
+import { stickyBar } from '../shared/sticky-bar.js';
+import { liveRegion } from '../shared/live.js';
 
 // One key per state page. v1 held the old pre-filled example and v2 was shared by all three
 // pages; neither is restored (a Texas entry must never look like a Florida result).
@@ -18,7 +20,6 @@ const TEXT = ['rate', 'hours', 'otHours', 'otMultCustom', 'salary', 'frequency',
 const RADIOS = ['payType', 'otMult'];
 const CHECKS = ['step2', 'paidLeaveEmployerPays', 'waCaresExempt'];
 const DEFAULTS = { payType: 'hourly', otMult: '1.5', frequency: 'biweekly', status: 'single' };
-const LIVE_DELAY = 600;
 const pct = (n) => `${n.toFixed(1)}%`;
 
 function initPaycheck(root) {
@@ -40,8 +41,6 @@ function initPaycheck(root) {
 	};
 	let last = null;
 	let updateBar = () => {};
-	let liveTimer = 0;
-	let liveText = '';
 	let movedNote = ''; // "Moved 5 hours over 40 to Overtime hours." until the next edit there
 	const initialRows = rows.innerHTML; // the dash rows, restored on Clear (no stale notes)
 
@@ -134,7 +133,7 @@ function initPaycheck(root) {
 		if (l.key === 'waCares' && l.off) return t.exemptNote;
 		if (l.key === 'waPaidLeave' && l.off) return t.employerPay;
 		if (l.key === 'waPaidLeave' && l.capped) return t.capNote;
-		if (l.key === 'socialSecurity' && r.ssCapSpread) return t.ssSpread;
+		if (l.key === 'socialSecurity') return r.ssCapSpread ? t.ssSpread : t.ssHint;
 		return '';
 	};
 	const visible = (r) => r.lines.filter((l) => l.key !== 'addlMedicare' || l.applies);
@@ -161,22 +160,12 @@ function initPaycheck(root) {
 		return tr;
 	};
 
-	// One polite announcement after typing pauses (or at once for a menu, button or leaving a
-	// field); every render replaces the pending text, so the last word is always current.
-	const say = (text) => {
-		clearTimeout(liveTimer);
-		liveText = text;
-		if (live.textContent !== text) live.textContent = text;
-	};
-	let pending = '';
-	const announce = (text) => {
-		pending = text;
-		clearTimeout(liveTimer);
-		liveTimer = setTimeout(() => say(pending), LIVE_DELAY);
-	};
-	const flush = () => {
-		if (pending) say(pending);
-	};
+	// Screen-reader summary (tools/shared/live.js): emptied at once when the result changes,
+	// then the current result once typing pauses; never a value that is no longer on screen.
+	const region = liveRegion(live);
+	const say = (text) => region.say(text);
+	const announce = (text) => region.update(text);
+	const flush = () => region.flush();
 
 	const setBar = (r) => {
 		q('[data-bar-net]').textContent = r ? formatMoney(r.net.perCheck) : '';
@@ -407,7 +396,6 @@ function initPaycheck(root) {
 			movedNote = '';
 			showRestored(false);
 			render();
-			pending = '';
 			say(t.cleared);
 			const first = radio('payType') === 'salary' ? el('salary') : el('rate');
 			if (first) first.focus({ preventScroll: true });
@@ -436,11 +424,17 @@ function initPaycheck(root) {
 	// It also hides while the Clear, Copy and Print buttons are on screen, so it never covers them.
 	const seen = { form: false, result: false, actions: false };
 	const actionsBox = q('.tt-pc__actions');
-	updateBar = () => {
-		const on = !!last && seen.form && !seen.result && !seen.actions;
-		bar.classList.toggle('is-shown', on);
-		document.documentElement.classList.toggle('tt-pc-bar-on', on);
-	};
+	// The bar never covers the first field rows, the focused field or the action buttons
+	// (tools/shared/sticky-bar.js).
+	// The first four fields: pay type, frequency, rate or salary and hours. These are the first
+	// two rows on a wide form and the required inputs on a phone; the bar never covers them.
+	const firstRows = () => [...q('.tt-pc__inputs').querySelectorAll('.tt-field')].filter((f) => f.getClientRects().length).slice(0, 4);
+	updateBar = stickyBar({
+		bar,
+		wanted: () => !!last && seen.form && !seen.result && !seen.actions,
+		keepClear: () => firstRows().concat(actionsBox ? [actionsBox] : []),
+		onToggle: (on) => document.documentElement.classList.toggle('tt-pc-bar-on', on),
+	});
 	if ('IntersectionObserver' in window) {
 		const io = new IntersectionObserver((entries) => {
 			entries.forEach((e) => {
@@ -453,18 +447,6 @@ function initPaycheck(root) {
 		io.observe(result);
 		if (actionsBox) io.observe(actionsBox);
 	}
-	// A focused field is never left under the bar.
-	// Measured a frame later, after the browser's own scroll to the focused field.
-	const clearOfBar = (e) => {
-		const field = e.target;
-		if (!field.matches('input, select')) return;
-		requestAnimationFrame(() => {
-			if (!bar.classList.contains('is-shown')) return;
-			const gap = field.getBoundingClientRect().bottom - bar.getBoundingClientRect().top + 12;
-			if (gap > 0) window.scrollBy(0, gap);
-		});
-	};
-	form.addEventListener('focusin', clearOfBar);
 
 	try {
 		OLD_STORES.forEach((k) => localStorage.removeItem(k));
@@ -494,9 +476,8 @@ function initPaycheck(root) {
 	sheet.setAttribute('aria-hidden', 'true');
 	root.append(sheet);
 	if (applySplit(render())) render();
-	clearTimeout(liveTimer); // nothing to announce on page load
-	pending = '';
-	liveText = live.textContent;
+	// On load the summary matches what is on screen straight away.
+	region.flush();
 }
 
 document.querySelectorAll('[data-tt-paycheck]').forEach(initPaycheck);

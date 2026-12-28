@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-28
+### Added
+- Byline shows "Reviewed by" when the Tools plugin supplies a reviewer name
+  (`timetools_byline_reviewer` filter); nothing is shown otherwise.
+
 ## [1.3.0] - 2026-12-28
 ### Changed
 - The footer lists every published tool (plus "All tools"), not only the popular ones.

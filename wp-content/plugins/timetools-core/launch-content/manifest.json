@@ -10,7 +10,7 @@
 			"slug": "time-card-calculator",
 			"file": "time-card-calculator.html",
 			"title": "Time Card Calculator",
-			"excerpt": "Enter your clock-in and clock-out times for each day to add up your hours, unpaid breaks, overtime and gross pay for a week or a whole pay period.",
+			"excerpt": "Enter clock-in and clock-out times to add up your hours, breaks, overtime and pay for a week or a whole pay period.",
 			"tool": "time-card-calculator",
 			"front": true,
 			"seo": {
@@ -145,7 +145,7 @@
 			"slug": "no-tax-on-overtime-calculator",
 			"file": "no-tax-on-overtime-calculator.html",
 			"title": "No Tax on Overtime Calculator",
-			"excerpt": "No tax on overtime is a federal deduction of up to $12,500 a year ($25,000 joint) for the premium part of overtime pay in 2025 to 2028, and from 2026 the amount is on your W-2 in box 12, code TT.",
+			"excerpt": "No tax on overtime is a federal deduction of up to $12,500 a year ($25,000 joint) for the premium part of overtime pay, 2025 to 2028. For 2026, only the amount on your Form W-2 in box 12, code TT counts, not an estimate from your pay stubs.",
 			"seo": {
 				"focus": "no tax on overtime calculator",
 				"title": "No Tax on Overtime Calculator 2026 – Free & Easy",
@@ -339,7 +339,7 @@
 			"seo": {
 				"focus": "about us",
 				"title": "About Us: How We Keep Our Free Tools Accurate",
-				"description": "About us: why these free time card and hours tools exist, the official US Department of Labor sources behind their rules, how figures are tested and corrected."
+				"description": "About us: who checks these free hours, paycheck and overtime tax calculators, the IRS, Labor Department and state sources behind them, and how they are tested."
 			},
 			"schema": "none"
 		},
@@ -362,7 +362,7 @@
 			"title": "Privacy Policy",
 			"seo": {
 				"focus": "privacy policy",
-				"title": "Privacy Policy: Entries Stay in Your Browser",
+				"title": "Privacy Policy",
 				"description": "Privacy policy: calculator entries stay in your browser and never reach our server. Which analytics the site uses, saved entries and contact messages."
 			},
 			"schema": "none"
@@ -374,7 +374,7 @@
 			"title": "Terms of Use",
 			"seo": {
 				"focus": "terms",
-				"title": "Terms of Use: Estimates Only, Not Tax Advice",
+				"title": "Terms of Use",
 				"description": "Terms of use for every calculator and guide: results are estimates, not payroll, tax or legal advice. Verify with your employer, the IRS and your state."
 			},
 			"schema": "none"

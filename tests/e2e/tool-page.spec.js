@@ -16,7 +16,9 @@ test('tool pages: intro sentence, badges, tool, More tools row, full date at the
 		// One sentence everywhere (the paycheck pages' worked example sits below the tool, 2026-12-28).
 		// The paycheck pages' badges sit in one line under the tool heading instead.
 		const paycheck = PAYCHECK.includes(url);
-		expect(lead.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length, `${url} one sentence`).toBe(1);
+		// Owner brief (Dec 28): the No Tax intro is two sentences (the deduction, then the W-2 box 12 rule).
+		const sentences = url.includes('no-tax-on-overtime') ? 2 : 1;
+		expect(lead.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length, `${url} sentences`).toBe(sentences);
 		if (paycheck) {
 			await expect(header.locator('.tt-badges'), url).toHaveCount(0);
 			await expect(page.locator('.tt-pc__trust'), url).toHaveText('Free · No sign-up · Entries stay in your browser');

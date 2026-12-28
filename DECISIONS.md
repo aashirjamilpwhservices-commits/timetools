@@ -421,3 +421,19 @@ much faster. One-year cache headers for theme/plugin files are host configuratio
   The live About page was edited by the owner; the new About file replaces it only if the
   owner selects it in Update selected pages.
 
+- **Remaining 11 fixes (2026-12-28)**: the live site showed none of the v1.5.0 page text
+  because pages change only when the owner runs Update selected pages, which also skipped the
+  privacy policy. Pages are now synced automatically, once per `TIMETOOLS_CORE_CONTENT_VERSION`,
+  on the first admin page an administrator opens after an update (old text kept as WordPress
+  revisions; notice lists the changes; also a button and `wp timetools content-sync`). The
+  privacy policy is included because the owner approved the new text in this session ("all
+  things are approved"); future privacy changes still need the owner's approval before the
+  content version is raised. Owner edits made after a sync are kept until the next content
+  version. Reviewer: no name is invented; Settings → Reviewer holds the real name, editors see
+  a marked placeholder, visitors see nothing until it is set. Privacy and terms SEO titles
+  are the plain "Privacy Policy" / "Terms of Use" (owner pattern; test exception for length).
+  Consent: Google Consent Mode v2 defaults (denied in EEA/UK/CH) are printed before any Google
+  tag while ads are live; analytics loaded outside this plugin (the owner's GA/Clarity/WPCode
+  setup) is not controlled by it. Screen-reader debounce 300 ms everywhere (empties the region
+  at once on change, so no stale value is ever exposed). "FAQ last" on tool pages and guides is
+  read with the CLAUDE.md order: the FAQ is the last content section, followed only by sources.

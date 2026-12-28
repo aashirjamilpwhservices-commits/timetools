@@ -12,7 +12,8 @@
  *   between content sections, above the footer) with the ad units entered here, and adds a
  *   "Cookie settings" button to the footer. Consent for EEA/UK visitors comes from Google's
  *   own consent message (AdSense → Privacy & messaging), which blocks ad cookies until a
- *   visitor agrees. While ads are live, the Content-Security-Policy keeps its frame, form,
+ *   visitor agrees, and from Google Consent Mode v2 defaults printed first in the head
+ *   (denied in the EEA, UK and Switzerland until the visitor accepts). While ads are live, the Content-Security-Policy keeps its frame, form,
  *   base and object rules but no longer limits scripts, images or connections: AdSense loads
  *   from many Google hosts that change over time, and Google does not support host lists.
  *
@@ -252,6 +253,39 @@ function timetools_core_ads_enabled( $enabled ) {
 	return $enabled || timetools_core_ads_live();
 }
 add_filter( 'timetools_ads_enabled', 'timetools_core_ads_enabled' );
+
+/**
+ * Google Consent Mode v2 defaults, printed before any Google tag while ads are live: in the
+ * European Economic Area, the UK and Switzerland every Google storage type starts as "denied"
+ * and stays so until the visitor accepts in Google's consent message (AdSense → Privacy &
+ * messaging); elsewhere the defaults are "granted". Ads are only "non-personalized" until then.
+ * One line, so its sha256 can be sent in the Content-Security-Policy as well.
+ */
+const TIMETOOLS_CORE_CONSENT_JS = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],wait_for_update:500});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('set','ads_data_redaction',true);";
+
+/**
+ * Ads live: the consent defaults, first thing in the head.
+ */
+function timetools_core_consent_defaults() {
+	if ( timetools_core_ads_live() && ! is_admin() ) {
+		wp_print_inline_script_tag( TIMETOOLS_CORE_CONSENT_JS, array( 'id' => 'timetools-consent-defaults' ) );
+	}
+}
+add_action( 'wp_head', 'timetools_core_consent_defaults', 0 );
+
+/**
+ * The consent defaults' CSP hash (only matters if another plugin restores a script rule).
+ *
+ * @param string[] $hashes CSP hash sources.
+ * @return string[]
+ */
+function timetools_core_consent_hash( $hashes ) {
+	if ( timetools_core_ads_live() ) {
+		$hashes[] = "'sha256-" . base64_encode( hash( 'sha256', TIMETOOLS_CORE_CONSENT_JS, true ) ) . "'"; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- CSP hash format.
+	}
+	return $hashes;
+}
+add_filter( 'timetools_csp_script_hashes', 'timetools_core_consent_hash' );
 
 /**
  * Ads live: the AdSense script and the small script that starts each ad unit.

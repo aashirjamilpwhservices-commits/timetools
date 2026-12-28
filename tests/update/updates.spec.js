@@ -35,7 +35,7 @@ test.beforeAll(async ({ browser }) => {
 	await page.fill('#user_login', 'admin');
 	await page.fill('#user_pass', 'password');
 	await page.click('#wp-submit');
-	await page.waitForURL(/wp-admin/);
+	await page.waitForURL(/wp-admin/, { waitUntil: 'domcontentloaded' });
 	before = await state();
 	next = JSON.parse(await (await page.request.get('/wp-content/timetools-update-test/next/versions.json')).text());
 	expect(before.plugin_version).not.toBe(next.plugin);
@@ -144,7 +144,7 @@ test('theme updates on its own; settings and content are kept', async () => {
 	expect(s.theme_dirs).toEqual(['timetools-theme']);
 	expect(s.plugin_version).toBe(next.plugin);
 	expect(s.settings).toEqual(before.settings);
-	expect(s.fatal_errors).toBe(0);
+	expect(s.fatal_errors, s.fatal_log).toBe(0);
 	await frontWorks();
 });
 

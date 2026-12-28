@@ -320,7 +320,13 @@ test('D2. phones: the result bar shows the take-home pay while the result is off
 	const bar = page.locator('[data-bar]');
 	await expect(bar).not.toHaveClass(/is-shown/);
 	await example(page);
+	// Never over the first four fields or the field being typed in: with the first fields
+	// scrolled away, the optional details open and the result below the screen, it shows.
+	await page.evaluate(() => document.activeElement.blur());
 	await page.evaluate(() => window.scrollTo(0, 0));
+	await expect(bar).not.toHaveClass(/is-shown/);
+	await page.click('[data-more] summary');
+	await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-more]').getBoundingClientRect().top + scrollY - 80));
 	await expect(bar).toHaveClass(/is-shown/);
 	await expect(page.locator('[data-bar-net]')).toHaveText('$1,690.85');
 	await page.locator('[data-result]').scrollIntoViewIfNeeded();
@@ -332,6 +338,20 @@ test('D2. phones: the result bar shows the take-home pay while the result is off
 		const field = await page.locator('#tt-pc-status').boundingBox();
 		const barBox = await bar.boundingBox();
 		return !(await bar.evaluate((el) => el.classList.contains('is-shown'))) || field.y + field.height <= barBox.y + 1;
+	}).toBe(true);
+	// Moving to a field near the bottom of the screen shows the bar and scrolls the field clear.
+	await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-more]').getBoundingClientRect().top + scrollY - 80));
+	const low = await page.evaluate(() => {
+		const bar = document.querySelector('[data-bar]').getBoundingClientRect();
+		const f = [...document.querySelectorAll('[data-more] input')].find((i) => { const r = i.getBoundingClientRect(); return r.bottom > bar.top && r.top < innerHeight; });
+		return f ? f.id : '';
+	});
+	expect(low).not.toBe('');
+	await page.focus(`#${low}`);
+	await expect.poll(async () => {
+		const field = await page.locator(`#${low}`).boundingBox();
+		const barBox = await bar.boundingBox();
+		return (await bar.evaluate((el) => el.classList.contains('is-shown'))) && field.y + field.height <= barBox.y + 1;
 	}).toBe(true);
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await expect(bar).toBeHidden();

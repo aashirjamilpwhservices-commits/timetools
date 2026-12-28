@@ -274,3 +274,55 @@ add_action(
 	},
 	1
 );
+
+/**
+ * Content sync checks (dev only).
+ * ?tt_dev_content=stale  puts the site in the state the live site was in on Dec 28: old About
+ *                        and privacy text, the Florida page's old long intro, the No Tax page's
+ *                        old SEO title, the two new guides missing, and the sync not yet run.
+ * ?tt_dev_reviewer=NAME  saves a reviewer name; ?tt_dev_reviewer= (empty) removes it.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( isset( $_GET['tt_dev_reviewer'] ) ) { // phpcs:ignore
+			$name = sanitize_text_field( wp_unslash( $_GET['tt_dev_reviewer'] ) ); // phpcs:ignore
+			if ( '' === $name ) {
+				delete_option( 'timetools_reviewer_name' );
+				delete_option( 'timetools_reviewer_role' );
+			} else {
+				update_option( 'timetools_reviewer_name', $name );
+				update_option( 'timetools_reviewer_role', 'Payroll specialist' );
+			}
+			wp_send_json( array( 'reviewer' => $name ) );
+		}
+		if ( ! isset( $_GET['tt_dev_content'] ) || 'stale' !== $_GET['tt_dev_content'] ) { // phpcs:ignore
+			return;
+		}
+		kses_remove_filters();
+		$set = static function ( $slug, $type, array $args ) {
+			$post = get_page_by_path( $slug, OBJECT, $type );
+			if ( $post ) {
+				wp_update_post( wp_slash( array_merge( array( 'ID' => $post->ID ), $args ) ) );
+			}
+			return $post;
+		};
+		$set( 'about-us', 'page', array( 'post_content' => '<!-- wp:paragraph --><p>Old about text: 5 tools.</p><!-- /wp:paragraph -->' ) );
+		$set( 'privacy-policy', 'page', array( 'post_content' => '<!-- wp:paragraph --><p>Old privacy text. 0 trackers.</p><!-- /wp:paragraph -->' ) );
+		$set( 'terms', 'page', array( 'post_content' => '<!-- wp:paragraph --><p>Results do not include taxes or deductions.</p><!-- /wp:paragraph -->' ) );
+		$set( 'florida-paycheck-calculator', 'timetools_tool', array( 'post_excerpt' => 'Florida takes no state income tax from wages, so your 2026 take-home pay is gross pay minus federal income tax, 6.2% Social Security and 1.45% Medicare: a $60,000 salary paid twice a month, married filing jointly, keeps $2,190.42 of each $2,500.00 paycheck.' ) );
+		$tool = get_page_by_path( 'no-tax-on-overtime-calculator', OBJECT, 'timetools_tool' );
+		if ( $tool ) {
+			update_post_meta( $tool->ID, 'rank_math_title', 'Old title %sep% %sitename%' );
+		}
+		foreach ( array( 'how-to-read-a-pay-stub', 'no-tax-on-overtime-explained' ) as $slug ) {
+			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			if ( $post ) {
+				wp_delete_post( $post->ID, true );
+			}
+		}
+		delete_option( 'timetools_core_content_version' );
+		wp_send_json( array( 'content' => 'stale' ) );
+	},
+	1
+);

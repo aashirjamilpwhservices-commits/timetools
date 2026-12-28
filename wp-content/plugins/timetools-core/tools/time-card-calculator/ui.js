@@ -11,6 +11,8 @@ import {
 	MAX_SHIFTS, WEEK_DAYS, emptyCard, emptyDay, resizeCard, computeCard, parseTime,
 	formatTime, formatHM, formatDecimal, formatMoney, periodDates, timesheetRows, toCsv, toTsv,
 } from './engine.js';
+import { stickyBar } from '../shared/sticky-bar.js';
+import { liveRegion } from '../shared/live.js';
 
 const STORAGE_KEY = 'timetools-time-card-v1';
 const SHARE_PARAM = 'card';
@@ -155,6 +157,7 @@ function initTimeCard(root) {
 	const loaded = loadCard();
 	let card = loaded.card;
 	let result = null;
+	let updateBar = () => {}; // set below, once the page is built
 	// A card opened from a share link is not saved over this browser's own card until the
 	// visitor changes something.
 	let holdSave = loaded.from === 'link';
@@ -185,19 +188,19 @@ function initTimeCard(root) {
 		if (errs) text += ` ${sprintf(errs === 1 ? t.summaryFix1 : t.summaryFix, errs)}`;
 		return text;
 	}
-	// Short pause so a screen reader is not interrupted on every keystroke; the text always
-	// ends up equal to the visible totals. It changes only when the totals change, so a
+	// Screen-reader summary (tools/shared/live.js): when the totals change, the old text is
+	// removed at once and the new totals are written once typing pauses, so it never names a
+	// total that is no longer on screen. It changes only when the totals change, so a
 	// "Copied" or "CSV downloaded" message is not talked over by the same totals.
+	const region = liveRegion(live);
 	let lastSummary = '';
-	const announce = debounce(() => {
+	const announce = () => {
 		const text = summaryText();
 		if (text === lastSummary) return;
 		lastSummary = text;
-		live.textContent = text;
-	}, 600);
-	const say = (text) => {
-		live.textContent = text;
+		region.update(text);
 	};
+	const say = (text) => region.say(text);
 
 	/* ---------------------------------------------------------- structure */
 
@@ -442,6 +445,7 @@ function initTimeCard(root) {
 		bar('overtime', formatDecimal(tot.overtime + tot.double));
 		q('[data-bar-pay]').hidden = !result.pay;
 		if (result.pay) bar('pay', formatMoney(result.pay.total, currency, locale));
+		updateBar();
 
 		const payBox = q('[data-pay]');
 		payBox.hidden = !result.pay;
@@ -581,7 +585,7 @@ function initTimeCard(root) {
 		},
 		csv() {
 			if (!result.hasData) {
-				live.textContent = t.nothingToExport;
+				say(t.nothingToExport);
 				return;
 			}
 			const blob = new Blob(['﻿' + toCsv(card, result, currency, locale)], { type: 'text/csv;charset=utf-8' });
@@ -591,17 +595,17 @@ function initTimeCard(root) {
 			a.click();
 			a.remove();
 			setTimeout(() => URL.revokeObjectURL(url), 1000);
-			live.textContent = t.csvDone;
+			say(t.csvDone);
 		},
 		copy() {
 			if (!result.hasData) {
-				live.textContent = t.nothingToExport;
+				say(t.nothingToExport);
 				return;
 			}
 			const text = toTsv(card, result, currency, locale);
 			const label = q('[data-copy-label]');
 			const done = (ok) => {
-				live.textContent = ok ? t.copyDone : t.copyFailed;
+				say(ok ? t.copyDone : t.copyFailed);
 				if (!ok || !label) return;
 				label.dataset.text = label.dataset.text || label.textContent;
 				label.textContent = t.copied;
@@ -654,7 +658,7 @@ function initTimeCard(root) {
 			render();
 			q('.tt-tc-more').open = false;
 			lastSummary = summaryText(); // the empty totals are not announced over "cleared"
-			live.textContent = t.cleared;
+			say(t.cleared);
 			q('#tt-tc-weeks').focus();
 		},
 	};
@@ -723,12 +727,21 @@ function initTimeCard(root) {
 		render();
 	});
 
+	// Sticky totals bar: only with real totals, never over the first day row, the focused field
+	// or the action buttons (tools/shared/sticky-bar.js).
+	const barEl = q('[data-bar]');
+	updateBar = stickyBar({
+		bar: barEl,
+		wanted: () => !!result && result.hasData && getComputedStyle(barEl).display !== 'none',
+		keepClear: () => [q('[data-day="0"]'), q('.tt-tc-actions')],
+	});
+
 	writeDom();
 	showRestored(loaded.from);
 	render();
 	// The live text matches the visible totals from the start (set once, before any change).
 	lastSummary = summaryText();
-	live.textContent = lastSummary;
+	say(lastSummary);
 	root.classList.add('is-ready');
 }
 

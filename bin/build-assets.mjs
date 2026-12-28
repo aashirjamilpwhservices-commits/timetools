@@ -81,11 +81,19 @@ export function minifyJs(js) {
 
 // Joins a tool's pure engine module and its UI module into one IIFE (no module loader,
 // one request, nothing global). The engine stays importable as-is by the unit tests.
-export function bundleTool(engine, ui) {
-	const eng = engine.replace(/^export (const|function|let) /gm, '$1 ');
-	const view = ui.replace(/^import\s*\{[\s\S]*?\}\s*from\s*'\.\/engine\.js';\s*$/m, '');
-	if (/^\s*(import|export)\s/m.test(eng + view)) throw new Error('bundleTool: unexpected import/export left');
-	return minifyJs(`(() => {\n'use strict';\n${eng}\n${view}\n})();`);
+// Shared helpers in tools/shared/ are inlined too: `import { x } from '../shared/name.js';`.
+export function bundleTool(engine, ui, readShared = (name) => readFileSync(join(root, 'wp-content/plugins/timetools-core/tools/shared', name), 'utf8')) {
+	const strip = (src) => src.replace(/^export (const|function|let) /gm, '$1 ');
+	const eng = strip(engine);
+	const shared = [];
+	const view = ui
+		.replace(/^import\s*\{[\s\S]*?\}\s*from\s*'\.\/engine\.js';\s*$/m, '')
+		.replace(/^import\s*\{[\s\S]*?\}\s*from\s*'\.\.\/shared\/([a-z0-9-]+\.js)';\s*$/gm, (m, name) => {
+			shared.push(strip(readShared(name)));
+			return '';
+		});
+	if (/^\s*(import|export)\s/m.test(eng + view + shared.join('\n'))) throw new Error('bundleTool: unexpected import/export left');
+	return minifyJs(`(() => {\n'use strict';\n${shared.join('\n')}\n${eng}\n${view}\n})();`);
 }
 
 function build() {

@@ -5,6 +5,37 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-28
+### Added
+- Content sync on plugin update: the first admin page an administrator opens after an update
+  brings every page, tool page and guide up to the shipped version (text, intro under the H1,
+  SEO title and description), publishes missing guides, keeps URLs and statuses, saves the
+  old text as a revision and shows one notice listing the changes. Also Tools → Launch
+  content → "Sync all content now" and `wp timetools content-sync`.
+- Settings → Reviewer: a real reviewer name and role; About and every byline show
+  "Reviewed by" once saved. Until then visitors see nothing and editors see a marked
+  placeholder on About.
+- Google Consent Mode v2 defaults while ads are live: every Google storage type starts
+  "denied" in the EEA, UK and Switzerland, printed before any Google tag.
+### Changed
+- Sticky bars (paycheck, time card, hours calculator) share one helper: shown only with a
+  real result, never over the first field rows, the focused field or the Clear/Copy/Print
+  buttons; no fade (fully opaque or hidden); a focused field is scrolled clear of the bar.
+- Screen-reader summaries share one helper (all tools): the old text is removed at once when a
+  result changes and the current result is written after a 300 ms pause (was 600–700 ms), so
+  it never names a value that is no longer on screen; Clear, errors and messages are at once.
+- Social Security line: "On 2026 wages up to $184,500." always; with averaging, "Spread evenly
+  across the year up to the $184,500 cap. Enter year-to-date pay for an accurate single paycheck."
+- Time card: Clock in and Clock out side by side from 768px wide; on phones Pay period and
+  First day side by side, a one-line tool title and hint, so the first day row is on the first
+  screen at 768x473, 856x473, 360x740, 390x844 and 430x932.
+- Content: About adds the No Tax on Overtime method (IRS FS-2026-13), a disclaimer and the
+  reviewer line; the No Tax intro says that for 2026 only the W-2 box 12 code TT amount counts;
+  privacy and terms SEO titles are "Privacy Policy" and "Terms of Use"; shorter homepage intro.
+### Fixed
+- Pages WordPress saved again without changes are no longer counted as owner-edited: content
+  comparisons and fingerprints use WordPress's block serialization and post filter.
+
 ## [1.5.0] - 2026-12-28
 ### Changed — paycheck calculators
 - Regular hours over 40 are counted as overtime ("Hours over 40 are calculated as overtime

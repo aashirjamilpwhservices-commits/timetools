@@ -264,16 +264,11 @@
 	box-shadow: var(--tt-shadow-lg);
 	color: var(--tt-ink);
 	font-variant-numeric: tabular-nums;
-	opacity: 0;
+	/* Shown and hidden at once, never half transparent (no opacity fade). */
 	visibility: hidden;
-	transform: translateY(0.5rem);
-	transition: opacity var(--tt-duration) ease, transform var(--tt-duration) ease, visibility 0s linear var(--tt-duration);
 }
 .tt-pc__bar.is-shown {
-	opacity: 1;
 	visibility: visible;
-	transform: none;
-	transition: opacity var(--tt-duration) ease, transform var(--tt-duration) ease;
 }
 .tt-pc__bar-label {
 	flex-basis: 100%;
@@ -287,11 +282,6 @@
 .tt-pc__bar-year {
 	color: var(--tt-text-muted);
 	font-size: var(--tt-fs-sm);
-}
-@media (prefers-reduced-motion: reduce) {
-	.tt-pc__bar {
-		transform: none;
-	}
 }
 /* Focused fields scroll clear of the bar (browser focus scrolling honours scroll padding). */
 html.tt-pc-bar-on {

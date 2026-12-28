@@ -33,7 +33,7 @@ test('publisher ID only: ads.txt and verification tag, still nothing loaded from
 	expect((await res.text()).trim()).toBe('google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0');
 	await page.goto('/');
 	await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute('content', 'ca-pub-1234567890123456');
-	await expect(page.locator('script[src*="googlesyndication"]')).toHaveCount(0);
+	await expect(page.locator('script[src*="googlesyndication"], #timetools-consent-defaults')).toHaveCount(0);
 	await expect(page.locator('[data-ad-slot], [data-cookie-settings]')).toHaveCount(0);
 });
 
@@ -43,6 +43,16 @@ test('ads live: script, three slots in safe places, Cookie settings, relaxed CSP
 	await page.route(/google|doubleclick/, (route) => route.abort());
 	const res = await page.goto('/');
 	await expect(page.locator('script[src^="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456"]')).toHaveCount(1);
+	// Consent Mode v2 defaults come before any Google tag: denied in the EEA, UK and Switzerland.
+	const order = await page.evaluate(() => {
+		const all = [...document.querySelectorAll('script')];
+		return { consent: all.findIndex((s) => s.id === 'timetools-consent-defaults'), ads: all.findIndex((s) => /googlesyndication/.test(s.src)) };
+	});
+	expect(order.consent).toBeGreaterThanOrEqual(0);
+	expect(order.consent).toBeLessThan(order.ads);
+	const consent = await page.evaluate(() => JSON.parse(JSON.stringify(window.dataLayer.filter((d) => d[0] === 'consent'))));
+	expect(consent[0][2]).toMatchObject({ ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+	expect(consent[0][2].region).toEqual(expect.arrayContaining(['DE', 'FR', 'GB', 'CH', 'NO', 'IS', 'LI']));
 	const csp = res.headers()['content-security-policy'] || '';
 	expect(csp).not.toContain('script-src');
 	expect(csp).toContain("frame-ancestors 'self'");

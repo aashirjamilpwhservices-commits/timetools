@@ -320,13 +320,37 @@ function timetools_core_launch_body( array $entry, array $manifest ) {
 	// Internal links are written root-relative in the files; WordPress decides the real URL.
 	$html   = preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html );
 	$images = isset( $manifest['images'] ) ? $manifest['images'] : array();
-	return timetools_core_launch_to_blocks(
-		$html,
-		$entry['slug'],
-		function ( $name ) use ( $dir, $images ) {
-			return isset( $images[ $name ] ) ? timetools_core_launch_image( $dir, $name, $images[ $name ], 0 ) : 0;
-		}
+	return timetools_core_launch_canonical(
+		timetools_core_launch_to_blocks(
+			$html,
+			$entry['slug'],
+			function ( $name ) use ( $dir, $images ) {
+				return isset( $images[ $name ] ) ? timetools_core_launch_image( $dir, $name, $images[ $name ], 0 ) : 0;
+			}
+		)
 	);
+}
+
+/**
+ * Block markup in WordPress's own serialization (attribute JSON escaped the way the editor and
+ * every save write it), so a page saved again without changes still compares equal.
+ *
+ * @param string $content Block markup.
+ * @return string
+ */
+function timetools_core_launch_canonical( $content ) {
+	return trim( serialize_blocks( parse_blocks( (string) $content ) ) );
+}
+
+/**
+ * Whether stored content is the same as shipped content, however WordPress re-saved it.
+ *
+ * @param string $stored  Content on the site.
+ * @param string $shipped Content built from launch-content/.
+ * @return bool
+ */
+function timetools_core_launch_same( $stored, $shipped ) {
+	return timetools_core_launch_canonical( $stored ) === timetools_core_launch_canonical( $shipped ) || timetools_core_launch_fingerprint( $stored ) === timetools_core_launch_fingerprint( $shipped );
 }
 
 /**
@@ -336,7 +360,30 @@ function timetools_core_launch_body( array $entry, array $manifest ) {
  * @param int $id Post ID.
  */
 function timetools_core_launch_remember( $id ) {
-	update_post_meta( $id, '_timetools_launch_hash', md5( (string) get_post_field( 'post_content', $id, 'raw' ) ) );
+	update_post_meta( $id, '_timetools_launch_hash', timetools_core_launch_fingerprint( get_post_field( 'post_content', $id, 'raw' ) ) );
+}
+
+/**
+ * A fingerprint that stays the same when WordPress saves the same content again: block
+ * attributes in WordPress's serialization, HTML as the post filter (kses) writes it.
+ *
+ * @param string $content Block markup.
+ * @return string
+ */
+function timetools_core_launch_fingerprint( $content ) {
+	return md5( timetools_core_launch_canonical( wp_kses_post( (string) $content ) ) );
+}
+
+/**
+ * Whether a post still holds the content the installer last wrote (its fingerprint). Accepts
+ * fingerprints of the raw text (plugin 1.5.0 and earlier) and of the normalized form.
+ *
+ * @param WP_Post $post Post.
+ * @param string  $hash Stored fingerprint.
+ * @return bool
+ */
+function timetools_core_launch_matches_hash( WP_Post $post, $hash ) {
+	return timetools_core_launch_fingerprint( $post->post_content ) === $hash || md5( (string) $post->post_content ) === $hash;
 }
 
 /**
@@ -694,6 +741,14 @@ function timetools_core_launch_page() {
 			$report[] = __( 'Nothing was selected.', 'timetools-core' );
 		}
 	}
+	if ( isset( $_POST['timetools_content_sync'] ) ) {
+		check_admin_referer( 'timetools_content_sync' );
+		$report = timetools_core_content_sync();
+		update_option( 'timetools_core_content_version', TIMETOOLS_CORE_CONTENT_VERSION, false );
+		if ( ! $report ) {
+			$report[] = __( 'Every page was already current.', 'timetools-core' );
+		}
+	}
 	$manifest = timetools_core_launch_manifest();
 	echo '<div class="wrap"><h1>' . esc_html__( 'Launch content', 'timetools-core' ) . '</h1>';
 	if ( $report ) {
@@ -753,6 +808,13 @@ function timetools_core_launch_page() {
 	} else {
 		echo '<p>' . esc_html__( 'Everything is installed.', 'timetools-core' ) . '</p>';
 	}
+	echo '<h2>' . esc_html__( 'Sync all content', 'timetools-core' ) . '</h2>';
+	echo '<p>' . esc_html__( 'Runs by itself once after each plugin update that ships new content. Brings every page, tool page and guide, the privacy policy and terms included, up to the shipped version: text, intro, SEO title and description. Missing guides are published. URLs and statuses do not change, and the old text of each page is kept as a revision. WP-CLI: wp timetools content-sync', 'timetools-core' ) . '</p>';
+	echo '<form method="post">';
+	wp_nonce_field( 'timetools_content_sync' );
+	echo '<input type="hidden" name="timetools_content_sync" value="1">';
+	submit_button( __( 'Sync all content now', 'timetools-core' ), 'secondary', 'submit', false );
+	echo '</form>';
 	echo '</div>';
 }
 
@@ -769,7 +831,7 @@ function timetools_core_launch_is_outdated( array $entry, $post, array $manifest
 	if ( empty( $entry['file'] ) || 'privacy-policy' === $entry['slug'] ) {
 		return false;
 	}
-	return trim( (string) $post->post_content ) !== trim( timetools_core_launch_body( $entry, $manifest ) );
+	return timetools_core_content_differs( $entry, $post, $manifest );
 }
 
 /**

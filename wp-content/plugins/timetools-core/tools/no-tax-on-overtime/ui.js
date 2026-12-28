@@ -4,6 +4,7 @@
  * server). bin/build-assets.mjs bundles this file with engine.js into calculator.min.js.
  */
 import { calculate, formatMoney, formatHours, PERIODS, LIMITS } from './engine.js';
+import { liveRegion } from '../shared/live.js';
 
 const STORE = 'timetools-no-tax-overtime-v1';
 const FIELDS = ['hours', 'period', 'count', 'rate', 'otMode', 'otRate', 'status', 'year', 'income', 'notes'];
@@ -24,7 +25,7 @@ function initNtot(root) {
 	const touched = new Set();
 	let showAll = false;
 	let last = null;
-	let liveTimer = 0;
+	const region = liveRegion(live); // tools/shared/live.js
 	const defaultYear = field('year').value;
 
 	const read = () => Object.fromEntries(FIELDS.map((f) => [f, field(f).value]));
@@ -97,6 +98,8 @@ function initNtot(root) {
 			summaryError.hidden = !showAll;
 			summaryError.textContent = showAll ? t.fixErrors : '';
 			zero();
+			// Nothing stale: the region is emptied (or names the fields to fix).
+			region.update(showAll ? t.fixErrors : '');
 			return r;
 		}
 		summaryError.hidden = true;
@@ -112,10 +115,7 @@ function initNtot(root) {
 		badge.textContent = fill(t.marginal, String(r.marginal));
 		badge.hidden = !r.eligible;
 		renderNotes(r);
-		clearTimeout(liveTimer);
-		liveTimer = setTimeout(() => {
-			live.textContent = fill(t.live, formatMoney(r.deduction), formatMoney(r.saving));
-		}, 700);
+		region.update(fill(t.live, formatMoney(r.deduction), formatMoney(r.saving)));
 		return r;
 	};
 
@@ -140,7 +140,7 @@ function initNtot(root) {
 	};
 
 	const copyText = (text, okMsg) => {
-		const done = (ok) => (live.textContent = ok ? okMsg : t.copyFailed);
+		const done = (ok) => region.say(ok ? okMsg : t.copyFailed);
 		const fallback = () => {
 			const ta = document.createElement('textarea');
 			ta.className = 'screen-reader-text';
@@ -177,7 +177,7 @@ function initNtot(root) {
 			touched.clear();
 			render();
 			save();
-			live.textContent = t.example;
+			region.say(t.example);
 		},
 		clear() {
 			form.reset();
@@ -192,7 +192,7 @@ function initNtot(root) {
 				/* ignore */
 			}
 			if (window.location.hash.startsWith('#nt=')) history.replaceState(null, '', window.location.pathname + window.location.search);
-			live.textContent = t.cleared;
+			region.say(t.cleared);
 			field('hours').focus();
 		},
 		print() {
